@@ -1494,6 +1494,9 @@ st.set_page_config(
     initial_sidebar_state="collapsed" if _es_url_catedra else "expanded",
 )
 
+from motor_calendario_hitos import render_barra_calendario
+render_barra_calendario(ramo_actual="proyectos")
+
 st.markdown(
     """
     <style>

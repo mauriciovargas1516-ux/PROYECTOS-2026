@@ -9,12 +9,54 @@ except Exception:
     TZ_CL = timezone(timedelta(hours=-3))
 
 HITOS_2026 = [
-    {"id": "fin-ra3-c", "ramo": "finanzas", "ramo_label": "Finanzas Avanzadas", "hito": "Control Proceso RA3 (30%)", "fecha": "2026-12-01", "temario": "Eficiencia de mercados, instrumentos de financiamiento y estructura de capital."},
-    {"id": "dgt-c4", "ramo": "territorial", "ramo_label": "Desarrollo y Gestion Territorial", "hito": "Control 4 - Unidad IV", "fecha": "2026-12-04", "temario": "Redes empresariales (Dini 2010), Cadenas de Valor (CEPAL) y UCINET."},
-    {"id": "fin-ra3-t", "ramo": "finanzas", "ramo_label": "Finanzas Avanzadas", "hito": "Taller Proceso RA3 (60%)", "fecha": "2026-12-09", "temario": "Estructura de capital y modelos de Modigliani-Miller."},
-    {"id": "dgt-ra2", "ramo": "territorial", "ramo_label": "Desarrollo y Gestion Territorial", "hito": "Cierre RA2 / Control 5 - U.V y U.VI", "fecha": "2026-12-14", "temario": "Ordenamiento Territorial (IP4, Guttman/Rondinelli, Aislamiento, PROT) y CRITIC."},
-    {"id": "proy-ra2", "ramo": "proyectos", "ramo_label": "Evaluacion Integrada de Proyectos", "hito": "Cierre RA2 (fecha referencial)", "fecha": "2026-12-18", "temario": "Economia abierta (Puente/Salmon), MCV, Hedonicos, MVC, Dixon/Barzev y SEIA."},
-    {"id": "fin-ra3-p", "ramo": "finanzas", "ramo_label": "Finanzas Avanzadas", "hito": "Prueba Producto RA3 (40%)", "fecha": "2026-12-22", "temario": "Estructura de capital, M&M, politica de dividendos y recompra de acciones."},
+    {
+        "id": "fin-ra3-c",
+        "ramo": "finanzas",
+        "ramo_label": "Finanzas Avanzadas",
+        "hito": "Control Proceso RA3 (30%)",
+        "fecha": "2026-12-01",
+        "temario": "Eficiencia de mercados, instrumentos de financiamiento y estructura de capital."
+    },
+    {
+        "id": "dgt-c4",
+        "ramo": "territorial",
+        "ramo_label": "Desarrollo y Gestion Territorial",
+        "hito": "Control 4 - Unidad IV",
+        "fecha": "2026-12-04",
+        "temario": "Redes empresariales (Dini 2010), Cadenas de Valor (CEPAL) y UCINET."
+    },
+    {
+        "id": "fin-ra3-t",
+        "ramo": "finanzas",
+        "ramo_label": "Finanzas Avanzadas",
+        "hito": "Taller Proceso RA3 (60%)",
+        "fecha": "2026-12-09",
+        "temario": "Estructura de capital y modelos de Modigliani-Miller."
+    },
+    {
+        "id": "dgt-ra2",
+        "ramo": "territorial",
+        "ramo_label": "Desarrollo y Gestion Territorial",
+        "hito": "Cierre RA2 / Control 5 - U.V y U.VI",
+        "fecha": "2026-12-14",
+        "temario": "Ordenamiento Territorial (IP4, Guttman/Rondinelli, Aislamiento, PROT) y CRITIC."
+    },
+    {
+        "id": "proy-ra2",
+        "ramo": "proyectos",
+        "ramo_label": "Evaluacion Integrada de Proyectos",
+        "hito": "Cierre RA2 (fecha referencial)",
+        "fecha": "2026-12-18",
+        "temario": "Economia abierta (Puente/Salmon), MCV, Hedonicos, MVC, Dixon/Barzev y SEIA."
+    },
+    {
+        "id": "fin-ra3-p",
+        "ramo": "finanzas",
+        "ramo_label": "Finanzas Avanzadas",
+        "hito": "Prueba Producto RA3 (40%)",
+        "fecha": "2026-12-22",
+        "temario": "Estructura de capital, M&M, politica de dividendos y recompra de acciones."
+    }
 ]
 
 def _hoy_chile() -> date:

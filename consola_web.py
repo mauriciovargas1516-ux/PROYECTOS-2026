@@ -1495,7 +1495,6 @@ st.set_page_config(
 )
 
 from motor_calendario_hitos import render_barra_calendario
-render_barra_calendario(ramo_actual="proyectos")
 
 st.markdown(
     """
@@ -1590,6 +1589,7 @@ if _es_url_catedra:
         [data-testid="stToolbar"],
         [data-testid="stDecoration"],
         [data-testid="stStatusWidget"],
+        [data-testid="stHeader"],
         #MainMenu,
         footer {
             display: none !important;
@@ -1682,6 +1682,7 @@ if vista_activa.startswith("1."):
         """,
         unsafe_allow_html=True,
     )
+    render_barra_calendario(ramo_actual="proyectos")
     if callable(renderizar_simuladores_fluidos_60fps):
         try:
             renderizar_simuladores_fluidos_60fps(modo_catedra=bool(st.session_state.modo_catedra_oculto or _es_url_catedra))

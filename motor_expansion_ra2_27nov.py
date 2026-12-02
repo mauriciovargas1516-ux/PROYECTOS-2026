@@ -1879,4 +1879,9 @@ def inyectar_expansion_ra2_27nov(html_base: str, modo_catedra: bool = False) -> 
     else:
         html_out = html_out + js_in
 
+    try:
+        from motor_guia_03dic_60fps import inyectar_guia_03dic_60fps
+        html_out = inyectar_guia_03dic_60fps(html_out, modo_catedra=modo_catedra)
+    except Exception:
+        pass
     return html_out

@@ -1,14 +1,23 @@
 # -*- coding: utf-8 -*-
 """
-motor_guia_03dic_60fps.py — INTEGRACIÓN NATIVA 60 FPS DE LA GUÍA PRUEBA PROYECTOS (03 DIC 2026)
-Se inyecta directamente dentro del ecosistema 60 FPS (Tab 13, Tema 12 en Aprender,
-Cronograma FDIC26 y Reto 13 en Practicar) sin bloques sueltos arriba de la app.
+motor_guia_03dic_60fps.py — MODO CUADERNO + TEORÍA CLARA + SOLUCIONARIO 60 FPS (PRUEBA 03 DIC 2026)
+Se inyecta nativamente dentro del laboratorio 60 FPS de PROYECTOS-2026 (Tab 13, Tema 12,
+Cronograma FDIC26 y Reto 13). Incluye en cada uno de los 5 ejercicios:
+  1) Planteamiento completo y ficha de datos clave (sin necesidad de abrir el PDF de la guía).
+  2) Explicación teórica intuitiva ("¿Por qué se hace así?" + trampas de prueba).
+  3) Hoja de ruta "Hazlo en tu Cuaderno" paso a paso con checkboxes y Modo Ciego para practicar en papel.
+  4) Simuladores 60 FPS, gráficos vectoriales y conciliación Eficiencia vs. Agencia en vivo.
 """
 
 CSS_GUIA_03DIC_60FPS = r"""
 <style id="css-guia-03dic-60fps">
   .g03-sub { display: none; }
   .g03-sub.active { display: block; }
+  .tab-btn.active[data-tab-g03="1"] {
+    background: #991B1B !important;
+    color: #FFFFFF !important;
+    border-color: #7F1D1D !important;
+  }
   .g03-badge-prueba {
     font-size: 10.2px;
     font-weight: 800;
@@ -16,6 +25,160 @@ CSS_GUIA_03DIC_60FPS = r"""
     background: #DC2626;
     padding: 2px 8px;
     border-radius: 10px;
+  }
+  .g03-enun {
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-left: 4.5px solid #0F172A;
+    border-radius: 7px;
+    padding: 9px 12px;
+    margin: 6px 0 9px 0;
+    font-size: 11.7px;
+    line-height: 1.48;
+    color: #1E293B;
+  }
+  .g03-enun summary {
+    cursor: pointer;
+    font-weight: 800;
+    color: #0F172A;
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+  }
+  .g03-enun summary::-webkit-details-marker { display: none; }
+  .g03-enun-body {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed #CBD5E1;
+  }
+  .g03-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 7px;
+  }
+  .g03-chip {
+    background: #F1F5F9;
+    border: 1px solid #CBD5E1;
+    color: #0F172A;
+    border-radius: 5px;
+    padding: 2px 7px;
+    font-family: Consolas, monospace;
+    font-size: 10.8px;
+    font-weight: 700;
+  }
+  .g03-chip.gc-ask {
+    background: #EFF6FF;
+    border-color: #93C5FD;
+    color: #1E3A8A;
+    font-family: inherit;
+  }
+  .g03-teoria {
+    background: linear-gradient(135deg, #F8FAFC 0%, #F0FDF4 100%);
+    border: 1px solid #BBF7D0;
+    border-left: 4.5px solid #059669;
+    border-radius: 7px;
+    padding: 9px 12px;
+    margin: 8px 0 9px 0;
+    font-size: 11.8px;
+    line-height: 1.5;
+    color: #1E293B;
+  }
+  .g03-teoria-tit {
+    font-size: 11.6px;
+    font-weight: 800;
+    color: #065F46;
+    text-transform: uppercase;
+    letter-spacing: 0.25px;
+    margin-bottom: 5px;
+  }
+  .g03-teoria ul {
+    margin: 4px 0 0 17px;
+    padding: 0;
+  }
+  .g03-teoria li { margin-bottom: 4px; }
+  .g03-cuad {
+    background: #FFFDF7;
+    border: 1.5px solid #E2D9C5;
+    border-left: 5px solid #1D4ED8;
+    border-radius: 8px;
+    padding: 10px 13px;
+    margin: 9px 0;
+  }
+  .g03-cuad-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed #CBD5E1;
+  }
+  .g03-cuad-tit {
+    font-size: 12px;
+    font-weight: 800;
+    color: #1E3A8A;
+  }
+  .g03-paso {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    gap: 8px;
+    align-items: start;
+    padding: 6px 8px;
+    margin-bottom: 5px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    font-size: 11.7px;
+    line-height: 1.46;
+    color: #1E293B;
+  }
+  .g03-paso.done {
+    background: #F0FDF4;
+    border-color: #86EFAC;
+  }
+  .g03-paso input[type="checkbox"] {
+    margin-top: 3px;
+    cursor: pointer;
+    width: 15px;
+    height: 15px;
+  }
+  .g03-eq-txt {
+    display: inline-block;
+    margin-top: 3px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    font-family: Consolas, monospace;
+    font-size: 11.2px;
+    color: #0F172A;
+  }
+  .g03-ans {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: #DCFCE7;
+    color: #14532D;
+    font-family: Consolas, monospace;
+    font-weight: 800;
+    font-size: 11.3px;
+    transition: filter 0.14s ease;
+  }
+  .g03-cuad.blind .g03-ans {
+    filter: blur(5.5px);
+    user-select: none;
+    cursor: pointer;
+    background: #CBD5E1;
+  }
+  .g03-cuad.blind .g03-ans.peek {
+    filter: none;
+    background: #DCFCE7;
   }
   .g03-grid2 {
     display: grid;
@@ -69,14 +232,19 @@ CSS_GUIA_03DIC_60FPS = r"""
     color: #0F172A;
     cursor: pointer;
   }
+  .wrap.mode-aprender.step-1 #panel-guia_03dic .g03-cuad,
   .wrap.mode-aprender.step-1 #panel-guia_03dic .mt-box,
   .wrap.mode-aprender.step-1 #panel-guia_03dic .tutor-box { display: none; }
   .wrap.mode-aprender.step-2 #panel-guia_03dic .g03-grid2,
+  .wrap.mode-aprender.step-2 #panel-guia_03dic .g03-teoria,
   .wrap.mode-aprender.step-2 #panel-guia_03dic .mt-box,
   .wrap.mode-aprender.step-2 #panel-guia_03dic .tutor-box { display: none; }
+  .wrap.mode-aprender.step-2 #panel-guia_03dic .g03-cuad { display: block; }
   .wrap.mode-aprender.step-3 #panel-guia_03dic .g03-grid2,
   .wrap.mode-aprender.step-3 #panel-guia_03dic .sliders-grid,
   .wrap.mode-aprender.step-3 #panel-guia_03dic .g03-toggle-row { display: none; }
+  .wrap.mode-aprender.step-3 #panel-guia_03dic .g03-teoria,
+  .wrap.mode-aprender.step-3 #panel-guia_03dic .g03-cuad,
   .wrap.mode-aprender.step-3 #panel-guia_03dic .mt-box,
   .wrap.mode-aprender.step-3 #panel-guia_03dic .tutor-box { display: block; }
 </style>
@@ -107,10 +275,59 @@ JS_GUIA_03DIC_60FPS = r"""
     return r <= 0 ? n : (1 - Math.pow(1 + r, -n)) / r;
   }
 
+  const g03BlindState = {};
+  const g03ChecksState = {};
+
+  window.toggleG03Blind = function(key) {
+    g03BlindState[key] = !g03BlindState[key];
+    const box = document.getElementById("g03-cuad-" + key);
+    if (box) box.classList.toggle("blind", !!g03BlindState[key]);
+    const btn = document.getElementById("g03-blind-btn-" + key);
+    if (btn) btn.textContent = g03BlindState[key] ? "Mostrar Resultados" : "Modo Ciego (Practicar en papel)";
+  };
+
+  window.toggleG03Check = function(chkKey, elChk) {
+    g03ChecksState[chkKey] = !!elChk.checked;
+    const row = elChk.closest(".g03-paso");
+    if (row) row.classList.toggle("done", !!elChk.checked);
+  };
+
+  window.peekG03Ans = function(elSpan) {
+    elSpan.classList.toggle("peek");
+  };
+
+  function renderCuaderno(key, titulo, pasos) {
+    const box = document.getElementById("g03-cuad-" + key);
+    if (!box) return;
+    const isBlind = !!g03BlindState[key];
+    box.className = "g03-cuad" + (isBlind ? " blind" : "");
+    const pasosHtml = pasos.map((p, idx) => {
+      const ck = `${key}_p${idx}`;
+      const isDone = !!g03ChecksState[ck];
+      return `
+        <div class="g03-paso${isDone ? ' done' : ''}">
+          <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleG03Check('${ck}', this)" title="Marcar paso listo en tu cuaderno" />
+          <div>
+            <b>Paso ${idx + 1} — ${p.tit}:</b> ${p.desc}
+            ${p.eq ? `<br><span class="g03-eq-txt">${p.eq}</span>` : ""}
+            ${p.res ? ` &nbsp;⇒&nbsp; <span class="g03-ans" onclick="peekG03Ans(this)" title="Clic para revelar/ocultar">${p.res}</span>` : ""}
+          </div>
+        </div>`;
+    }).join("");
+    box.innerHTML = `
+      <div class="g03-cuad-head">
+        <span class="g03-cuad-tit">Modo Cuaderno Paso a Paso — ${titulo} (marca cada paso mientras lo haces en papel)</span>
+        <button id="g03-blind-btn-${key}" class="act-btn" style="padding:3px 9px;font-size:11px;" onclick="toggleG03Blind('${key}')">
+          ${isBlind ? "Mostrar Resultados" : "Modo Ciego (Practicar en papel)"}
+        </button>
+      </div>
+      ${pasosHtml}`;
+  }
+
   const PANEL_GUIA_03DIC_HTML = `
   <div id="panel-guia_03dic" class="panel">
     <div class="sec-title">
-      <span>[03 Dic · Guía Prueba] Solucionario Interactivo 60 FPS: 5 Ejercicios + VET y Valor de Opción</span>
+      <span>[03 Dic · Guía Prueba] Modo Cuaderno + Teoría Clara + 5 Ejercicios en Vivo (Sin abrir el PDF)</span>
       <div class="btn-bar">
         <button id="g03-btn-ej1" class="act-btn primary" onclick="selG03Sub('ej1', this)">1. Aeropuerto</button>
         <button id="g03-btn-ej2" class="act-btn" onclick="selG03Sub('ej2', this)">2. Puente vs. Barcaza</button>
@@ -122,7 +339,35 @@ JS_GUIA_03DIC_60FPS = r"""
     </div>
 
     <div id="g03-sub-ej1" class="g03-sub active">
-      <div id="g03-ej1-hilo" class="hilo-box"></div>
+      <details class="g03-enun" open>
+        <summary>
+          <span>Planteamiento Completo y Datos Clave — Ejercicio 1: Remodelación y Ampliación de Aeropuerto</span>
+          <span class="enun-badge">Sin necesidad de abrir la guía PDF</span>
+        </summary>
+        <div class="g03-enun-body">
+          El Estado evalúa remodelar un aeropuerto estatal que hoy mueve <b>70.000 pax/año</b> con tarifa <b>$5.000</b> (incluye impuesto de <b>$500</b>), costo marginal privado <b>$1.500/pax</b>, costos fijos <b>$60M/año</b> y una <b>externalidad negativa por ruido/accidentes de $200/pax</b>. La ampliación requiere invertir <b>$1.000M privados</b> (<b>80% social = $800M</b>), sube capacidad máxima a <b>120.000 pax/año</b>, baja el costo marginal privado a <b>$500/pax</b>, sube costos fijos en <b>+$20M/año</b> (a $80M) y baja la tarifa a <b>$3.500</b> (impuesto incluido). Demanda lineal con elasticidad <b>ε = −1,43</b>, tasa social <b>12%</b> real anual y <b>vida útil infinita</b>.
+          <div class="g03-chips">
+            <span class="g03-chip">Q0=70.000 · Cap=120.000</span>
+            <span class="g03-chip">Pc: $5.000 → $3.500 (Imp $500)</span>
+            <span class="g03-chip">CmgP: $1.500 → $500 | Ext: $200</span>
+            <span class="g03-chip">CF: $60M → $80M | Inv: $1.000M ($800M soc)</span>
+            <span class="g03-chip">ε = -1,43 | r_soc = 12% (∞)</span>
+            <span class="g03-chip gc-ask">Piden: a) Gráfico, Q1, precios y Cmg · b) VAN Privado vs VANS · c) Licitación privada 10a al 16%</span>
+          </div>
+        </div>
+      </details>
+
+      <div class="g03-teoria">
+        <div class="g03-teoria-tit">Fuerza Teórica — Entiende el "Por Qué" antes de calcular</div>
+        <ul>
+          <li><b>Impuesto de $500 (cuña entre comprador y operador):</b> el pasajero paga <b>P<sub>c</sub></b> ($5.000 → $3.500), pero al operador solo le queda <b>P<sub>p</sub> = P<sub>c</sub> − $500</b> ($4.500 → $3.000). Para el país el impuesto es una transferencia al Fisco (no se pierde).</li>
+          <li><b>Externalidad negativa ($200/pax):</b> el ruido y riesgo son un costo real para los vecinos aunque la empresa no los pague; <b>por eso se SUMAN al costo privado</b>: Cmg<sub>S</sub> = Cmg<sub>P</sub> + $200 ($1.700 sin proyecto → $700 con proyecto).</li>
+          <li><b>¿Por qué en la letra (c) NO usamos el flujo incremental?</b> En (b) comparamos <i>Con vs. Sin proyecto</i> para el dueño actual (el Estado); <b>en cambio</b>, en (c) un privado entra a una licitación desde cero: si no gana obtiene $0, así que evalúa <b>todo el flujo BN<sub>1</sub></b> por 10 años al 16%.</li>
+        </ul>
+      </div>
+
+      <div id="g03-cuad-ej1" class="g03-cuad"></div>
+
       <div class="g03-toggle-row">
         <button id="g03-q1-ex" class="act-btn primary" onclick="setG03Q1(100030)">Q1 Exacto (100.030 pax · ε = -1,43)</button>
         <button id="g03-q1-rd" class="act-btn" onclick="setG03Q1(100000)">Q1 Redondeado clase (100.000 pax)</button>
@@ -153,7 +398,36 @@ JS_GUIA_03DIC_60FPS = r"""
     </div>
 
     <div id="g03-sub-ej2" class="g03-sub">
-      <div id="g03-ej2-hilo" class="hilo-box"></div>
+      <details class="g03-enun" open>
+        <summary>
+          <span>Planteamiento Completo y Datos Clave — Ejercicio 2: Construcción de Puente vs. Barcaza</span>
+          <span class="enun-badge">Sin necesidad de abrir la guía PDF</span>
+        </summary>
+        <div class="g03-enun-body">
+          Hoy una barcaza privada cruza el río cobrando <b>$2.000/pasaje</b> con <b>100.000 pasajes/año</b> y costo operativo de <b>$1.000/pasaje</b> (IVA 19% incluido, sin recuperar IVA): MOC 8%, MOSC 10%, MONC 5%, Combustibles 35%, Rep. importados 12%, Rep. nacionales 15%, Depreciación 5%, Intereses 3%, Gastos varios 7%. Los insumos importados incluyen <b>arancel de 11%</b>. Las embarcaciones tienen uso alternativo: avalúo comercial <b>$40M</b> y costo de oportunidad <b>+25% ($50M)</b>. El MOP proyecta un puente que baja el costo del cruce a <b>$100/persona</b>, subiendo la demanda a <b>250.000 pax/año</b>. Costo puente: <b>$2.000M</b> (c/impuestos): MOC 7%, MOSC 9%, MONC 17%, Combustibles 5%, Rep. imp. 20%, Rep. nac. 15%, Dep. 10%, Int. 5%, G. varios 12%. Vida útil puente <b>50 años</b> (mantención despreciable), barcaza <b>30 años</b>. Factores sociales: Divisa <b>+6% (1,06)</b>, MOSC <b>−20% (0,80)</b>, MONC <b>−30% (0,70)</b>, TSD <b>12%</b>.
+          <div class="g03-chips">
+            <span class="g03-chip">Q0=100k ($2.000) → Q1=250k ($100)</span>
+            <span class="g03-chip">InvP=$2.000M | C_barcaza=$1.000/u</span>
+            <span class="g03-chip">IVA 19% | Arancel 11% | Divisa 1,06</span>
+            <span class="g03-chip">MOSC 0,80 | MONC 0,70 | Emb +$50M</span>
+            <span class="g03-chip">r_soc = 12% | 50 años (barcaza 30a)</span>
+            <span class="g03-chip gc-ask">Piden: Determinar si conviene construir el puente para el país (VANS)</span>
+          </div>
+        </div>
+      </details>
+
+      <div class="g03-teoria">
+        <div class="g03-teoria-tit">Fuerza Teórica — Las 4 reglas que no puedes olvidar en este tipo de tabla</div>
+        <ul>
+          <li><b>Depreciación e Intereses = $0 en evaluación social:</b> la depreciación no es flujo de dinero (el activo ya se descontó al invertir) y los intereses son una transferencia financiera dentro del país.</li>
+          <li><b>Limpieza en cascada de bienes importados:</b> primero quitas IVA (÷ 1,19), luego quitas arancel (÷ 1,11) y finalmente multiplicas por la prima de divisa (× 1,06) ⇒ <b>Factor = 1,06 / (1,19 × 1,11) = 0,8025</b>. Para nacionales afectos solo quitas IVA (÷ 1,19 = 0,8403).</li>
+          <li><b>Activos liberados (barcazas):</b> al dejar de operar la barcaza, sus naves quedan libres para otro uso en el país; su valor social (<b>$40M × 1,25 = +$50M</b>) entra sumando en t = 0.</li>
+          <li><b>Impuesto a la renta (45% del empresario):</b> es un dato distractor para evaluación social pura (es transferencia al Fisco), no se resta en el VANS.</li>
+        </ul>
+      </div>
+
+      <div id="g03-cuad-ej2" class="g03-cuad"></div>
+
       <div class="g03-toggle-row">
         <label class="g03-chk"><input id="g03-e2-emb" type="checkbox" checked onchange="drawG03Ej2()" /> Incluir rescate barcazas (+$50M = $40M × 1,25)</label>
         <label class="g03-chk"><input id="g03-e2-peaje" type="checkbox" onchange="drawG03Ej2()" /> Tratar $100/pax como peaje (en vez de costo real cruce)</label>
@@ -174,7 +448,35 @@ JS_GUIA_03DIC_60FPS = r"""
     </div>
 
     <div id="g03-sub-ej3" class="g03-sub">
-      <div id="g03-ej3-hilo" class="hilo-box"></div>
+      <details class="g03-enun" open>
+        <summary>
+          <span>Planteamiento Completo y Datos Clave — Ejercicio 3: Proyecto en Economía Abierta (5 años)</span>
+          <span class="enun-badge">Sin necesidad de abrir la guía PDF</span>
+        </summary>
+        <div class="g03-enun-body">
+          Evalúe privada y socialmente a <b>5 años</b>: <b>Ingresos anuales:</b> Aumento de Exportaciones <b>$50M</b>, Sustitución de Importaciones <b>$50M</b>, Incremento del consumo interno <b>$50M</b>. <b>Costos anuales:</b> Insumos nacionales susceptibles de exportación <b>$50M</b> e Insumos nacionales no exportables <b>$50M</b>. <b>Inversión inicial:</b> Bienes nacionales <b>$20M</b> y Bienes internacionales <b>US$100.000</b>. Tipo de cambio oficial <b>$500/US$</b>, precio social de la divisa <b>$550/US$</b>, tasa de descuento <b>6%</b> (privada y social), Precio CIF = Precio FOB. Al aumentar el consumo interno, el producto se vende a <b>US$8</b> mientras el precio al mercado externo es <b>US$10</b>.
+          <div class="g03-chips">
+            <span class="g03-chip">n = 5 años | r = 6% (priv y soc)</span>
+            <span class="g03-chip">TC = $500 | TC* = $550 ⇒ FCSD = 1,10</span>
+            <span class="g03-chip">Inv: $20M nac + US$100k int</span>
+            <span class="g03-chip">Ing: $50M Exp + $50M Sust + $50M Cons</span>
+            <span class="g03-chip">Cos: $50M transable + $50M no transable</span>
+            <span class="g03-chip gc-ask">Piden: VAN Privado y VANS (5 años)</span>
+          </div>
+        </div>
+      </details>
+
+      <div class="g03-teoria">
+        <div class="g03-teoria-tit">Fuerza Teórica — Regla de Oro de Bienes Transables vs. No Transables</div>
+        <ul>
+          <li><b>¿Cuándo multiplico por FCSD (550 / 500 = 1,10)?</b> Siempre que el ítem <b>genere, ahorre o gaste divisas</b> (o desvíe bienes exportables): Exportaciones, Sustitución de Importaciones, Insumos susceptibles de exportación e Inversión internacional.</li>
+          <li><b>¿Qué queda intacto (sin × 1,10)?</b> Los bienes nacionales no transables ($20M de inversión y $50M de insumos no exportables), porque no tocan la balanza de divisas.</li>
+          <li><b>La sutileza del "Incremento del consumo interno ($50M)":</b> como el precio cae de US$10 (externo) a US$8 (interno), las unidades vendidas internamente son $50M / (8 × 500) = <b>12.500 u</b>. Por regla del trapecio (Fontaine), la disposición a pagar media es <b>(10 + 8)/2 = US$9</b> (dando $56,25M a TC $500, o $61,875M si además se valora a TC* $550).</li>
+        </ul>
+      </div>
+
+      <div id="g03-cuad-ej3" class="g03-cuad"></div>
+
       <div class="sliders-grid">
         <div class="sl-card"><div class="sl-head"><span>TC Privado ($/US$)</span><span id="g03-e3-tcp-v" class="sl-val">$500</span></div><input id="g03-e3-tcp" type="range" min="400" max="1000" step="25" value="500" oninput="drawG03Ej3()" /></div>
         <div class="sl-card"><div class="sl-head"><span>TC Social ($/US$)</span><span id="g03-e3-tcs-v" class="sl-val">$550</span></div><input id="g03-e3-tcs" type="range" min="400" max="1100" step="25" value="550" oninput="drawG03Ej3()" /></div>
@@ -191,7 +493,35 @@ JS_GUIA_03DIC_60FPS = r"""
     </div>
 
     <div id="g03-sub-ej2b" class="g03-sub">
-      <div id="g03-ej2b-hilo" class="hilo-box"></div>
+      <details class="g03-enun" open>
+        <summary>
+          <span>Planteamiento Completo y Datos Clave — Ejercicio 2-bis: Exportadora de Muebles (Zona del Carbón)</span>
+          <span class="enun-badge">Ejercicio estrella de Fontaine (Subsidio + Agencia)</span>
+        </summary>
+        <div class="g03-enun-body">
+          Primera empresa exportadora de muebles en la zona del carbón: capacidad <b>4.000 u/año</b> a precio FOB fijo <b>US$600/u</b> (IVA no relevante). <b>Inversiones:</b> terreno <b>US$100k</b>, oficinas/talleres (materiales US$300k + MONC US$200k + MOC US$80k = <b>US$580k</b>) y maquinaria importada <b>US$500k</b> (incluye <b>arancel 10%</b>). Activos fijos se deprecian en <b>20 años</b> lineal; vida útil <b>infinita</b>. <b>CV/u:</b> Madera <b>US$192</b> (1,2 m³ × US$160), MONC <b>US$50</b>, MOSC <b>US$130</b>, Mat. nacionales <b>US$50</b>. <b>CF:</b> <b>US$250k/año</b> (solo 80% es costo social). <b>Mercado de madera aserrada:</b> el proyecto demanda <b>4.800 m³/año</b>; el mercado pasa de <b>50.000 m³ a US$150</b> a <b>53.000 m³ a US$160</b>, existiendo un <b>subsidio a productores de US$30/m³</b>. Tasa <b>12%</b>, FC MONC <b>0,5</b>, FC MOSC <b>0,7</b>, FCSD <b>1,06</b>, impuesto renta <b>15%</b>.
+          <div class="g03-chips">
+            <span class="g03-chip">Q=4.000 u × US$600 FOB = US$2,4M</span>
+            <span class="g03-chip">InvP=US$1.180k (Dep 20a = US$54k/a)</span>
+            <span class="g03-chip">Madera: 4.800 m³ | 50k→53k | Sub US$30</span>
+            <span class="g03-chip">MONC 0,5 | MOSC 0,7 | Div 1,06 | t=15%</span>
+            <span class="g03-chip">r = 12% (infinito)</span>
+            <span class="g03-chip gc-ask">Piden: a) Gráficos · b) VAN Privado y VANS · c) Ganadores y Perdedores exacto · d) Efectos indirectos</span>
+          </div>
+        </div>
+      </details>
+
+      <div class="g03-teoria">
+        <div class="g03-teoria-tit">Fuerza Teórica — ¿Por qué el subsidio encarece socialmente la madera?</div>
+        <ul>
+          <li><b>Separa de dónde salen los 4.800 m³ de madera:</b> la producción total solo subió en <b>+3.000 m³</b> (de 50k a 53k); por lo tanto, los <b>1.800 m³ faltantes</b> salen de otros compradores que dejaron de comprar madera (bajan de 50k a 48,2k).</li>
+          <li><b>Dos precios distintos por culpa del subsidio (US$30):</b> los otros consumidores valoran sus 1.800 m³ al precio que ellos pagan (<b>P<sub>c</sub>: US$150 → 160</b>, promedio US$155). Pero producir los 3.000 m³ nuevos cuesta lo que recibe el productor (<b>P<sub>p</sub> = P<sub>c</sub> + $30 = US$180 → 190</b>, promedio US$185). Por eso el costo social real (<b>US$834k</b>) es <b>US$66k más caro</b> que el gasto privado (US$768k).</li>
+          <li><b>Truco del Enfoque Agencia (c):</b> el país es la suma de 5 bolsillos: <i>Inversionista + Trabajadores + Productores de madera + Otros consumidores de madera + Fisco/Divisas</i>. Si tus cuentas están bien, la suma da <b>al centavo el mismo VANS</b> que Eficiencia.</li>
+        </ul>
+      </div>
+
+      <div id="g03-cuad-ej2b" class="g03-cuad"></div>
+
       <div class="sliders-grid">
         <div class="sl-card"><div class="sl-head"><span>Subsidio Madera (US$/m³)</span><span id="g03-e2b-sub-v" class="sl-val">US$ 30</span></div><input id="g03-e2b-sub" type="range" min="0" max="60" step="5" value="30" oninput="drawG03Ej2b()" /></div>
         <div class="sl-card"><div class="sl-head"><span>Factor Divisa (FCSD)</span><span id="g03-e2b-div-v" class="sl-val">1,06</span></div><input id="g03-e2b-div" type="range" min="1.00" max="1.20" step="0.01" value="1.06" oninput="drawG03Ej2b()" /></div>
@@ -216,7 +546,35 @@ JS_GUIA_03DIC_60FPS = r"""
     </div>
 
     <div id="g03-sub-ej4" class="g03-sub">
-      <div id="g03-ej4-hilo" class="hilo-box"></div>
+      <details class="g03-enun" open>
+        <summary>
+          <span>Planteamiento Completo y Datos Clave — Ejercicio 4: Pequeños Artesanos Exportadores (5 años)</span>
+          <span class="enun-badge">Sin necesidad de abrir la guía PDF</span>
+        </summary>
+        <div class="g03-enun-body">
+          Artesanos producen <b>120.000 u/año</b> a <b>$580/u</b>. Exportan <b>80.000 u el Año 1</b> y suben <b>+10.000 u/año</b> (hasta 120k el Año 5); la diferencia se vende en el mercado interno, donde el precio baja de <b>$600 a $580</b>. <b>CF/u:</b> MOC $5, MONC $5, G. varios $5. <b>CV/u:</b> MP importada $100, MP nacional $100, MOC $30, MONC $120. La mayor demanda hace subir el precio de la MP nacional en <b>+$10</b> (producción 500k → 740k). <b>Inversión $10M:</b> 40% equipos importados, 20% capital de trabajo, 20% equipos nacionales, 20% MONC (depreciación lineal 5 años). Externalidad positiva MIDEPLAN: <b>+$1.000.000/año</b>. Tipo de cambio oficial $100, social <b>+10% (FCSD = 1,10)</b>, FC MONC <b>0,7</b>. Crédito bancario al <b>10%</b> amortizado en 5 años. Tasa social <b>12%</b>. Valores netos.
+          <div class="g03-chips">
+            <span class="g03-chip">Q=120k/año (Exp 80k→120k | Nac 40k→0)</span>
+            <span class="g03-chip">Inv=$10M (40%Imp, 20%CT, 20%Nac, 20%MONC)</span>
+            <span class="g03-chip">FCSD=1,10 | MONC=0,7 | Ext=+$1M/año</span>
+            <span class="g03-chip">MP Nac sube +$10 (sin distorsión)</span>
+            <span class="g03-chip">r_soc = 12% (crédito 10% NO entra)</span>
+            <span class="g03-chip gc-ask">Piden: Determinar el VANS (5 años)</span>
+          </div>
+        </div>
+      </details>
+
+      <div class="g03-teoria">
+        <div class="g03-teoria-tit">Fuerza Teórica — 3 trampas puestas a propósito en este enunciado</div>
+        <ul>
+          <li><b>Trampa 1 (Crédito al 10% y depreciación 5 años):</b> en el VANS <b>NO entran</b> ni los intereses, ni la amortización del préstamo, ni la depreciación, ni la tasa del 10%. Solo descuentas el flujo social puro al <b>12%</b>.</li>
+          <li><b>Trampa 2 (MP nacional sin distorsión):</b> aunque el precio sube +$10 y la producción sube de 500k a 740k, como <b>no hay impuesto ni subsidio</b> en ese mercado, la oferta y la demanda coinciden y todo el costo social unitario es simplemente el precio promedio <b>(P<sub>0</sub> + P<sub>1</sub>) / 2</b> ($105 si parte en $100, o $95 si $100 ya incluye el alza).</li>
+          <li><b>Trampa 3 (Externalidad positiva + Capital de Trabajo):</b> el efecto demostración que MIDEPLAN valora en <b>+$1.000.000/año</b> se suma directo cada año, y los <b>$2.000.000</b> de Capital de Trabajo invertidos en t=0 se recuperan íntegros en el Año 5.</li>
+        </ul>
+      </div>
+
+      <div id="g03-cuad-ej4" class="g03-cuad"></div>
+
       <div class="g03-toggle-row">
         <button id="g03-e4-p105" class="act-btn primary" onclick="setG03Mp4(105)">MP Nacional: $100 → $110 (Pprom = $105)</button>
         <button id="g03-e4-p95" class="act-btn" onclick="setG03Mp4(95)">MP Nacional: $90 → $100 (Pprom = $95)</button>
@@ -234,13 +592,13 @@ JS_GUIA_03DIC_60FPS = r"""
     <div id="g03-sub-vet" class="g03-sub">
       <div id="g03-vet-tutor" class="tutor-box"></div>
       <div class="g03-box" style="margin:8px 0;">
-        <div class="g03-box-tit">Taxonomía Exacta del Valor Económico Total (VET)</div>
+        <div class="g03-box-tit">Taxonomía Exacta del Valor Económico Total (VET) — Lista para memorizar</div>
         <table class="cl-tbl">
-          <thead><tr><th>Rama del VET</th><th>Categoría</th><th>Qué mide (y ejemplo de prueba)</th></tr></thead>
+          <thead><tr><th>Rama del VET</th><th>Categoría</th><th>Qué mide (y cómo responder en prueba)</th></tr></thead>
           <tbody>
             <tr><td><b>Valor de Uso (VU)</b></td><td>Uso Directo (VUD)</td><td style="text-align:left;font-family:inherit;">Consumo o disfrute <b>HOY</b> (madera, agua, pesca, turismo/recreación en parque).</td></tr>
             <tr><td><b>Valor de Uso (VU)</b></td><td>Uso Indirecto (VUI)</td><td style="text-align:left;font-family:inherit;">Funciones ecosistémicas <b>HOY</b> (captura de CO₂, regulación hídrica, polinización).</td></tr>
-            <tr class="ra2-highlight-row"><td><b>Valor de Uso (VU)</b></td><td>Valor de Opción (VO)</td><td style="text-align:left;font-family:inherit;"><b>Tercera categoría propia:</b> pagar hoy por mantener abierta la opción de uso potencial <b>FUTURO</b> (tanto directo como indirecto).</td></tr>
+            <tr class="ra2-highlight-row"><td><b>Valor de Uso (VU)</b></td><td>Valor de Opción (VO)</td><td style="text-align:left;font-family:inherit;"><b>Tercera categoría propia dentro de Uso:</b> pagar hoy por mantener abierta la opción de uso potencial <b>FUTURO</b> (puede ser directo o indirecto más adelante).</td></tr>
             <tr><td><b>Valor de No Uso (VNU)</b></td><td>Valor de Existencia (VE)</td><td style="text-align:left;font-family:inherit;">Valorar que una especie/ecosistema exista (ej. huemul, ballenas) sin planear visitarlo nunca.</td></tr>
             <tr><td><b>Valor de No Uso (VNU)</b></td><td>Valor de Legado (VL)</td><td style="text-align:left;font-family:inherit;">Conservar el recurso hoy para que lo disfruten las <b>generaciones futuras</b>.</td></tr>
           </tbody>
@@ -332,13 +690,13 @@ JS_GUIA_03DIC_60FPS = r"""
     document.getElementById("g03-e1-klic").textContent = fClp(maxPago);
     document.getElementById("g03-e1-klics").textContent = maxPago < 0 ? "Paga $0 (pide subsidio)" : "Máx. oferta al Estado";
 
-    document.getElementById("g03-ej1-hilo").innerHTML = `
-      <div class="hilo-head"><span class="hilo-title">Hilo Conductor — Aeropuerto (Externalidad + Impuesto + Licitación)</span><span class="hilo-sub">Ejercicio 1 · Guía Prueba 03 Dic</span></div>
-      <div class="hilo-steps">
-        <div class="hilo-step hs-b"><span class="hilo-conn hc-b">1. Elasticidad</span>Bajar la tarifa 30% ($5.000 → $3.500) con ε = −1,43 sube los viajes en <b>+${fmtInt(dQ)}</b> hasta <b>Q<sub>1</sub> = ${fmtInt(Q1)}</b> (bajo la capacidad 120k).</div>
-        <div class="hilo-step hs-g"><span class="hilo-conn hc-g">2. Eficiencia = Agencia</span>Sumando AD (${fClp(AD)}) + Ahorro Q<sub>0</sub> (${fClp(ahorQ0)}) − Costo nuevos (${fClp(cosDQ)}) − ΔCF ($20M) obtenemos <b>BNS = ${fClp(BNS)}/año</b>.</div>
-        <div class="hilo-step ${VANS >= 0 ? 'hs-g' : 'hs-r'}"><span class="hilo-conn ${VANS >= 0 ? 'hc-g' : 'hc-r'}">3. Decisión</span><b>VAN Privado = ${fClp(VANp)}</b> (no conviene), pero <b>VANS = ${fClp(VANS)}</b> (sí conviene al país). En licitación 10a al ${fmtDec(rLic*100,1)}%, el privado exige subsidio de <b>${fClp(Math.max(0, -maxPago))}</b>.</div>
-      </div>`;
+    renderCuaderno("ej1", "Ejercicio 1 (Aeropuerto)", [
+      { tit: "Calcula Q1 con elasticidad", desc: "La tarifa cae 30% ((3.500 − 5.000)/5.000 = −0,30). Multiplica por ε = −1,43 y súmalo a Q0 = 70.000 (verifica que no pase de 120.000).", eq: `dQ = 70.000 × (-1,43) × (-0,30) = +${fmtInt(dQ)}`, res: `Q1 = ${fmtInt(Q1)} pax` },
+      { tit: "Anota tu tabla de precios y costos", desc: "Resta el impuesto ($500) a Pc para sacar Pp, y suma la externalidad ($" + ext + ") a CmgP para sacar CmgS.", eq: `Sin proy: Pc=$5.000, Pp=$4.500, CmgP=$1.500, CmgS=$${fmtInt(CmgS0)} | Con proy: Pc=$3.500, Pp=$3.000, CmgP=$500, CmgS=$${fmtInt(CmgS1)}`, res: "Tabla lista" },
+      { tit: "Evalúa VAN Privado (incremental)", desc: "Saca BN sin proyecto (BN0), BN con proyecto (BN1), resta para tener ΔBN y divide por r = " + fmtDec(rSoc*100,1) + "% (perpetuidad).", eq: `BN0=${fClp(BN0)} | BN1=${fClp(BN1)} | ΔBN=${fClp(dBN)} | VAN = -1.000M + ΔBN / ${fmtDec(rSoc,3)}`, res: `VANp = ${fClp(VANp)}` },
+      { tit: "Evalúa VANS Social (Eficiencia)", desc: "Suma el trapecio AD + el ahorro de costos en los 70k viajes antiguos, y resta el costo social de los nuevos viajes y el alza de CF ($20M).", eq: `BNS = ${fClp(AD)} + ${fClp(ahorQ0)} - ${fClp(cosDQ)} - $20M = ${fClp(BNS)} | VANS = -800M + BNS / ${fmtDec(rSoc,3)}`, res: `VANS = ${(VANS>=0?"+":"")+fClp(VANS)}` },
+      { tit: "Resuelve la licitación (c)", desc: "El concesionario nuevo recibe todo BN1 por 10 años al " + fmtDec(rLic*100,1) + "% y debe invertir $1.000M. Calcula el factor de anualidad FA.", eq: `FA(${fmtDec(rLic*100,1)}%, 10) = ${fmtDec(fa10,4)} | Pago = -1.000M + ${fClp(BN1)} × ${fmtDec(fa10,4)}`, res: maxPago < 0 ? `Paga $0 (pide subsidio ${fClp(-maxPago)})` : `Máx. ${fClp(maxPago)}` }
+    ]);
 
     renderFormulaStrip("g03-e1-fstrip", [
       { step: "PASO 1", lbl: "Nuevo Flujo (Elasticidad)", col: "#1D4ED8", eq: `ΔQ = Q<sub>0</sub> · ε · (ΔP / P<sub>0</sub>)`, sub: `70.000 × (−1,43) × (−0,30) = +${fmtInt(dQ)} ⇒ Q<sub>1</sub> = ${fmtInt(Q1)}`, plain: `Precios clave: P<sub>c</sub> baja $5.000→$3.500; P<sub>p</sub> baja $4.500→$3.000; Cmg<sub>S</sub> baja $${fmtInt(CmgS0)}→$${fmtInt(CmgS1)}.` },
@@ -411,13 +769,13 @@ JS_GUIA_03DIC_60FPS = r"""
     document.getElementById("g03-e2-kvans").textContent = (VANS >= 0 ? "+" : "") + fClp(VANS);
     document.getElementById("g03-e2-kvanss").textContent = VANS >= 0 ? `Conviene (${g03H2}a, FA=${fmtDec(fa,3)})` : "No conviene";
 
-    document.getElementById("g03-ej2-hilo").innerHTML = `
-      <div class="hilo-head"><span class="hilo-title">Hilo Conductor — Puente vs. Barcaza (Guía Prueba 03 Dic)</span><span class="hilo-sub">Ojo con tasa 12% y rescate de barcazas (+$50M)</span></div>
-      <div class="hilo-steps">
-        <div class="hilo-step hs-b"><span class="hilo-conn hc-b">1. Corregimos costos</span>Eliminando IVA (19%), arancel (11%), depreciación ($0) e intereses ($0), el puente cuesta <b>${fClp(invS)}</b> y la barcaza <b>${fClp(cmgS,2)}/pax</b>.</div>
-        <div class="hilo-step hs-p"><span class="hilo-conn hc-p">2. Liberación + Demanda</span>Ahorro en 100k viajes (LR = ${fClp(LR)}) + 150k viajes nuevos (AD = ${fClp(AD)}) ⇒ <b>BNS = ${fClp(BNS)}/año</b> + rescate embarcaciones (${fClp(emb)}).</div>
-        <div class="hilo-step hs-g"><span class="hilo-conn hc-g">3. Resultado (${g03H2} años)</span>Descontando al ${fmtDec(r*100,1)}% (FA = ${fmtDec(fa,4)}), resulta <b>VANS = ${(VANS>=0?"+":"")+fClp(VANS)}</b>: conviene construir el puente.</div>
-      </div>`;
+    renderCuaderno("ej2", "Ejercicio 2 (Puente vs. Barcaza)", [
+      { tit: "Saca tus 2 factores base", desc: "Anota en una esquina del cuaderno los factores que se repiten en ambas tablas (Depreciación e Intereses = 0).", eq: "F_imp = 1,06 / (1,19 × 1,11) = 0,8025 | F_nac = 1 / 1,19 = 0,8403 | MOC=1 | MOSC=0,8 | MONC=0,7", res: "Factores listos" },
+      { tit: "Corrige la Inversión del Puente ($2.000M)", desc: "Multiplica cada porcentaje por $2.000M y por su factor social (7% MOC, 9% MOSC, 17% MONC, 25% Imp, 27% Nac).", eq: "Is = 140M + 144M + 238M + 401,24M + 453,78M", res: `Is = ${fClp(invS)}` },
+      { tit: "Corrige el Costo Marginal de la Barcaza ($1.000/u)", desc: "Misma receta sobre $1.000: 8% MOC, 10% MOSC, 5% MONC, 47% Imp (Comb 35 + Rep 12), 22% Nac (Rep 15 + Var 7).", eq: "CmgS = 80 + 80 + 35 + 377,17 + 184,87", res: `CmgS = ${fClp(cmgS,2)}/pax` },
+      { tit: "Calcula Beneficio Anual (LR + AD) y rescate barcazas", desc: "Ahorras CmgS en los 100k viajes antiguos (LR) y ganas el trapecio de 150k viajes nuevos (AD). Suma +$50M de barcazas en t=0.", eq: `VSP = ${fClp(LR)} + ${fClp(AD)} = ${fClp(VSP)}${esPeaje ? "" : " | BNS = VSP − $25M"}`, res: `BNS = ${fClp(BNS)}/año` },
+      { tit: "Trae a Valor Presente y saca el VANS", desc: `Usa FA(${fmtDec(r*100,1)}%, ${g03H2} años) = ${fmtDec(fa,4)}, resta la inversión y suma las embarcaciones liberadas.`, eq: `VANS = -${fClp(invS)} + ${fClp(emb)} + ${fClp(BNS)} × ${fmtDec(fa,4)}`, res: `VANS = ${(VANS>=0?"+":"")+fClp(VANS)}` }
+    ]);
 
     renderFormulaStrip("g03-e2-fstrip", [
       { step: "PASO 1", lbl: "Factores Sociales", col: "#1D4ED8", eq: `F<sub>imp</sub> = 1,06 / (1,19·1,11) = 0,8025`, sub: `F<sub>nac</sub> = 1/1,19 = 0,8403 · MOC 1,0 · MOSC 0,8 · MONC 0,7 · Dep/Int = 0`, plain: `Las embarcaciones liberadas aportan +$40M × 1,25 = +$50.000.000 en t=0.` },
@@ -461,13 +819,12 @@ JS_GUIA_03DIC_60FPS = r"""
     document.getElementById("g03-e3-kvansb").textContent = (vB >= 0 ? "+" : "") + fClp(vB);
     document.getElementById("g03-e3-kvansc").textContent = (vC >= 0 ? "+" : "") + fClp(vC);
 
-    document.getElementById("g03-ej3-hilo").innerHTML = `
-      <div class="hilo-head"><span class="hilo-title">Hilo Conductor — Economía Abierta (5 años, r = ${fmtDec(r*100,1)}%)</span><span class="hilo-sub">Ejercicio 3 · FCSD = ${fmtDec(fcsd,2)}</span></div>
-      <div class="hilo-steps">
-        <div class="hilo-step hs-b"><span class="hilo-conn hc-b">1. Todo lo transable × FCSD</span>Exportaciones ($50M), sustitución ($50M), insumos exportables ($50M) e inversión externa (US$100k) se multiplican por <b>${fmtDec(fcsd,2)}</b>.</div>
-        <div class="hilo-step hs-p"><span class="hilo-conn hc-p">2. Detalle consumo interno</span>Al venderse a US$8 (vs. US$10 externo), hay <b>${fmtInt(qCons)} unidades</b> cuyo precio medio DAP es <b>US$9</b>.</div>
-        <div class="hilo-step hs-g"><span class="hilo-conn hc-g">3. En cualquier variante</span>Tanto en Privado (${fClp(vanP)}) como en Social A/B/C (${fClp(vA)} a ${fClp(vC)}), el proyecto es altamente rentable (<b>VANS &gt; VAN</b>).</div>
-      </div>`;
+    renderCuaderno("ej3", "Ejercicio 3 (Economía Abierta 5 años)", [
+      { tit: "Calcula FCSD y Factor de Anualidad (5 años)", desc: "Divide el tipo de cambio social por el privado y saca el FA para 5 años al " + fmtDec(r*100,1) + "%.", eq: `FCSD = ${tcs} / ${tcp} = ${fmtDec(fcsd,4)} | FA = [1 − (1+${fmtDec(r,3)})^(-5)] / ${fmtDec(r,3)}`, res: `FA = ${fmtDec(fa,6)}` },
+      { tit: "Haz primero la columna Privada (fácil)", desc: "Pasa los US$100.000 de inversión a pesos con TC=$" + tcp + ", suma ingresos ($150M) y resta costos ($100M).", eq: `InvP = $20M + 100k×${tcp} = ${fClp(invP)} | BN = $50M | VANp = -${fClp(invP)} + $50M × ${fmtDec(fa,4)}`, res: `VANp = ${fClp(vanP)}` },
+      { tit: "Corrige inversión y costos sociales", desc: "Solo los bienes internacionales y los insumos exportables llevan × FCSD; los no transables quedan igual.", eq: `InvS = $20M + 100k×${tcs} = ${fClp(invS)} | CosS = $50M×${fmtDec(fcsd,2)} + $50M = ${fClp(cosS)}`, res: `InvS=${fClp(invS)} · CosS=${fClp(cosS)}` },
+      { tit: "Calcula Ingresos Sociales (y revisa consumo interno)", desc: "Exp + Sust = $100M × " + fmtDec(fcsd,2) + " = " + fClp(expSust) + ". Para el consumo interno ($50M a US$8 = " + fmtInt(qCons) + " u), el precio promedio entre US$10 y US$8 es US$9.", eq: `Var B (US$9×$${tcp}): Ing=${fClp(expSust+cB)}, BN=${fClp(expSust+cB-cosS)} | Var C (US$9×$${tcs}): BN=${fClp(expSust+cC-cosS)}`, res: `VANS B = ${fClp(vB)}` }
+    ]);
 
     renderFormulaStrip("g03-e3-fstrip", [
       { step: "PASO 1", lbl: "Factor Divisa y Anualidad", col: "#1D4ED8", eq: `FCSD = TC* / TC &nbsp;|&nbsp; FA = [1 − (1+r)<sup>−5</sup>] / r`, sub: `FCSD = ${tcs}/${tcp} = ${fmtDec(fcsd,4)} · FA = ${fmtDec(fa,6)}`, plain: `Bienes no transables ($20M inv. y $50M costos) quedan iguales sin multiplicar por FCSD.` },
@@ -520,13 +877,13 @@ JS_GUIA_03DIC_60FPS = r"""
     document.getElementById("g03-e2b-kvans").textContent = (vans >= 0 ? "+" : "") + fUsd(vans, 0);
     document.getElementById("g03-e2b-kbns").textContent = `BNS = ${fUsd(bns, 0)}/año`;
 
-    document.getElementById("g03-ej2b-hilo").innerHTML = `
-      <div class="hilo-head"><span class="hilo-title">Hilo Conductor — Muebles Zona del Carbón (Subsidio + Agencia Exacta)</span><span class="hilo-sub">Ejercicio 2-bis · Fontaine</span></div>
-      <div class="hilo-steps">
-        <div class="hilo-step hs-r"><span class="hilo-conn hc-r">1. Trampa de la madera</span>De los 4.800 m³, +3.000 m³ son nueva oferta (valorados a <b>Pp = US$${Pp0}→${Pp1}</b> por el subsidio) y 1.800 m³ son menor consumo (a <b>Pc = US$150→160</b>) ⇒ <b>CS = ${fUsd(csMad,0)}</b>.</div>
-        <div class="hilo-step hs-g"><span class="hilo-conn hc-g">2. Exportación + MO barata</span>Las exportaciones ganan prima de divisa (${fUsd(vsp,0)}) y la MO deprimida (FC 0,5 y 0,7) baja fuertemente el costo social.</div>
-        <div class="hilo-step hs-b"><span class="hilo-conn hc-b">3. Cuadre al centavo</span>Sumar Privado + Trabajadores + Prod. Madera + Cons. Madera + Fisco da exactamente <b>${fUsd(vans,2)} = VANS</b>.</div>
-      </div>`;
+    renderCuaderno("ej2b", "Ejercicio 2-bis (Muebles Zona del Carbón)", [
+      { tit: "Calcula el VAN Privado (con escudo fiscal de depreciación 20a)", desc: "Inv = US$1.180k; Ing = US$2.400k; CT = US$1.938k ⇒ EBITDA = US$462k. Dep = (580k+500k)/20 = US$54k/a (escudo 15% = US$8.100/a por 20 años).", eq: `VANp = -1.180.000 + (462.000×0,85)/${fmtDec(r,3)} + 8.100×${fmtDec(fa20,4)}`, res: `VANp = +${fUsd(vanP,2)}` },
+      { tit: "Corrige la Inversión Social", desc: "Limpia arancel 10% en maquinaria y aplica FCSD " + fmtDec(fcsd,2) + "; en oficinas aplica FC MONC 0,5.", eq: `InvS = 100k + 300k + (200k×0,5) + 80k + (500k/1,10)×${fmtDec(fcsd,2)}`, res: `InvS = ${fUsd(invS,2)}` },
+      { tit: "Resuelve el mercado de la Madera (4.800 m³) con subsidio", desc: "Nueva oferta = +3.000 m³ valorados a Pp promedio (" + (Pp0+Pp1)/2 + "); menor consumo otros = 1.800 m³ valorados a Pc promedio (155).", eq: `CS_mad = 3.000×${(Pp0+Pp1)/2} + 1.800×155 = ${fUsd(csMadProd,0)} + ${fUsd(csMadCons,0)}`, res: `CS_mad = ${fUsd(csMad,0)}/año` },
+      { tit: "Saca VSP, Costo Social Total y VANS perpetuo", desc: "VSP = 2.400k × " + fmtDec(fcsd,2) + " = " + fUsd(vsp,0) + ". CT_S = CS_mad + 100k(MONC) + 364k(MOSC) + 200k(Mat) + 200k(CF 80%).", eq: `BNS = ${fUsd(vsp,0)} - ${fUsd(ctS,0)} = ${fUsd(bns,0)} | VANS = -${fUsd(invS,2)} + BNS/${fmtDec(r,3)}`, res: `VANS = +${fUsd(vans,2)}` },
+      { tit: "Cuadra Ganadores y Perdedores (c)", desc: "Suma los 5 actores en Valor Presente (tabla inferior derecha) y comprueba que coincide al centavo con el VANS.", eq: `Priv + Trab + Prod.Mad + Cons.Mad + Fisco/Div`, res: `Suma = +${fUsd(vans,2)} (Exacto)` }
+    ]);
 
     renderFormulaStrip("g03-e2b-fstrip", [
       { step: "PASO 1", lbl: "Costo Social Madera (Con Subsidio)", col: "#DC2626", eq: `CS<sub>mad</sub> = ΔQ<sub>O</sub>·P̄<sub>p</sub> + ΔQ<sub>D</sub>·P̄<sub>c</sub>`, sub: `3.000·(${(Pp0+Pp1)/2}) + 1.800·(155) = ${fUsd(csMadProd,0)} + ${fUsd(csMadCons,0)} = ${rChip(fUsd(csMad,0))}`, plain: `Por culpa del subsidio de US$${sub}/m³, la madera cuesta socialmente ${fUsd(csMad-768000,0)} más que lo que paga la empresa ($768k).` },
@@ -587,13 +944,12 @@ JS_GUIA_03DIC_60FPS = r"""
     document.getElementById("g03-e4-kct").textContent = fClp(ctS);
     document.getElementById("g03-e4-kvans").textContent = (vans >= 0 ? "+" : "") + fClp(vans);
 
-    document.getElementById("g03-ej4-hilo").innerHTML = `
-      <div class="hilo-head"><span class="hilo-title">Hilo Conductor — Artesanos Exportadores (5 años al 12%)</span><span class="hilo-sub">Ejercicio 4 · Crédito al 10% y depreciación NO entran</span></div>
-      <div class="hilo-steps">
-        <div class="hilo-step hs-b"><span class="hilo-conn hc-b">1. Regla social</span>Descartamos el crédito al 10% (financiamiento) y la depreciación; descontamos a la tasa social del <b>12%</b> con I<sub>S</sub> = <b>$9.800.000</b>.</div>
-        <div class="hilo-step hs-p"><span class="hilo-conn hc-p">2. Mix creciente</span>Cada año pasan 10k u. desde mercado interno ($590 P<sub>prom</sub>) hacia exportación ($580 × 1,10 = $638) + <b>$1.000.000/año</b> externalidad MIDEPLAN.</div>
-        <div class="hilo-step hs-g"><span class="hilo-conn hc-g">3. Resultado</span>Con MP nacional a P<sub>prom</sub> = $${g03Mp4}/u, el proyecto genera <b>VANS = +${fClp(vans)}</b>: altamente conveniente.</div>
-      </div>`;
+    renderCuaderno("ej4", "Ejercicio 4 (Artesanos Exportadores 5 años)", [
+      { tit: "Calcula la Inversión Social (t=0)", desc: "De los $10M: 40% equipos importados (×1,10), 20% CT (×1), 20% equipos nac. (×1), 20% MONC (×0,7). Ignora el crédito al 10%.", eq: "InvS = 4M×1,10 + 2M + 2M + 2M×0,7 = 4,4M + 2M + 2M + 1,4M", res: "InvS = $9.800.000" },
+      { tit: "Saca Costos Sociales Fijos y Variables anuales (120.000 u)", desc: "CF = 120k × (5 + 5×0,7 + 5) = $1,62M. CV/u = 100×1,10 (MP imp) + " + g03Mp4 + " (MP nac Pprom) + 30 (MOC) + 120×0,7 (MONC).", eq: `CT_S = $1.620.000 + 120.000 × ${224 + g03Mp4}`, res: `CT_S = ${fClp(ctS)}/año` },
+      { tit: "Calcula el precio social de venta (exportación vs. nacional)", desc: "Exportado: $580 × 1,10 = $638/u. Mercado interno (baja de $600 a $580): promedio = $590/u.", eq: "VSP_t = Q_exp × $638 + Q_nac × $590 (Año 1: 80k/40k → Año 5: 120k/0)", res: "Año 1: $74.640.000 → Año 5: $76.560.000" },
+      { tit: "Arma la tabla de 5 años y descuenta al 12%", desc: "Cada año: Flujo = VSP_t + $1.000.000 (externalidad MIDEPLAN) − CT_S" + (recCt ? " (+$2.000.000 recuperación CT en Año 5)." : "."), eq: `VANS = -$9.800.000 + ∑ Flujo_t / (1,12)^t`, res: `VANS = +${fClp(vans)}` }
+    ]);
 
     renderFormulaStrip("g03-e4-fstrip", [
       { step: "PASO 1", lbl: "Valor Social Unitario Ventas", col: "#1D4ED8", eq: `P*<sub>exp</sub> = 580·1,10 = $638 &nbsp;|&nbsp; P*<sub>nac</sub> = (600+580)/2 = $590`, sub: `Externalidad positiva MIDEPLAN: +$1.000.000/año`, plain: `Como la MP nacional no tiene distorsión, se valora a su precio promedio ($${g03Mp4}/u).` },
@@ -731,10 +1087,10 @@ JS_GUIA_03DIC_60FPS = r"""
         tab: "guia_03dic",
         sub: null,
         retoIdx: 12,
-        title: "12. [03 Dic · PRUEBA] Guía Completa: Aeropuerto, Puente, Econ. Abierta, Muebles, Artesanos y VET",
-        s1: "<b>Paso 1 — Explora los 5 Ejercicios:</b> Usa los 6 botones superiores (Aeropuerto, Puente, Economía Abierta, Muebles, Artesanos y VET) para interactuar con los gráficos y escenarios en vivo.",
-        s2: "<b>Paso 2 — Fórmulas de la Prueba:</b> Revisa las tarjetas paso a paso y compara Eficiencia vs. Agencia en Aeropuerto y Muebles, más los factores de corrección en Puente y Economía Abierta.",
-        s3: "<b>Paso 3 — Teoría VET y Autoevaluación:</b> Abre la pestaña <b>Teoría: VET y Turismo</b> para repasar Valor de Opción, la conexión Reciclaje↔Turismo y validar las 4 preguntas rápidas."
+        title: "12. [03 Dic · PRUEBA] Guía Completa: Modo Cuaderno + Teoría + 5 Ejercicios y VET",
+        s1: "<b>Paso 1 — Planteamiento, Teoría y Gráfico:</b> Lee el planteamiento completo (no necesitas el PDF), revisa el bloque verde de 'Por qué se hace así' e interactúa con el gráfico.",
+        s2: "<b>Paso 2 — Modo Cuaderno en Papel:</b> Activa <b>Modo Ciego</b> en la hoja paso a paso para ir resolviendo en papel y haciendo clic en cada resultado solo para comprobar.",
+        s3: "<b>Paso 3 — Teoría VET y Autoevaluación:</b> Revisa el bloque teórico y contesta las 4 preguntas rápidas en la pestaña <b>Teoría: VET y Turismo</b>."
       });
       const sel = document.getElementById("learn-topic-sel");
       if (sel) {
@@ -749,7 +1105,7 @@ JS_GUIA_03DIC_60FPS = r"""
       PRAC_RETOS.push({
         id: "r13", topicIdx: LEARN_TOPICS.length - 1, short: "13. Guía 03 Dic",
         title: "Simulacro Prueba 03 Dic — Aeropuerto, Muebles (Subsidio) y Valor de Opción",
-        enun: "Verifica los 4 puntos clave de la <b>Guía de Evaluación Integrada de Proyectos</b> que entran en la prueba de mañana:",
+        enun: "Verifica los 3 puntos clave de la <b>Guía de Evaluación Integrada de Proyectos</b> que entran en la prueba de mañana:",
         qs: [
           { lbl: "1. En el Aeropuerto (Q1 = 100.030, r = 12% perpetuo), el VANS social aproximado ($ millones) es:", type: "num", ans: 505, tol: 0.02, ph: "ej. 505" },
           { lbl: "2. En Muebles Zona del Carbón, ¿cuál es el Costo Social anual de los 4.800 m³ de madera con subsidio (US$)?", type: "num", ans: 834000, tol: 0.02, ph: "ej. 834000" },

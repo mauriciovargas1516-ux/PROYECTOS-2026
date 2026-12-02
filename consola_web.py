@@ -1682,7 +1682,6 @@ if vista_activa.startswith("1."):
         """,
         unsafe_allow_html=True,
     )
-    render_barra_calendario(ramo_actual="proyectos")
     if callable(renderizar_simuladores_fluidos_60fps):
         try:
             renderizar_simuladores_fluidos_60fps(modo_catedra=bool(st.session_state.modo_catedra_oculto or _es_url_catedra))
@@ -1690,6 +1689,7 @@ if vista_activa.startswith("1."):
             renderizar_simuladores_fluidos_60fps()
     else:
         st.warning("Verifica que 'motor_fluidez_vectores_sni.py' esté en la raíz del repositorio.")
+    render_barra_calendario(ramo_actual="proyectos", expanded=False)
 
 
 # ==============================================================================

@@ -1,0 +1,381 @@
+{
+  "repo": "PROYECTOS-2026",
+  "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
+  "carpeta": "apuntes_moodle",
+  "total_archivos": 36,
+  "resumen_ra": {
+    "General": 11,
+    "RA1": 20,
+    "RA2": 5
+  },
+  "por_ra": {
+    "General": [
+      "Evaluación Integrada de Proyectos.pdf",
+      "Evaluación Social Mangueras rev.docx",
+      "Ideas de proyectos con comentarios.rar",
+      "INFORME PROYECTO PAPEL CIRCULAR REV.docx",
+      "Informe Valorización Cascara de Huevo Rev.docx",
+      "Notas.pdf",
+      "Pauta para el proyecto (1).pdf",
+      "Pauta para el proyecto.pdf",
+      "Proyecto Aceite.docx",
+      "Proyecto textil - REV.docx",
+      "Vargas,Muñoz,Jofre, REV.docx"
+    ],
+    "RA1": [
+      "Cepal, Ortegon , et al, 2005.pdf",
+      "Clase 1 E Social.pdf",
+      "Clase 2 E Social.pdf",
+      "Clase 2-4 E Social.pdf",
+      "Clase 3 E Social.pdf",
+      "Clase1 (18 ago).pdf",
+      "Clase2.pdf",
+      "Clase3.pdf",
+      "doc00928920260916113419.pdf",
+      "Ejercicio arbol de problemas y objetivos.pdf",
+      "MARCO LOGICO.pdf",
+      "METODOLOGIA-GENERAL-2025.pdf",
+      "Metodologia_GIRS_vf.pdf",
+      "notas producto RA1.pdf",
+      "Precios-Sociales-2026.pdf",
+      "Presentación_2.pdf",
+      "Proceso2 RA1.pdf",
+      "RIS_Residuos-solidos-domic-y-asimil_2026.pdf",
+      "Texto Fontaine_Evaluación_Social_de_Proyectos.pdf",
+      "Trabajo 1.pdf"
+    ],
+    "RA2": [
+      "Clase EA 1.pdf",
+      "Clase EA 3.pdf",
+      "Clase EA 4.pdf",
+      "Clase EA 5.pdf",
+      "Clse 16 nov.pdf"
+    ]
+  },
+  "archivos": [
+    {
+      "archivo": "Evaluación Integrada de Proyectos.pdf",
+      "ra": "General",
+      "ra_motivo": "keyword_general",
+      "modulo": "INTRODUCCIÓN",
+      "ubicacion": "Pestaña del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23005",
+      "ruta_repo": "apuntes_moodle/Evaluación Integrada de Proyectos.pdf"
+    },
+    {
+      "archivo": "Evaluación Social Mangueras rev.docx",
+      "ra": "General",
+      "ra_motivo": "keyword_general",
+      "modulo": "Trabajos con comentarios",
+      "ubicacion": "Pestaña del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=44412",
+      "ruta_repo": "apuntes_moodle/Evaluación Social Mangueras rev.docx"
+    },
+    {
+      "archivo": "Ideas de proyectos con comentarios.rar",
+      "ra": "General",
+      "ra_motivo": "keyword_general",
+      "modulo": "TRABAJO",
+      "ubicacion": "Pestaña del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=42319",
+      "ruta_repo": "apuntes_moodle/Ideas de proyectos con comentarios.rar"
+    },
+    {
+      "archivo": "INFORME PROYECTO PAPEL CIRCULAR REV.docx",
+      "ra": "General",
+      "ra_motivo": "keyword_general",
+      "modulo": "Trabajos con comentarios",
+      "ubicacion": "Pestaña del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=44412",
+      "ruta_repo": "apuntes_moodle/INFORME PROYECTO PAPEL CIRCULAR REV.docx"
+    },
+    {
+      "archivo": "Informe Valorización Cascara de Huevo Rev.docx",
+      "ra": "General",
+      "ra_motivo": "keyword_general",
+      "modulo": "Trabajos con comentarios",
+      "ubicacion": "Pestaña del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=44412",
+      "ruta_repo": "apuntes_moodle/Informe Valorización Cascara de Huevo Rev.docx"
+    },
+    {
+      "archivo": "Notas.pdf",
+      "ra": "General",
+      "ra_motivo": "keyword_general",
+      "modulo": "NOTAS",
+      "ubicacion": "Pestaña del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=42493",
+      "ruta_repo": "apuntes_moodle/Notas.pdf"
+    },
+    {
+      "archivo": "Pauta para el proyecto (1).pdf",
+      "ra": "General",
+      "ra_motivo": "keyword_general",
+      "modulo": "LITERATURA",
+      "ubicacion": "Sección del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4068",
+      "ruta_repo": "apuntes_moodle/Pauta para el proyecto (1).pdf"
+    },
+    {
+      "archivo": "Pauta para el proyecto.pdf",
+      "ra": "General",
+      "ra_motivo": "keyword_general",
+      "modulo": "LITERATURA",
+      "ubicacion": "Sección del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4068",
+      "ruta_repo": "apuntes_moodle/Pauta para el proyecto.pdf"
+    },
+    {
+      "archivo": "Proyecto Aceite.docx",
+      "ra": "General",
+      "ra_motivo": "keyword_general",
+      "modulo": "Trabajos con comentarios",
+      "ubicacion": "Pestaña del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=44412",
+      "ruta_repo": "apuntes_moodle/Proyecto Aceite.docx"
+    },
+    {
+      "archivo": "Proyecto textil - REV.docx",
+      "ra": "General",
+      "ra_motivo": "keyword_general",
+      "modulo": "Trabajos con comentarios",
+      "ubicacion": "Pestaña del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=44412",
+      "ruta_repo": "apuntes_moodle/Proyecto textil - REV.docx"
+    },
+    {
+      "archivo": "Vargas,Muñoz,Jofre, REV.docx",
+      "ra": "General",
+      "ra_motivo": "keyword_general",
+      "modulo": "Trabajos con comentarios",
+      "ubicacion": "Pestaña del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=44412",
+      "ruta_repo": "apuntes_moodle/Vargas,Muñoz,Jofre, REV.docx"
+    },
+    {
+      "archivo": "Cepal, Ortegon , et al, 2005.pdf",
+      "ra": "RA1",
+      "ra_motivo": "keyword_tema",
+      "modulo": "LITERATURA",
+      "ubicacion": "Sección del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4068",
+      "ruta_repo": "apuntes_moodle/Cepal, Ortegon , et al, 2005.pdf"
+    },
+    {
+      "archivo": "Clase 1 E Social.pdf",
+      "ra": "RA1",
+      "ra_motivo": "modulo_moodle",
+      "modulo": "EVALUACIÓN SOCIAL DE PROYECTOS",
+      "ubicacion": "Pestaña del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23007",
+      "ruta_repo": "apuntes_moodle/Clase 1 E Social.pdf"
+    },
+    {
+      "archivo": "Clase 2 E Social.pdf",
+      "ra": "RA1",
+      "ra_motivo": "modulo_moodle",
+      "modulo": "EVALUACIÓN SOCIAL DE PROYECTOS",
+      "ubicacion": "Pestaña del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23007",
+      "ruta_repo": "apuntes_moodle/Clase 2 E Social.pdf"
+    },
+    {
+      "archivo": "Clase 2-4 E Social.pdf",
+      "ra": "RA1",
+      "ra_motivo": "modulo_moodle",
+      "modulo": "EVALUACIÓN SOCIAL DE PROYECTOS",
+      "ubicacion": "Pestaña del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23007",
+      "ruta_repo": "apuntes_moodle/Clase 2-4 E Social.pdf"
+    },
+    {
+      "archivo": "Clase 3 E Social.pdf",
+      "ra": "RA1",
+      "ra_motivo": "modulo_moodle",
+      "modulo": "EVALUACIÓN SOCIAL DE PROYECTOS",
+      "ubicacion": "Pestaña del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23007",
+      "ruta_repo": "apuntes_moodle/Clase 3 E Social.pdf"
+    },
+    {
+      "archivo": "Clase1 (18 ago).pdf",
+      "ra": "RA1",
+      "ra_motivo": "keyword_tema",
+      "modulo": "INTRODUCCIÓN",
+      "ubicacion": "Pestaña del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23005",
+      "ruta_repo": "apuntes_moodle/Clase1 (18 ago).pdf"
+    },
+    {
+      "archivo": "Clase2.pdf",
+      "ra": "RA1",
+      "ra_motivo": "keyword_tema",
+      "modulo": "INTRODUCCIÓN",
+      "ubicacion": "Pestaña del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23005",
+      "ruta_repo": "apuntes_moodle/Clase2.pdf"
+    },
+    {
+      "archivo": "Clase3.pdf",
+      "ra": "RA1",
+      "ra_motivo": "keyword_tema",
+      "modulo": "SISTEMA NACIONAL DE INVERSIONES",
+      "ubicacion": "Pestaña del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23006",
+      "ruta_repo": "apuntes_moodle/Clase3.pdf"
+    },
+    {
+      "archivo": "doc00928920260916113419.pdf",
+      "ra": "RA1",
+      "ra_motivo": "keyword_tema",
+      "modulo": "NOTAS",
+      "ubicacion": "Pestaña del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=42493",
+      "ruta_repo": "apuntes_moodle/doc00928920260916113419.pdf"
+    },
+    {
+      "archivo": "Ejercicio arbol de problemas y objetivos.pdf",
+      "ra": "RA1",
+      "ra_motivo": "keyword_tema",
+      "modulo": "SISTEMA NACIONAL DE INVERSIONES",
+      "ubicacion": "Pestaña del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23006",
+      "ruta_repo": "apuntes_moodle/Ejercicio arbol de problemas y objetivos.pdf"
+    },
+    {
+      "archivo": "MARCO LOGICO.pdf",
+      "ra": "RA1",
+      "ra_motivo": "keyword_tema",
+      "modulo": "SISTEMA NACIONAL DE INVERSIONES",
+      "ubicacion": "Pestaña del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23006",
+      "ruta_repo": "apuntes_moodle/MARCO LOGICO.pdf"
+    },
+    {
+      "archivo": "METODOLOGIA-GENERAL-2025.pdf",
+      "ra": "RA1",
+      "ra_motivo": "keyword_tema",
+      "modulo": "TRABAJO",
+      "ubicacion": "Pestaña del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=42319",
+      "ruta_repo": "apuntes_moodle/METODOLOGIA-GENERAL-2025.pdf"
+    },
+    {
+      "archivo": "Metodologia_GIRS_vf.pdf",
+      "ra": "RA1",
+      "ra_motivo": "keyword_tema",
+      "modulo": "TRABAJO",
+      "ubicacion": "Pestaña del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=42319",
+      "ruta_repo": "apuntes_moodle/Metodologia_GIRS_vf.pdf"
+    },
+    {
+      "archivo": "notas producto RA1.pdf",
+      "ra": "RA1",
+      "ra_motivo": "archivo_explicito",
+      "modulo": "NOTAS",
+      "ubicacion": "Pestaña del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=42493",
+      "ruta_repo": "apuntes_moodle/notas producto RA1.pdf"
+    },
+    {
+      "archivo": "Precios-Sociales-2026.pdf",
+      "ra": "RA1",
+      "ra_motivo": "keyword_tema",
+      "modulo": "LITERATURA",
+      "ubicacion": "Sección del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4068",
+      "ruta_repo": "apuntes_moodle/Precios-Sociales-2026.pdf"
+    },
+    {
+      "archivo": "Presentación_2.pdf",
+      "ra": "RA1",
+      "ra_motivo": "keyword_tema",
+      "modulo": "SISTEMA NACIONAL DE INVERSIONES",
+      "ubicacion": "Pestaña del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23006",
+      "ruta_repo": "apuntes_moodle/Presentación_2.pdf"
+    },
+    {
+      "archivo": "Proceso2 RA1.pdf",
+      "ra": "RA1",
+      "ra_motivo": "archivo_explicito",
+      "modulo": "NOTAS",
+      "ubicacion": "Pestaña del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=42493",
+      "ruta_repo": "apuntes_moodle/Proceso2 RA1.pdf"
+    },
+    {
+      "archivo": "RIS_Residuos-solidos-domic-y-asimil_2026.pdf",
+      "ra": "RA1",
+      "ra_motivo": "keyword_tema",
+      "modulo": "TRABAJO",
+      "ubicacion": "Pestaña del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=42319",
+      "ruta_repo": "apuntes_moodle/RIS_Residuos-solidos-domic-y-asimil_2026.pdf"
+    },
+    {
+      "archivo": "Texto Fontaine_Evaluación_Social_de_Proyectos.pdf",
+      "ra": "RA1",
+      "ra_motivo": "keyword_tema",
+      "modulo": "LITERATURA",
+      "ubicacion": "Sección del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4068",
+      "ruta_repo": "apuntes_moodle/Texto Fontaine_Evaluación_Social_de_Proyectos.pdf"
+    },
+    {
+      "archivo": "Trabajo 1.pdf",
+      "ra": "RA1",
+      "ra_motivo": "keyword_tema",
+      "modulo": "TRABAJO",
+      "ubicacion": "Pestaña del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=42319",
+      "ruta_repo": "apuntes_moodle/Trabajo 1.pdf"
+    },
+    {
+      "archivo": "Clase EA 1.pdf",
+      "ra": "RA2",
+      "ra_motivo": "modulo_moodle",
+      "modulo": "INTRODUCCIÓN A LA EVALUACIÓN AMBIENTAL",
+      "ubicacion": "Pestaña del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23008",
+      "ruta_repo": "apuntes_moodle/Clase EA 1.pdf"
+    },
+    {
+      "archivo": "Clase EA 3.pdf",
+      "ra": "RA2",
+      "ra_motivo": "modulo_moodle",
+      "modulo": "INTRODUCCIÓN A LA EVALUACIÓN AMBIENTAL",
+      "ubicacion": "Pestaña del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23008",
+      "ruta_repo": "apuntes_moodle/Clase EA 3.pdf"
+    },
+    {
+      "archivo": "Clase EA 4.pdf",
+      "ra": "RA2",
+      "ra_motivo": "modulo_moodle",
+      "modulo": "INTRODUCCIÓN A LA EVALUACIÓN AMBIENTAL",
+      "ubicacion": "Pestaña del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23008",
+      "ruta_repo": "apuntes_moodle/Clase EA 4.pdf"
+    },
+    {
+      "archivo": "Clase EA 5.pdf",
+      "ra": "RA2",
+      "ra_motivo": "modulo_moodle",
+      "modulo": "INTRODUCCIÓN A LA EVALUACIÓN AMBIENTAL",
+      "ubicacion": "Pestaña del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23008",
+      "ruta_repo": "apuntes_moodle/Clase EA 5.pdf"
+    },
+    {
+      "archivo": "Clse 16 nov.pdf",
+      "ra": "RA2",
+      "ra_motivo": "modulo_moodle",
+      "modulo": "INTRODUCCIÓN A LA EVALUACIÓN AMBIENTAL",
+      "ubicacion": "Pestaña del curso",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23008",
+      "ruta_repo": "apuntes_moodle/Clse 16 nov.pdf"
+    }
+  ]
+}

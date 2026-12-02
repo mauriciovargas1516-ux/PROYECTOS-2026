@@ -1026,7 +1026,8 @@ JS_EXPANSION_RA2_27NOV = r"""
       topTabs.querySelectorAll(".tab-btn").forEach(b => {
         const oc = b.getAttribute("onclick") || "";
         for (const [k, tg] of Object.entries(dateTags)) {
-          if (oc.includes(k) && !b.textContent.includes(tg)) {
+          const limpio = tg.replace("[", "").replace("]", "");
+          if (oc.includes(k) && !b.textContent.includes(tg) && !b.textContent.includes("(" + limpio + ")")) {
             b.textContent = b.textContent.replace(" (", " " + tg + " (");
           }
         }

@@ -183,3 +183,10 @@ def render_barra_calendario(ramo_actual: str | None = None, expanded: bool = Fal
                     use_container_width=True,
                     hide_index=True,
                 )
+
+    if ramo_actual == "proyectos":
+        try:
+            from motor_guia_prueba_03dic import render_guia_prueba_proyectos
+            render_guia_prueba_proyectos()
+        except Exception:
+            pass

@@ -2,9 +2,9 @@
   "repo": "PROYECTOS-2026",
   "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
   "carpeta": "apuntes_moodle",
-  "total_archivos": 36,
+  "total_archivos": 39,
   "resumen_ra": {
-    "General": 11,
+    "General": 14,
     "RA1": 20,
     "RA2": 5
   },
@@ -21,6 +21,9 @@
       "Pauta para el proyecto.pdf",
       "Proyecto Aceite.docx",
       "Proyecto textil - REV.docx",
+      "Reciclaje de residuos eléctricos REV.docx",
+      "Reutilización de Plumas_REV.docx",
+      "Tetrapak.docx",
       "Vargas,Muñoz,Jofre, REV.docx"
     ],
     "RA1": [
@@ -173,6 +176,42 @@
       "titulo_detectado": "",
       "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=44412",
       "ruta_repo": "apuntes_moodle/Proyecto textil - REV.docx"
+    },
+    {
+      "archivo": "Reciclaje de residuos eléctricos REV.docx",
+      "ra": "General",
+      "ra_motivo": "keyword_general",
+      "modulo": "Trabajos con comentarios",
+      "ubicacion": "Pestaña del curso",
+      "paginas": null,
+      "tamano": "6,1 MB",
+      "titulo_detectado": "",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=44412",
+      "ruta_repo": "apuntes_moodle/Reciclaje de residuos eléctricos REV.docx"
+    },
+    {
+      "archivo": "Reutilización de Plumas_REV.docx",
+      "ra": "General",
+      "ra_motivo": "keyword_general",
+      "modulo": "Trabajos con comentarios",
+      "ubicacion": "Pestaña del curso",
+      "paginas": null,
+      "tamano": "3,1 MB",
+      "titulo_detectado": "",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=44412",
+      "ruta_repo": "apuntes_moodle/Reutilización de Plumas_REV.docx"
+    },
+    {
+      "archivo": "Tetrapak.docx",
+      "ra": "General",
+      "ra_motivo": "sin_match",
+      "modulo": "Trabajos con comentarios",
+      "ubicacion": "Pestaña del curso",
+      "paginas": null,
+      "tamano": "1,7 MB",
+      "titulo_detectado": "",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=44412",
+      "ruta_repo": "apuntes_moodle/Tetrapak.docx"
     },
     {
       "archivo": "Vargas,Muñoz,Jofre, REV.docx",

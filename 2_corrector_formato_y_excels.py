@@ -760,10 +760,18 @@ def exportar_tres_excels_limpios(resultados, carpeta_destino, usar_pro_pyme_esca
     from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
     from openpyxl.utils import get_column_letter
 
+    from datetime import datetime, timedelta, timezone
+    try:
+        from zoneinfo import ZoneInfo
+        _tz_cl = ZoneInfo("America/Santiago")
+    except Exception:
+        _tz_cl = timezone(timedelta(hours=-3))
+    _fecha_cl = datetime.now(_tz_cl).strftime("%d-%m-%Y")
+
     os.makedirs(carpeta_destino, exist_ok=True)
-    r_exc1 = os.path.join(carpeta_destino, "1_Excel_Flujos_Editables.xlsx")
-    r_exc2 = os.path.join(carpeta_destino, "2_Excel_Informantes_Encuestas_Osorno.xlsx")
-    r_exc3 = os.path.join(carpeta_destino, "3_Excel_Calculos_Proyecciones.xlsx")
+    r_exc1 = os.path.join(carpeta_destino, f"Anexo 1 Flujos Privado y Social al {_fecha_cl}.xlsx")
+    r_exc2 = os.path.join(carpeta_destino, f"Anexo 2 Informantes y Encuesta Osorno al {_fecha_cl}.xlsx")
+    r_exc3 = os.path.join(carpeta_destino, f"Anexo 3 Proyecciones y Calculos al {_fecha_cl}.xlsx")
 
     for r_f in [r_exc1, r_exc2, r_exc3]:
         if os.path.exists(r_f):

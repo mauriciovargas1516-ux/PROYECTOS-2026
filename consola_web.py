@@ -953,7 +953,7 @@ def _transformar_excels_estilo_oliver(rutas_excels):
         if not os.path.exists(ruta_xlsx):
             continue
         wb = openpyxl.load_workbook(ruta_xlsx)
-        es_excel_2 = "2_Excel" in os.path.basename(ruta_xlsx)
+        es_excel_2 = any(k in os.path.basename(ruta_xlsx).lower() for k in ("2_excel", "anexo 2", "informantes"))
 
         for idx_s, ws in enumerate(wb.sheetnames):
             sheet = wb[ws]
@@ -1343,7 +1343,15 @@ def generar_entrega_completa_en_servidor(cfg_vivo, directorio_destino, aplicar_e
         usar_pro_pyme_escalonado=usar_pro_pyme,
         beneficio_gei_anual=ben_gei,
     )
-    apellidos = cfg_vivo.get("APELLIDOS_ENTREGA", "Vargas,Muñoz,Jofre").strip()
+    from datetime import datetime, timedelta, timezone
+    try:
+        from zoneinfo import ZoneInfo
+        _tz_cl = ZoneInfo("America/Santiago")
+    except Exception:
+        _tz_cl = timezone(timedelta(hours=-3))
+    _fecha_cl = datetime.now(_tz_cl).strftime("%d-%m-%Y")
+    apellidos_base = cfg_vivo.get("APELLIDOS_ENTREGA", "Vargas,Muñoz,Jofre").strip()
+    apellidos = apellidos_base if " al " in apellidos_base.lower() else f"{apellidos_base} al {_fecha_cl}"
     carpeta_entrega = os.path.join(directorio_destino, apellidos)
     os.makedirs(carpeta_entrega, exist_ok=True)
 

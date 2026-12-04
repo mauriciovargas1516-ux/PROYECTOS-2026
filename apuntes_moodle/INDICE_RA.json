@@ -4,8 +4,8 @@
   "carpeta": "apuntes_moodle",
   "total_archivos": 39,
   "resumen_ra": {
-    "General": 14,
-    "RA1": 20,
+    "General": 13,
+    "RA1": 21,
     "RA2": 5
   },
   "programa_ra_auto": {},
@@ -17,7 +17,6 @@
       "INFORME PROYECTO PAPEL CIRCULAR REV.docx",
       "Informe Valorización Cascara de Huevo Rev.docx",
       "Notas.pdf",
-      "Pauta para el proyecto (1).pdf",
       "Pauta para el proyecto.pdf",
       "Proyecto Aceite.docx",
       "Proyecto textil - REV.docx",
@@ -46,7 +45,8 @@
       "Proceso2 RA1.pdf",
       "RIS_Residuos-solidos-domic-y-asimil_2026.pdf",
       "Texto Fontaine_Evaluación_Social_de_Proyectos.pdf",
-      "Trabajo 1.pdf"
+      "Trabajo 1.pdf",
+      "Trabajo final.pdf"
     ],
     "RA2": [
       "Clase EA 1.pdf",
@@ -128,18 +128,6 @@
       "titulo_detectado": "Nombre Apellidos P1 40% P2 40% P3 20% Notas",
       "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=42493",
       "ruta_repo": "apuntes_moodle/Notas.pdf"
-    },
-    {
-      "archivo": "Pauta para el proyecto (1).pdf",
-      "ra": "General",
-      "ra_motivo": "keyword_general",
-      "modulo": "LITERATURA",
-      "ubicacion": "Sección del curso",
-      "paginas": 1,
-      "tamano": "195 KB",
-      "titulo_detectado": "Términos de Referencia para la realización del proyecto",
-      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4068",
-      "ruta_repo": "apuntes_moodle/Pauta para el proyecto (1).pdf"
     },
     {
       "archivo": "Pauta para el proyecto.pdf",
@@ -464,6 +452,18 @@
       "titulo_detectado": "Trabajo 1",
       "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=42319",
       "ruta_repo": "apuntes_moodle/Trabajo 1.pdf"
+    },
+    {
+      "archivo": "Trabajo final.pdf",
+      "ra": "RA1",
+      "ra_motivo": "pdf_contenido",
+      "modulo": "LITERATURA",
+      "ubicacion": "Sección del curso",
+      "paginas": 2,
+      "tamano": "192 KB",
+      "titulo_detectado": "Trabajo final",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4068",
+      "ruta_repo": "apuntes_moodle/Trabajo final.pdf"
     },
     {
       "archivo": "Clase EA 1.pdf",

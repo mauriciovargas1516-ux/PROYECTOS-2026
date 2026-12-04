@@ -193,10 +193,22 @@ ENTREVISTAS_DEFAULT = [
         "respuestas": "[POR COMPLETAR: Preferencia por dominó táctil/tangram/memoria, tamaño de piezas, presupuesto y canal de compra]"
     },
     {
-        "perfil": "4. Comprador público / Gestor de reciclaje (DAEM / Reciclador)",
-        "actor": "[POR COMPLETAR: Unidad de compras públicas o gestor autorizado]",
+        "perfil": "4. Comprador público (DAEM / SLEP Osorno)",
+        "actor": "[POR COMPLETAR: Encargado de compras públicas / SEP]",
         "fecha": "[POR COMPLETAR: Fecha y medio]",
-        "respuestas": "[POR COMPLETAR: Requisitos de Compra Ágil/licitación, plazos reales de pago y condiciones de retiro del 30% de recortes]"
+        "respuestas": "[POR COMPLETAR: Requisitos de Compra Ágil/licitación, plazos reales de pago y demanda escolar anual]"
+    },
+    {
+        "perfil": "5. Centro de acopio y recicladores de Rahue (Calle Chillán)",
+        "actor": "[POR COMPLETAR: Encargado centro de acopio Rahue]",
+        "fecha": "[POR COMPLETAR: Fecha y medio]",
+        "respuestas": "[POR COMPLETAR: Volumen comunal que reciben en Osorno, % real de cartón aprovechable en invierno por humedad y condiciones para recibir el 30% de retazo]"
+    },
+    {
+        "perfil": "6. Sustentabilidad ULagos (Marcia Arcos) / Medio Ambiente Municipal",
+        "actor": "[POR COMPLETAR: Marcia Arcos / Encargado Medio Ambiente Osorno]",
+        "fecha": "[POR COMPLETAR: Fecha y medio]",
+        "respuestas": "[POR COMPLETAR: Catastro de gestores activos en Osorno urbano y factibilidad de alianza con la ULagos para apoyo en diseño de juegos]"
     },
 ]
 
@@ -1514,7 +1526,7 @@ def generar_informe_word_limpio(resultados, ruta_word, generar_pdf=True):
     for integ in [x.strip() for x in cfg["INTEGRANTES"].split(",") if x.strip()]:
         add_p_portada(f"- {integ}", size_pt=9.5, bold=True, space_after=2)
     add_p_portada("CIUDAD Y FECHA:", size_pt=9.5, bold=True, space_before=10, space_after=1)
-    add_p_portada("Osorno, Región de Los Lagos - Noviembre de 2026", size_pt=10, bold=False, space_after=4)
+    add_p_portada("Osorno, Región de Los Lagos - Diciembre de 2026", size_pt=10, bold=False, space_after=4)
 
     # PÁGINA 2: ÍNDICE GENERAL
     sec_body = doc.add_section(WD_SECTION.NEW_PAGE)
@@ -1628,6 +1640,9 @@ def generar_informe_word_limpio(resultados, ruta_word, generar_pdf=True):
         doc, resultados["df_productos_ficha"], incluir_indice=False, fuente_pt=7.8,
         col_izq_indices=(0, 1, 2, 4), anchos_pulgadas=[1.15, 2.05, 1.05, 0.90, 1.55]
     )
+    add_parrafo(
+        "Estrategia Evolutiva de Cartera (Horizonte 10 años, Piloto 3 años y Alianza ULagos): frente a la alta incertidumbre tecnológica y de diseño en productos para adultos mayores en un plazo de 20 años, se justifica evaluar el proyecto en un horizonte de 10 años dividido en dos fases. En la Fase Piloto (Años 1 a 3) se priorizan productos estandarizados y masivos —especialmente sets escolares alineados a los programas de estudio vigentes y kits cognitivos base— para validar procesos, troqueles y aceptación comercial. A partir de la Fase de Expansión (Años 4 a 10) se incorporan innovaciones de cartera y una línea a pedido/personalizada asesorada por especialistas (kinesiólogos, fonoaudiólogos, terapeutas ocupacionales y geriatras), articulando además una alianza virtuosa con unidades académicas de la Universidad de Los Lagos (ULagos) para el codiseño y actualización permanente de prototipos."
+    )
 
     add_subtitulo("2.2 Estimación de Demanda, Proyección de Juegos y Diversificación de Canales")
     add_parrafo(
@@ -1673,7 +1688,7 @@ def generar_informe_word_limpio(resultados, ruta_word, generar_pdf=True):
     # SECCIÓN 4: DOTACIÓN, SUELDO MÍNIMO $553.553 + LEYES SOCIALES EMPLEADOR + SNI 2026
     add_titulo_seccion("4. DOTACIÓN DE PERSONAL, LEYES SOCIALES Y PRECIOS SOMBRA SNI 2026", "_Toc_Sec_4")
     add_parrafo(
-        f"La empresa operará como Sociedad por Acciones (SpA) en Régimen Pro Pyme General ({int(float(cfg['IMPUESTO_RENTA'])*100)}% impuesto a la renta). La dotación de 5 trabajadores (Nota 6) respeta el sueldo mínimo legal vigente ($553.553 bruto en operarios) e incorpora sobre toda la planilla un {fmt_dec_cl(carga_pct,1)}% de leyes sociales de cargo del empleador (Seguro de Cesantía 2,40%, SIS 1,54%, Mutualidad Ley 16.744 0,93% y aporte previsional empleador 1,63%). Para la evaluación social se aplican estrictamente los factores SNI 2026 (MOC 0,97; MOSC 0,95; MONC 0,91), resultando un costo empresa anual de {fmt_clp(m['personal_anual_priv'])} y un costo social de {fmt_clp(m['personal_anual_soc'])} (Tabla 4.1):"
+        f"La empresa operará como Sociedad por Acciones (SpA) en Régimen Pro Pyme General ({int(float(cfg['IMPUESTO_RENTA'])*100)}% impuesto a la renta). La dotación de 5 trabajadores (Nota 6) respeta el sueldo mínimo legal vigente ($553.553 bruto en operarios) e incorpora sobre toda la planilla un {fmt_dec_cl(carga_pct,1)}% de leyes sociales de cargo del empleador (Seguro de Cesantía 2,40%, SIS 1,54%, Mutualidad Ley 16.744 0,93% y aporte previsional empleador 1,63%), contemplando gratificación legal anual sujeta a utilidades líquidas conforme al Art. 47 del Código del Trabajo. Para la evaluación social se aplican estrictamente los factores SNI 2026 (MOC 0,97; MOSC 0,95; MONC 0,91), resultando un costo empresa anual de {fmt_clp(m['personal_anual_priv'])} y un costo social de {fmt_clp(m['personal_anual_soc'])} (Tabla 4.1):"
     )
     df_pers_tot = resultados["df_personal"].copy()
     fila_tot_p = pd.DataFrame([[
@@ -1699,7 +1714,7 @@ def generar_informe_word_limpio(resultados, ruta_word, generar_pdf=True):
         "(Nota 3) Servicio de flete contratado en furgón utilitario local para retiro matutino en calle Eleuterio Ramírez hacia Sector Industrial Ovejería: $30.000 c/IVA por tonelada ($25.210 netos).",
         "(Nota 4) Costos fijos mensuales en Osorno: Arriendo galpón 140 m2 Ovejería ($450.000 exento), servicios básicos ($180.000 c/IVA), administración/contabilidad ($150.000 c/IVA) y diseño gráfico/pedagógico + renovación de matrices ($250.000 c/IVA).",
         f"(Nota 5) Ahorro municipal por tonelada desviada del Vertedero Provincial de Curaco: {fmt_clp(cfg['AHORRO_MUNI_TON'])} c/IVA ({fmt_clp(cfg['AHORRO_MUNI_TON']/(1+iva))} netos), contabilizado conservadoramente solo sobre toneladas incorporadas (70%).",
-        f"(Nota 6) Remuneraciones actualizadas a sueldo mínimo legal ($553.553) + {fmt_dec_cl(carga_pct,1)}% de leyes sociales del empleador (cesantía, SIS, mutualidad y aporte previsional). Factores sociales oficiales MDSF/SNI 2026: MOC = {fmt_dec_cl(cfg['FC_MOC'],2)}; MOSC = {fmt_dec_cl(cfg['FC_MOSC'],2)}; MONC = {fmt_dec_cl(cfg['FC_MONC'],2)}; Divisa = {fmt_dec_cl(cfg['FC_DIVISA'],2)}.",
+        f"(Nota 6) Remuneraciones actualizadas a sueldo mínimo legal ($553.553) + {fmt_dec_cl(carga_pct,1)}% de leyes sociales del empleador (cesantía, SIS, mutualidad y aporte previsional; gratificación legal sujeta a utilidades líquidas según Art. 47 Código del Trabajo). Factores sociales oficiales MDSF/SNI 2026: MOC = {fmt_dec_cl(cfg['FC_MOC'],2)}; MOSC = {fmt_dec_cl(cfg['FC_MOSC'],2)}; MONC = {fmt_dec_cl(cfg['FC_MONC'],2)}; Divisa = {fmt_dec_cl(cfg['FC_DIVISA'],2)}.",
     ]:
         pn = doc.add_paragraph()
         pn.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
@@ -1721,6 +1736,9 @@ def generar_informe_word_limpio(resultados, ruta_word, generar_pdf=True):
     agregar_tabla_word_proporcionada(doc, resultados["df_cantidades"], incluir_indice=True, fuente_pt=7.3, col_izq_indices=(0,), ancho_total_pulgadas=9.6)
 
     add_subtitulo(f"5.b Inversiones en Año 0 ({fmt_clp(m['inv_inicial_bruta'])} c/IVA = {fmt_clp(m['inv_inicial_priv'])} netos), Reinversión y Depreciación", "_Toc_Sub_5b")
+    add_parrafo(
+        f"Justificación de la escala de inversión inicial: el CAPEX de Año 0 ({fmt_clp(m['inv_inicial_bruta'])} c/IVA = {fmt_clp(m['inv_inicial_priv'])} netos) responde a un taller piloto modular en galpón arrendado con logística externalizada (sin compra de inmueble ni vehículo propio), complementado con una reinversión programada en el Año 5 ($5.042.016 netos) para renovar guillotina, matrices e impresión conforme crece la cartera."
+    )
     agregar_tabla_word_proporcionada(doc, resultados["df_inversiones"], incluir_indice=True, fuente_pt=7.1, col_izq_indices=(0,), ancho_total_pulgadas=9.6)
     agregar_tabla_word_proporcionada(doc, resultados["df_depreciacion"], incluir_indice=True, fuente_pt=7.1, col_izq_indices=(0,), ancho_total_pulgadas=9.6)
 

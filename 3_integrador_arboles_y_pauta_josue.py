@@ -250,6 +250,41 @@ def generar_diagramas_josue(carpeta_destino, resultados_vivos=None, escenarios_s
     rutas["balance_carton"] = r_bal
 
     # --------------------------------------------------------------------------
+    # FIGURA 4: PROTOTIPOS VISUALES DE PRODUCTOS CONCRETOS (ESCOLAR Y ADULTO MAYOR)
+    # --------------------------------------------------------------------------
+    r_proto = os.path.join(carpeta_destino, "josue_fig4_prototipos.png")
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.3), dpi=220)
+    for ax_p in (ax1, ax2):
+        ax_p.set_xlim(0, 10); ax_p.set_ylim(0, 7); ax_p.axis("off")
+
+    _dibujar_caja_redondeada(ax1, 5.0, 3.5, 9.5, 6.4, "", "#F8FAFC", "#1D4ED8", fontsize=8)
+    ax1.text(5.0, 6.25, 'LÍNEA 1: SET DIDÁCTICO ESCOLAR "ARMANDO OSORNO"', ha="center", va="center", fontsize=9.8, fontweight="bold", color="#1E3A8A")
+    ax1.text(5.0, 5.75, "Cartón multicapa 4 mm · Tintas al agua EN-71 · Barniz lavable (2,5 kg)", ha="center", va="center", fontsize=8.0, color="#475569")
+    _dibujar_caja_redondeada(ax1, 2.5, 3.6, 3.8, 3.0, "", "#EFF6FF", "#2563EB", fontsize=8)
+    ax1.text(2.5, 4.75, "1) Tablero Silábico (27 piezas)", ha="center", va="center", fontsize=7.8, fontweight="bold", color="#1E3A8A")
+    for idx_l, let in enumerate(["A", "E", "I", "O", "U", "M"]):
+        lx = 1.15 + (idx_l % 3) * 1.35
+        ly = 3.95 if idx_l < 3 else 2.85
+        _dibujar_caja_redondeada(ax1, lx, ly, 1.05, 0.85, let, "#FFFFFF", "#1D4ED8", fontsize=11, bold=True, textcolor="#1E3A8A")
+    _dibujar_caja_redondeada(ax1, 7.2, 4.35, 4.2, 1.5, "2) Números y Figuras Táctiles\n(12 piezas encajables en relieve)", "#DBEAFE", "#1D4ED8", fontsize=7.8, bold=True)
+    _dibujar_caja_redondeada(ax1, 7.2, 2.65, 4.2, 1.5, "3) Puzle Flora/Fauna Los Lagos\n(24 piezas · alineado currículo)", "#DCFCE7", "#15803D", fontsize=7.8, bold=True)
+    ax1.text(5.0, 0.85, "Fase Piloto (Años 1-3): Estándar masivo escolar · Precio ref.: $17.500 c/IVA", ha="center", va="center", fontsize=7.9, style="italic", color="#0F172A")
+
+    _dibujar_caja_redondeada(ax2, 5.0, 3.5, 9.5, 6.4, "", "#F8FAFC", "#0F766E", fontsize=8)
+    ax2.text(5.0, 6.25, 'LÍNEA 2: KIT COGNITIVO ADULTO MAYOR "MEMORIA ACTIVA"', ha="center", va="center", fontsize=9.8, fontweight="bold", color="#134E4A")
+    ax2.text(5.0, 5.75, "Cartón doble onda laminado · Alto contraste · Ergonomía liviana (2,0 kg)", ha="center", va="center", fontsize=8.0, color="#475569")
+    _dibujar_caja_redondeada(ax2, 2.5, 3.6, 3.8, 3.0, "", "#F0FDFA", "#0F766E", fontsize=8)
+    ax2.text(2.5, 4.75, "1) Dominó Táctil Gigante (8x4 cm)", ha="center", va="center", fontsize=7.8, fontweight="bold", color="#134E4A")
+    _dibujar_caja_redondeada(ax2, 1.65, 3.45, 1.4, 1.75, "•••\n───\n••", "#0F172A", "#0F766E", fontsize=11, bold=True, textcolor="#FFFFFF")
+    _dibujar_caja_redondeada(ax2, 3.35, 3.45, 1.4, 1.75, "••\n───\n••••", "#FFFFFF", "#0F172A", fontsize=11, bold=True, textcolor="#0F172A")
+    _dibujar_caja_redondeada(ax2, 7.2, 4.35, 4.2, 1.5, "2) Tangram Ergonómico (14 piezas)\nMotricidad fina · Agarre seguro", "#CCFBF1", "#0F766E", fontsize=7.8, bold=True)
+    _dibujar_caja_redondeada(ax2, 7.2, 2.65, 4.2, 1.5, "3) Pares de Memoria Letra Grande\n+ Línea a pedido (terapeutas)", "#FEF3C7", "#B45309", fontsize=7.8, bold=True)
+    ax2.text(5.0, 0.85, "Años 4-10: Expansión a pedido con kinesiólogos/terapeutas · $20.500 c/IVA", ha="center", va="center", fontsize=7.9, style="italic", color="#0F172A")
+
+    fig.tight_layout(); fig.savefig(r_proto, dpi=220); plt.close(fig)
+    rutas["prototipos_productos"] = r_proto
+
+    # --------------------------------------------------------------------------
     # FIGURA 4: MAPA DE LOCALIZACIÓN REAL EN OSORNO (ETIQUETAS LIMPIAS SIN SOLAPE)
     # --------------------------------------------------------------------------
     r_map = os.path.join(carpeta_destino, "josue_fig4_mapa_osorno.png")
@@ -623,12 +658,13 @@ def integrar_trabajo_josue_en_word(ruta_word, carpeta_entrega, resultados_vivos=
     ts_s = _fmt_dec(float(cfg["TASA_DESCUENTO_SOCIAL"]) * 100, 1)
     crec_s = _fmt_dec(float(cfg["TASA_CRECIMIENTO"]) * 100, 1)
 
-    p_sec2 = p_sec3 = p_sec4 = p_sec9 = p_anx1 = None
+    p_sec2 = p_sub22 = p_sec3 = p_sec4 = p_sec9 = p_anx1 = None
     for p in doc.paragraphs:
         if _es_parrafo_de_toc(p):
             continue
         t = p.text.strip().upper()
         if t.startswith("2. ESTUDIO DE MERCADO"): p_sec2 = p
+        elif t.startswith("2.2 ESTIMACIÓN DE DEMANDA"): p_sub22 = p
         elif t.startswith("3. CONFIGURACIÓN DEL TALLER"): p_sec3 = p
         elif t.startswith("4. DOTACIÓN DE PERSONAL"): p_sec4 = p
         elif t.startswith("9. CONCLUSIONES PRINCIPALES"): p_sec9 = p
@@ -659,17 +695,25 @@ def integrar_trabajo_josue_en_word(ruta_word, carpeta_entrega, resultados_vivos=
             f"Este apartado delimita exclusivamente el diagnóstico del residuo (cartón corrugado comercial seco y limpio; la demanda de juegos se desarrolla en la Sección 2). La tasa de crecimiento proyectada de {crec_s}% anual se fundamenta en un criterio conservador acorde a la evolución del comercio/PIB regional de Los Lagos (Banco Central de Chile) y la adhesión progresiva de 1 a 2 comercios vecinos por año (evaluándose además el escenario de 0% crecimiento en Sensibilidad):"
         )
         df_residuo = pd.DataFrame([
-            ["Caracterización del residuo", "Cartón corrugado comercial (embalajes secos de ferretería, repuestos, calzado, abarrotes y mayoristas)."],
-            ["Área de estudio del residuo", "Zona urbana de la comuna de Osorno (casco céntrico comercial y zona industrial Ovejería)."],
-            ["Área de influencia inicial", "Tramo comercial calle Eleuterio Ramírez (#446 al #1024) y ruta matutina hacia galpón en Ovejería (3,2 km)."],
-            ["Población generadora referencia / objetivo", "Comercios minoristas y mayoristas del centro de Osorno / 6 locales piloto catastrados en E. Ramírez (50 kg/día = 15,00 t/año)."],
-            ["Oferta vs. Demanda de fibra y brecha", "Oferta inicial: 15,00 t/año actualmente enviadas a vertedero (0% valorización local en el tramo). Demanda de fibra del taller: 10,50 t/año netas (70%) + 4,50 t/año de fracción residual (30%) derivadas a reciclador autorizado (Ley REP)."],
-        ], columns=["Dimensión del Residuo", "Definición Técnica Aplicada en Osorno"])
+            ["Caracterización del residuo", "Cartón corrugado comercial (embalajes secos de ferretería, repuestos, calzado, abarrotes y mayoristas). Se descarta fracción dañada por humedad invernal (validación en curso con recicladores de Rahue)."],
+            ["Área de estudio / influencia", "Área de estudio: zona urbana de Osorno (todas las empresas/comercios que descartan cartón). Área de influencia inicial: eje calle Eleuterio Ramírez y ruta hacia Ovejería (3,2 km)."],
+            ["Población generadora (Osorno urbano)", "Referencia: comercios minoristas y mayoristas de Osorno urbano. Piloto inicial: 6 locales catastrados en E. Ramírez (50 kg/día = 15,00 t/año)."],
+            ["Oferta urbana vs. Demanda de recicladores", "Oferta comunal: cartón comercial generado en Osorno urbano (base estimada a ratificar con volumen del Centro de Acopio Rahue calle Chillán y Dirección de Medio Ambiente Municipal). Demanda actual: fracción retirada por recicladores y gestores locales."],
+            ["Excedente disponible y requerimiento del proyecto", "El excedente no valorizado que hoy ingresa al Vertedero de Curaco supera ampliamente el requerimiento del taller (15,00 t/año iniciales: 10,50 t útiles [70%] + 4,50 t de fracción residual [30%] entregadas a gestor Ley REP)."],
+        ], columns=["Dimensión del Residuo", "Definición Técnica Aplicada en Osorno Urbano"])
         t_res = _crear_tabla_en_doc(doc, df_residuo, [2.25, 4.45], fuente_pt=7.7)
         els_fig3 = _crear_parrafo_imagen(doc, rutas_img["balance_carton"], ancho_pulgadas=6.2, leyenda="Figura 3. Oferta de cartón comercial recuperable frente a demanda de fibra incorporada (70%) y fracción residual trazable (30%). Fuente: Elaboración propia.")
 
         for el in [p_12._p, p_12_txt._p, t_ce._tbl] + els_fig1 + els_fig2 + [p_13._p, p_13_txt._p, t_res._tbl] + els_fig3:
             _insertar_antes(p_sec2, el)
+
+    if p_sub22 is not None and "prototipos_productos" in rutas_img:
+        els_proto = _crear_parrafo_imagen(
+            doc, rutas_img["prototipos_productos"], ancho_pulgadas=6.4,
+            leyenda="Figura 4. Esquema referencial de prototipos de las dos líneas de productos concretos (Set Escolar y Kit Adulto Mayor). Fuente: Elaboración propia."
+        )
+        for el in els_proto:
+            _insertar_antes(p_sub22, el)
 
     # B) SECCIÓN 2.4: EVALUACIÓN DE ALTERNATIVAS A PARTIR DEL ÁRBOL DE OBJETIVOS (COMENTARIO #14)
     if p_sec3 is not None:
@@ -703,9 +747,9 @@ def integrar_trabajo_josue_en_word(ruta_word, carpeta_entrega, resultados_vivos=
             ["Accesibilidad a compradores y Ruta 5", "15%", "Buena (conexión directa urbana/R5)", "Buena con congestión", "Facilita despacho a colegios, librerías y provincia."],
         ], columns=["Factor de Localización", "Peso", "Sector Ovejería (Elegido)", "Centro Urbano", "Justificación Técnica"])
         t_loc = _crear_tabla_en_doc(doc, df_loc, [1.50, 0.50, 1.55, 1.25, 1.90], fuente_pt=7.5)
-        els_map = _crear_parrafo_imagen(doc, rutas_img["mapa_localizacion"], ancho_pulgadas=6.2, leyenda="Figura 4. Mapa de localización en Osorno: 6 locales generadores en calle Eleuterio Ramírez, ruta matutina y planta taller en Sector Industrial Ovejería. Fuente: Elaboración propia.")
-        els_croq = _crear_parrafo_imagen(doc, rutas_img["croquis_galpon"], ancho_pulgadas=5.8, leyenda="Figura 5. Croquis conceptual de distribución del recinto de 140 m2 en Ovejería (Osorno). Fuente: Elaboración propia.")
-        els_proc = _crear_parrafo_imagen(doc, rutas_img["flujo_proceso"], ancho_pulgadas=6.4, leyenda="Figura 6. Flujo productivo de 7 etapas incorporando diseño continuo, renovación de matrices y control de calidad. Fuente: Elaboración propia.")
+        els_map = _crear_parrafo_imagen(doc, rutas_img["mapa_localizacion"], ancho_pulgadas=6.2, leyenda="Figura 5. Mapa de localización en Osorno: 6 locales generadores en calle Eleuterio Ramírez, ruta matutina y planta taller en Sector Industrial Ovejería. Fuente: Elaboración propia.")
+        els_croq = _crear_parrafo_imagen(doc, rutas_img["croquis_galpon"], ancho_pulgadas=5.8, leyenda="Figura 6. Croquis conceptual de distribución del recinto de 140 m2 en Ovejería (Osorno). Fuente: Elaboración propia.")
+        els_proc = _crear_parrafo_imagen(doc, rutas_img["flujo_proceso"], ancho_pulgadas=6.4, leyenda="Figura 7. Flujo productivo de 7 etapas incorporando diseño continuo, renovación de matrices y control de calidad. Fuente: Elaboración propia.")
         p_leg = _crear_parrafo_flotante(
             doc,
             "Marco Legal y Normativo: (1) Constitución SpA, inicio de actividades SII (Régimen Pro Pyme General, Circular N° 53/2025) y patente industrial en Municipalidad de Osorno; (2) Cumplimiento obligatorio del D.S. N° 114/2005 del MINSAL (Reglamento de Seguridad de los Juguetes) y tintas certificadas EN-71; (3) Trazabilidad de la fracción residual (30% de recortes) bajo Ley N° 20.920 (Ley REP) con certificado de recepción de gestor autorizado; (4) Contrato laboral regido por Código del Trabajo con sueldo mínimo legal vigente ($553.553) y cobertura íntegra de leyes sociales del empleador (Seguro de Cesantía, SIS, Mutualidad Ley 16.744 y aporte previsional)."
@@ -718,9 +762,9 @@ def integrar_trabajo_josue_en_word(ruta_word, carpeta_entrega, resultados_vivos=
         p_82 = _crear_parrafo_flotante(doc, "8.2 Comparación Gráfica Privado vs. Social SNI 2026", size_pt=10.5, bold=True, align=WD_ALIGN_PARAGRAPH.LEFT, space_before=8, space_after=4, anchor_name="_Toc_Sub_82", bm_id=906, outline_lvl=1)
         p_82_txt = _crear_parrafo_flotante(
             doc,
-            f"La Figura 7 contrasta la evolución anual del Flujo de Caja Privado Neto ({tp_s}%) frente al Flujo Social SNI 2026 ({ts_s}%). La brecha positiva a favor de la evaluación social (VANS = {_fmt_clp(m['van_social'])} vs. VAN Privado = {_fmt_clp(m['van_privado'])}) se explica por la menor tasa social de descuento, la exclusión de impuestos (transferencias internas), los precios sombra de la mano de obra y el ahorro municipal en el Vertedero de Curaco sobre las toneladas incorporadas:"
+            f"La Figura 8 contrasta la evolución anual del Flujo de Caja Privado Neto ({tp_s}%) frente al Flujo Social SNI 2026 ({ts_s}%). La brecha positiva a favor de la evaluación social (VANS = {_fmt_clp(m['van_social'])} vs. VAN Privado = {_fmt_clp(m['van_privado'])}) se explica por la menor tasa social de descuento, la exclusión de impuestos (transferencias internas), los precios sombra de la mano de obra y el ahorro municipal en el Vertedero de Curaco sobre las toneladas incorporadas:"
         )
-        els_flujos = _crear_parrafo_imagen(doc, rutas_img["flujos_comparados"], ancho_pulgadas=6.2, leyenda=f"Figura 7. Comparación anual entre flujo privado ({tp_s}%) y flujo social SNI 2026 ({ts_s}%). Fuente: Elaboración propia.")
+        els_flujos = _crear_parrafo_imagen(doc, rutas_img["flujos_comparados"], ancho_pulgadas=6.2, leyenda=f"Figura 8. Comparación anual entre flujo privado ({tp_s}%) y flujo social SNI 2026 ({ts_s}%). Fuente: Elaboración propia.")
 
         p_83 = _crear_parrafo_flotante(doc, f"8.3 Análisis de Sensibilidad Multiescenario (Privado {tp_s}% y Social {ts_s}%)", size_pt=10.5, bold=True, align=WD_ALIGN_PARAGRAPH.LEFT, space_before=8, space_after=4, anchor_name="_Toc_Sub_83", bm_id=907, outline_lvl=1)
         nombres_esc = [
@@ -735,13 +779,17 @@ def integrar_trabajo_josue_en_word(ruta_word, carpeta_entrega, resultados_vivos=
         ]
         df_sens = pd.DataFrame(filas_s, columns=["Escenario Evaluado", f"VAN Privado ({tp_s}%)", "TIR Privada", f"VANS Social ({ts_s}%)", "TIRS Social"])
         t_sens = _crear_tabla_en_doc(doc, df_sens, [2.30, 1.15, 1.00, 1.25, 1.00], fuente_pt=7.8)
-        els_sens = _crear_parrafo_imagen(doc, rutas_img["sensibilidad"], ancho_pulgadas=6.0, leyenda="Figura 8. Análisis de sensibilidad del VAN privado y VANS social SNI 2026 ante escenarios de estrés. Fuente: Elaboración propia.")
+        els_sens = _crear_parrafo_imagen(doc, rutas_img["sensibilidad"], ancho_pulgadas=6.0, leyenda="Figura 9. Análisis de sensibilidad del VAN privado y VANS social SNI 2026 ante escenarios de estrés. Fuente: Elaboración propia.")
         for el in [p_82._p, p_82_txt._p] + els_flujos + [p_83._p, t_sens._tbl] + els_sens:
             _insertar_antes(p_sec9, el)
 
     # E) SECCIÓN 10 (CANVAS) Y SECCIÓN 11 (MARCO LÓGICO ESTRICTO — COMENTARIO #39)
     if p_anx1 is not None:
         p_10 = _crear_parrafo_flotante(doc, "10. MODELO DE GESTIÓN ESTRATÉGICA - BUSINESS MODEL CANVAS", size_pt=12, bold=True, align=WD_ALIGN_PARAGRAPH.LEFT, space_before=10, space_after=6, anchor_name="_Toc_Canvas", bm_id=910, outline_lvl=0)
+        p_10_gestor = _crear_parrafo_flotante(
+            doc,
+            "Perfil del Operador Óptimo (¿Quién se apropia del negocio y qué gestión asume?): dada su rentabilidad privada positiva y alto impacto socioambiental, el modelo es idóneo para ser liderado por una SpA local de triple impacto (Empresa B) o una fundación de economía circular e inserción laboral (articulada con organizaciones sociales y la ULagos). La entidad operadora deberá asumir cuatro tareas críticas de gestión: (1) formalizar convenios matutinos con comercios y el gestor Ley REP; (2) articular alianzas con la ULagos y especialistas (kinesiólogos/terapeutas) para innovar en la cartera desde el Año 4; (3) gestionar postulaciones a fondos de fomento (CORFO/Sercotec) y licitaciones en Mercado Público; y (4) sostener la diversificación comercial hacia privados y retail para resguardar liquidez."
+        )
         df_canvas = pd.DataFrame([
             ["1. Socios Clave", "6 comercios generadores en eje Eleuterio Ramírez; gestor autorizado de reciclaje (Ley REP para 30% recortes); diseñador gráfico/pedagógico externo; proveedores de tintas EN-71 y matrices; librerías locales y asociaciones de adulto mayor."],
             ["2. Actividades Clave", "Retiro selectivo matutino (furgón contratado), clasificación y control de humedad, actualización anual de diseños y matrices, troquelado industrial, impresión EN-71/barnizado, control de calidad visual/funcional y gestión comercial multicanal."],
@@ -776,13 +824,13 @@ def integrar_trabajo_josue_en_word(ruta_word, carpeta_entrega, resultados_vivos=
                 "PROPÓSITO (Objetivo Central Único)\nAumentar el aprovechamiento local y reducir la disposición en vertedero del cartón corrugado comercial recuperable del eje céntrico de Osorno.",
                 f"1) Eficacia: >= 15,00 t/año de cartón recuperadas en Año 1 (70% incorporado en 4.500 juegos y 30% reciclado con trazabilidad).\n2) Calidad: tasa de rechazo de productos < 3% y satisfacción de usuarios >= 90%.\n3) Eficiencia: cumplimiento del costo unitario proyectado.",
                 "Registros mensuales de pesaje en planta; facturas de venta SII; certificados de recepción de gestor autorizado (Ley REP); encuestas de satisfacción a clientes.",
-                "El comercio céntrico mantiene estabilidad en su flujo de embalajes y el mercado local sostiene la demanda de productos sustentables."
+                "Condiciones externas no abordadas directamente por el proyecto: el comercio céntrico de Osorno mantiene un flujo estable de embalajes de cartón seco y los compradores locales sostienen su disposición a adquirir material didáctico y terapéutico sustentable."
             ],
             [
                 "COMPONENTES (Medios Directos del Árbol)\nC1: Retiro selectivo matutino formalizado (M1).\nC2: Capacidad productiva industrial con diseño continuo y control de calidad implementada (M2).\nC3: Canales comerciales diversificados (privados, licitaciones y retail) operativos (M3).\nC4: Trazabilidad del 30% de fracción residual activa (M3).",
-                "C1: 6 acuerdos activos de retiro en E. Ramírez.\nC2: Galpón 140 m2 habilitado, catálogo renovado anualmente y protocolo D.S. 114/EN-71.\nC3: Cartera activa en >= 3 canales distintos (sin superar 35% de dependencia en un solo comprador).\nC4: 100% de recortes (4,50 t/año) con certificado de gestor.",
+                "1) Eficacia: 6 acuerdos activos en E. Ramírez (C1); galpón 140 m2 operativo y catálogo renovado/año (C2); >= 3 canales comerciales activos con dependencia <= 35% por comprador (C3); 100% de retazos (4,50 t/año) certificados (C4).\n2) Eficiencia: cumplimiento del presupuesto unitario de retiro ($30.000/t), diseño ($250.000/mes) y manufactura.\n3) Calidad: 100% de lotes bajo protocolo D.S. 114/EN-71 y rechazo < 3%.",
                 "Convenios firmados con locales; resolución sanitaria/patente; fichas técnicas de diseño y calidad; órdenes de compra y comprobantes de licitación; certificados Ley REP.",
-                "Proveedores entregan cartón seco antes de 06:00 AM; equipos industriales operan sin detenciones prolongadas; procesos de licitación pública mantienen regularidad."
+                "Medios externos del Árbol de Objetivos no controlados por el proyecto: la recolección municipal no altera su ventana horaria ni bloquea el retiro selectivo; el gestor autorizado Ley REP mantiene recepción continua del 30% de retazos; y la institucionalidad pública mantiene licitaciones regulares."
             ],
             [
                 "ACTIVIDADES (Acciones por Componente)\nA1: Firma de convenios y operación de retiro matutino.\nA2: Acondicionamiento galpón Ovejería, compra de maquinaria/matrices y contratación de diseño continuo.\nA3: Encuesta/entrevistas de validación, gestión comercial multicanal y licitaciones.\nA4: Segregación y despacho de recortes a gestor autorizado.",
@@ -793,7 +841,7 @@ def integrar_trabajo_josue_en_word(ruta_word, carpeta_entrega, resultados_vivos=
         ], columns=["Resumen Narrativo de Objetivos", "Indicadores Verificables / Presupuesto", "Medios de Verificación", "Supuestos Críticos"])
         t_mml = _crear_tabla_en_doc(doc, df_mml, [1.80, 1.80, 1.55, 1.55], fuente_pt=7.4)
 
-        for el in [p_10._p, t_canv._tbl, p_11._p, p_11_txt._p, t_mml._tbl]:
+        for el in [p_10._p, p_10_gestor._p, t_canv._tbl, p_11._p, p_11_txt._p, t_mml._tbl]:
             _insertar_antes(p_anx1, el)
 
     _actualizar_indice_p2(doc)

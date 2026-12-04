@@ -53,6 +53,14 @@ HITOS_2026 = [
         "temario": "Ordenamiento Territorial (IP4, Guttman/Rondinelli, Aislamiento, PROT) y CRITIC."
     },
     {
+        "id": "proy-entrega-15dic",
+        "ramo": "proyectos",
+        "ramo_label": "Evaluacion Integrada de Proyectos",
+        "hito": "Entrega Final Proyecto Carton Vivo Osorno",
+        "fecha": "2026-12-15",
+        "temario": "Informe Word/PDF corregido, 3 Excels editables SNI 2026, entrevistas/encuesta reales, CANVAS y MML."
+    },
+    {
         "id": "proy-ra2",
         "ramo": "proyectos",
         "ramo_label": "Evaluacion Integrada de Proyectos",

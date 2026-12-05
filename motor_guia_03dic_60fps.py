@@ -113,6 +113,119 @@ CSS_GUIA_03DIC_60FPS = r"""
   .nb-verbatim.open { display: block; }
   .nb-verbatim b { color: #0F172A; }
 
+  .nb-v-hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-bottom: 7px;
+    margin-bottom: 9px;
+    border-bottom: 1.5px solid #CBD5E1;
+    font-size: 10.6px;
+    font-weight: 800;
+    color: #0F172A;
+    letter-spacing: 0.25px;
+  }
+  .nb-v-badge {
+    background: #1E3A8A;
+    color: #FFFFFF;
+    font-size: 9.8px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+  .nb-v-body {
+    font-size: 11.8px;
+    line-height: 1.56;
+    color: #1E293B;
+  }
+  .nb-v-body p {
+    margin: 0 0 8px 0;
+    text-align: justify;
+  }
+  .nb-v-body p:last-child { margin-bottom: 0; }
+  .nb-v-tbl-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 9px 0 10px 0;
+  }
+  @media (max-width: 780px) { .nb-v-tbl-grid { grid-template-columns: 1fr; } }
+  .nb-v-tbl-box {
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    overflow: hidden;
+  }
+  .nb-v-tbl-cap {
+    background: #E2E8F0;
+    color: #0F172A;
+    font-size: 10.6px;
+    font-weight: 800;
+    padding: 5px 9px;
+    text-transform: uppercase;
+  }
+  .nb-v-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.1px;
+  }
+  .nb-v-tbl th, .nb-v-tbl td {
+    padding: 4px 8px;
+    border-bottom: 1px solid #E2E8F0;
+  }
+  .nb-v-tbl th {
+    background: #F8FAFC;
+    color: #334155;
+    font-weight: 800;
+    text-align: left;
+  }
+  .nb-v-tbl th:last-child, .nb-v-tbl td:last-child {
+    text-align: right;
+    font-family: Consolas, monospace;
+    font-weight: 700;
+    color: #0F172A;
+  }
+  .nb-v-tbl tr:last-child td { border-bottom: none; }
+  .nb-v-params {
+    margin: 7px 0 9px 0;
+    padding: 7px 11px 7px 24px;
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-left: 3.5px solid #475569;
+    border-radius: 6px;
+    font-size: 11.5px;
+    line-height: 1.48;
+  }
+  .nb-v-params li { margin-bottom: 3px; }
+  .nb-v-params li:last-child { margin-bottom: 0; }
+  .nb-v-qs {
+    margin-top: 9px;
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    border-left: 4px solid #1D4ED8;
+    border-radius: 7px;
+    padding: 8px 11px;
+  }
+  .nb-v-qs-tit {
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+    color: #1E3A8A;
+    margin-bottom: 5px;
+  }
+  .nb-v-qitem {
+    margin-bottom: 5px;
+    font-size: 11.6px;
+    line-height: 1.48;
+    color: #0F172A;
+  }
+  .nb-v-qitem:last-child { margin-bottom: 0; }
+
+
   .nb-datos-sec {
     background: #F8FAFC;
     border-bottom: 1px solid #E2E8F0;
@@ -575,7 +688,11 @@ JS_GUIA_03DIC_60FPS = r"""
         </div>
 
         <div id="nb-verb-${key}" class="nb-verbatim${isVerb ? ' open' : ''}">
-          <b>Enunciado literal de la guía:</b> ${cfg.enunciado}
+          <div class="nb-v-hdr">
+            <span>GUÍA: EVALUACIÓN INTEGRADA DE PROYECTOS — Ingeniería Comercial · Prof. Luz María Ferrada B.</span>
+            <span class="nb-v-badge">Enunciado Completo Literal (PDF)</span>
+          </div>
+          <div class="nb-v-body">${cfg.enunciado}</div>
         </div>
 
         <div class="nb-datos-sec">
@@ -833,7 +950,7 @@ JS_GUIA_03DIC_60FPS = r"""
       tag: "Ejercicio 1",
       titulo: "Ampliación de Aeropuerto (Externalidad + Impuesto + Licitación)",
       piden: "a) Gráfico, Q1 y precios · b) VAN Privado vs VANS · c) Licitación 10a al 16%",
-      enunciado: "Aeropuerto estatal actual: 70.000 pax/año, tasa embarque $5.000 (impuesto $500 incluido), Cmg privado $1.500, CF $60M/año, externalidad ruido/accidentes $200/pax. Remodelación: inversión privada $1.000M (social 80% = $800M), capacidad máx 120.000 pax, Cmg privado baja a $500, CF suben +$20M, tasa baja a $3.500 (imp. incluido). Demanda lineal con ε = −1,43, TSD = 12%, vida útil infinita. En (c) se licita a privados por 10 años al 16% sin impuesto a utilidades.",
+      enunciado: "<p><b>1.</b> Suponga que el Estado está evaluando la conveniencia socio-económica de remodelar y ampliar el aeropuerto de una importante ciudad de provincia. El aeropuerto actual es de propiedad del Estado y tiene un flujo de pasajeros que embarcan/desembarcan de <b>70.000 personas por año</b>. Estos pasajeros pagan una tasa de embarque equivalente de <b>$5.000 cada uno</b>, el que incluye un <b>impuesto de $500</b>. Se estima que el costo marginal de embarcar/desembarcar pasajeros es constante e igual a <b>$1.500 por persona</b>. Por otra parte, los costos fijos alcanzan a <b>$60 millones por año</b>. Además, se estima que el funcionamiento del aeropuerto produce ruido y riesgos de accidentes a la población cercana. Esta externalidad negativa en la producción del servicio del aeropuerto se ha estimado que es constante e igual a <b>$200 por pasajero</b> desembarcado/embarcado.</p>\n<p>La remodelación y ampliación del aeropuerto requiere invertir <b>$1.000 millones</b> (inversión privada), que corregida a valores sociales alcanza al <b>80% de la inversión privada</b>. El nuevo aeropuerto tendría una capacidad máxima de embarcar/desembarcar pasajeros igual a <b>120.000 personas por año</b>, y gracias a la incorporación intensiva de tecnología, el costo marginal de embarque/desembarque descendería a <b>$500 por pasajero</b> (constante). Los costos fijos se incrementarían en <b>$20 millones por año</b>. En estas condiciones, la tasa de embarque disminuiría a <b>$3.500 por pasajero</b> (impuesto incluido).</p>\n<p>Estudios de demanda por transporte aéreo realizados por una consultora especializada estiman que la elasticidad-precio de la demanda por viajes hacia y desde esta ciudad ante variaciones en la tasa de embarque es <b>&minus;1,43</b> (<i>&epsilon; = (&Delta;Q/Q)/(&Delta;P/P)</i>) y que la demanda es lineal en el tramo relevante para la evaluación de este proyecto.</p>\n<p>Suponga que la tasa social de descuento es <b>12% real anual</b>. Que todos los valores monetarios están expresados en pesos del 2001 (de igual poder adquisitivo). Por simplicidad suponga que la demanda a un precio dado no crece con el tiempo y que la vida útil del proyecto se puede considerar como <b>infinita</b>.</p>\n<div class=\"nb-v-qs\">\n  <div class=\"nb-v-qs-tit\">Preguntas literales de la guía</div>\n  <div class=\"nb-v-qitem\"><b>a)</b> Represente gráficamente la situación con y sin proyecto en este mercado. Determine el nuevo flujo de pasajeros que pasarán por el aeropuerto. Los respectivos precios que pagan los consumidores, los precios que reciben los productores, los costos marginales privados y los sociales.</div>\n  <div class=\"nb-v-qitem\"><b>b)</b> Evalúe la conveniencia económica de la realización de este proyecto desde el punto de vista privado y para el conjunto de la sociedad.</div>\n  <div class=\"nb-v-qitem\"><b>c)</b> Suponga ahora que el Estado licitará este proyecto entre privados para que inviertan en el proyecto y lo administren por <b>10 años</b>. Si una empresa está interesada en participar en esa licitación, ¿cuánto es lo máximo que estaría dispuesta a pagar al Estado por desarrollar este proyecto si su costo de oportunidad del dinero es <b>16% real anual</b>? (Por simplicidad considere que no existe impuesto a las utilidades).</div>\n</div>",
       c1Tit: "1. Situación Actual (Sin Proyecto)",
       c1Kv: [
         ["Pasajeros (Q0)", "70.000 / año"],
@@ -979,7 +1096,7 @@ JS_GUIA_03DIC_60FPS = r"""
       tag: "Ejercicio 2",
       titulo: "Construcción de Puente vs. Barcaza (IVA + Arancel + Divisa + MO)",
       piden: "Determinar si conviene construir el puente para el país (VANS)",
-      enunciado: "Barcaza privada actual: tarifa $2.000/pax, 100.000 pasajes/año, costo operación $1.000/pasaje (IVA 19% incluido, sin recuperar IVA): MOC 8%, MOSC 10%, MONC 5%, Combustibles 35%, Rep. imp. 12%, Rep. nac. 15%, Dep. 5%, Intereses 3%, G. varios 7%. Importados tienen arancel 11%. Imp. renta empresario 45%. Barcazas liberadas: avalúo $40M con costo oportunidad +25% ($50M). Puente MOP: costo cruce $100/persona, demanda sube a 250.000 pax/año. Inversión $2.000M (c/impuestos): MOC 7%, MOSC 9%, MONC 17%, Comb. 5%, Rep. imp. 20%, Rep. nac. 15%, Dep. 10%, Int. 5%, G. varios 12%. Vida útil puente 50 años (barcaza 30 años). Divisa +6% (1,06), MOSC −20% (0,80), MONC −30% (0,70), TSD = 12%.",
+      enunciado: "<p><b>2.</b> Se estudia la factibilidad de construir un puente que permita mejorar el sistema de transporte entre dos ciudades separadas por un río. En la actualidad la travesía se realiza a través de una línea de barcaza de propiedad privada cuya tarifa es de <b>$2.000 por pasajero</b> de ida o de vuelta y se venden <b>100.000 pasajes al año</b>. El costo de operación anual de la línea es aproximadamente <b>$1.000 por pasaje</b>. En este país el transporte colectivo no paga IVA y los empresarios del transporte no tienen derecho a recuperar IVA de las compras.</p>\n<p>Los costos de insumos importados incluyen un <b>arancel a la importación de 11%</b> sobre el precio CIF (insumos colocados sobre la embarcación en el puerto nacional de recepción). Incluye además costos de internación, transporte y almacenamiento de los repuestos importados. Por las rentas provenientes del servicio de transporte en el canal, el empresario paga una tasa de <b>impuesto a la renta anual de 45%</b>. De los activos con que cuenta la empresa sólo las embarcaciones tienen uso alternativo: están avaluadas comercialmente en <b>$40.000.000</b> (similar al valor libro) y su costo de oportunidad es <b>mayor en un 25%</b>.</p>\n<p>El MOP tiene proyectado construir un puente que reduciría el costo de ir desde una ciudad a otra a sólo <b>$100 por persona</b>. Con este costo, se estima que el número de personas que atravesarán el canal aumente a <b>250.000 por año</b>. El costo del puente, a precio de mercado con impuestos incluidos, se estima en <b>2.000 millones de pesos</b>.</p>\n<div class=\"nb-v-tbl-grid\">\n  <div class=\"nb-v-tbl-box\">\n    <div class=\"nb-v-tbl-cap\">Estructura Costos Barcaza ($1.000/pax · IVA incl.)</div>\n    <table class=\"nb-v-tbl\">\n      <thead><tr><th>Componentes</th><th>%</th></tr></thead>\n      <tbody>\n        <tr><td>Mano de Obra Calificada</td><td>8%</td></tr>\n        <tr><td>Mano de Obra Semi Calificada</td><td>10%</td></tr>\n        <tr><td>Mano de Obra no Calificada</td><td>5%</td></tr>\n        <tr><td>Combustibles y lubricantes</td><td>35%</td></tr>\n        <tr><td>Repuestos importados</td><td>12%</td></tr>\n        <tr><td>Repuestos nacionales</td><td>15%</td></tr>\n        <tr><td>Depreciación legal</td><td>5%</td></tr>\n        <tr><td>Intereses</td><td>3%</td></tr>\n        <tr><td>Gastos varios</td><td>7%</td></tr>\n      </tbody>\n    </table>\n  </div>\n  <div class=\"nb-v-tbl-box\">\n    <div class=\"nb-v-tbl-cap\">Estructura Inversión Puente ($2.000M · Imp. incl.)</div>\n    <table class=\"nb-v-tbl\">\n      <thead><tr><th>Componentes</th><th>%</th></tr></thead>\n      <tbody>\n        <tr><td>Mano de Obra Calificada</td><td>7%</td></tr>\n        <tr><td>Mano de Obra Semi Calificada</td><td>9%</td></tr>\n        <tr><td>Mano de Obra no Calificada</td><td>17%</td></tr>\n        <tr><td>Combustibles y lubricantes</td><td>5%</td></tr>\n        <tr><td>Repuestos importados</td><td>20%</td></tr>\n        <tr><td>Repuestos nacionales</td><td>15%</td></tr>\n        <tr><td>Depreciación legal</td><td>10%</td></tr>\n        <tr><td>Intereses</td><td>5%</td></tr>\n        <tr><td>Gastos varios</td><td>12%</td></tr>\n      </tbody>\n    </table>\n  </div>\n</div>\n<p>El puente se construirá en un año. Su vida útil es de <b>50 años</b> y sus costos de mantención anual son despreciables. Se supone que el actual sistema de barcaza se mantendrá también durante <b>30 años</b>, manteniendo el flujo de pasajeros, en ambos casos, constante en el tiempo.</p>\n<ul class=\"nb-v-params\">\n  <li>El precio de la <b>divisa social</b> es superior en un <b>6%</b> a la tasa oficial.</li>\n  <li>El precio sombra de la <b>mano de obra semi calificada</b> es un <b>20% inferior</b> al precio de mercado y el de la <b>no calificada</b> un <b>30% inferior</b>.</li>\n  <li>La <b>tasa social de descuento</b> es de un <b>12%</b>.</li>\n</ul>\n<div class=\"nb-v-qs\">\n  <div class=\"nb-v-qs-tit\">Pregunta literal de la guía</div>\n  <div class=\"nb-v-qitem\">Determinar si es conveniente la construcción desde el punto de vista del país.</div>\n</div>",
       c1Tit: "1. Actualidad (Barcaza)",
       c1Kv: [
         ["Pasajes y Tarifa", "100.000 pax · $2.000"],
@@ -1097,7 +1214,7 @@ JS_GUIA_03DIC_60FPS = r"""
       tag: "Ejercicio 3",
       titulo: "Evaluación Privada y Social en Economía Abierta (5 años)",
       piden: "Evaluar desde el punto de vista privado y social para 5 años",
-      enunciado: "Proyecto a 5 años. Ingresos anuales: Aumento de Exportaciones $50.000.000; Sustitución de Importaciones $50.000.000; Incremento del consumo $50.000.000. Costos anuales: Insumos nacionales susceptibles de exportación $50.000.000 e Insumos nacionales no susceptibles de exportar $50.000.000. Inversión inicial: Bienes nacionales $20.000.000 y Bienes internacionales US$100.000. Un dólar cuesta $500, el precio social se estima en $550, tasa de descuento 6% social y privada. Precio CIF = Precio FOB. Al aumentar el consumo interno se vende a US$8 vs. US$10 en el mercado externo.",
+      enunciado: "<p><b>3.</b> Evalúe desde el punto de vista privado y social, para <b>5 años</b> el siguiente proyecto:</p>\n<ul class=\"nb-v-params\">\n  <li><b>Ingresos:</b> Aumento de Exportaciones <b>$50.000.000</b>; Sustitución de Importaciones <b>$50.000.000</b>; Incremento del consumo <b>$50.000.000</b>.</li>\n  <li><b>Costos:</b> Insumos nacionales susceptibles de exportación <b>$50.000.000</b> e Insumos nacionales no susceptibles de exportar <b>$50.000.000</b>.</li>\n  <li><b>Inversión inicial:</b> Bienes nacionales <b>$20.000.000</b> y Bienes internacionales <b>US$100.000</b>.</li>\n</ul>\n<p>Un dólar cuesta <b>$500</b>, el precio social se estima en <b>$550</b>, la tasa de descuento se estima en <b>6% social y privada</b>. El <b>Precio CIF = Precio FOB</b>.</p>\n<p>Al aumentar el consumo interno el producto se vende a <b>US$8</b>. El precio al que se vende al mercado externo es de <b>US$10</b>.</p>\n<div class=\"nb-v-qs\">\n  <div class=\"nb-v-qs-tit\">Pregunta literal de la guía</div>\n  <div class=\"nb-v-qitem\">Evalúe desde el punto de vista privado y social para un horizonte de 5 años.</div>\n</div>",
       c1Tit: "1. Inversión e Ingresos",
       c1Kv: [
         ["Inv. Nac / Internacional", "$20M / US$100.000"],
@@ -1214,7 +1331,7 @@ JS_GUIA_03DIC_60FPS = r"""
       tag: "Ejercicio 2-bis",
       titulo: "Exportadora de Muebles — Zona del Carbón (Subsidio + Agencia)",
       piden: "a) Gráficos · b) VAN Privado y VANS · c) Ganadores y Perdedores · d) Indirectos",
-      enunciado: "Primera empresa exportadora de muebles en la zona del carbón: 4.000 u/año a US$600 FOB (IVA no relevante). Inversiones: terreno US$100k, oficinas/talleres (Mat US$300k + MONC US$200k + MOC US$80k) y maquinaria importada US$500k (arancel 10% incluido). Depreciación lineal 20 años; vida útil infinita. CV/u: Madera US$192 (1,2 m³ × US$160), MONC US$50, MOSC US$130, Mat. nac. US$50. CF: US$250k/año (80% costo social). Mercado madera aserrada: demanda proyecto 4.800 m³/año; sube de 50.000 m³ a US$150 a 53.000 m³ a US$160; subsidio a productores US$30/m³. Tasa 12%, FC MONC 0,5, FC MOSC 0,7, FCSD 1,06, impuesto renta 15%.",
+      enunciado: "<p><b>2 (bis).</b> Se está evaluando el proyecto de la primera empresa exportadora de muebles de madera que se instalaría en la deprimida zona del carbón. La empresa tendrá una capacidad de producción de <b>4.000 unidades equivalentes por año</b>. Se estima que el precio internacional (FOB) de estos muebles es de <b>600 US$</b> la unidad equivalente. Dado el pequeño tamaño del proyecto con relación al mercado, se puede suponer que el precio internacional no se verá afectado.</p>\n<p>Las inversiones requeridas son las siguientes: compra de terreno (<b>US$ 100.000</b>), construcción de oficinas y talleres (que incluyen <b>US$ 300.000</b> en materiales, <b>US$ 200.000</b> en mano de obra no calificada y <b>US$ 80.000</b> en mano de obra calificada) e importación de maquinaria especializada (<b>US$ 500.000</b>, arancel del <b>10% incluido</b>).</p>\n<div class=\"nb-v-tbl-box\" style=\"max-width:440px;margin:8px 0 10px 0;\">\n  <div class=\"nb-v-tbl-cap\">Costos variables por unidad de mueble de exportación</div>\n  <table class=\"nb-v-tbl\">\n    <thead><tr><th>Componente</th><th>Costo (US$/Unidad)</th></tr></thead>\n    <tbody>\n      <tr><td>Madera Aserrada</td><td>192</td></tr>\n      <tr><td>Mano de Obra No Calificada</td><td>50</td></tr>\n      <tr><td>Mano de Obra Semi calificada</td><td>130</td></tr>\n      <tr><td>Materiales nacionales (barnices, tarugos, etc.)</td><td>50</td></tr>\n    </tbody>\n  </table>\n</div>\n<p>Los costos fijos del proyecto son <b>250.000 US$/año</b>. De ellos, sólo el <b>80%</b> corresponde a costo social. Por tratarse de una empresa exportadora, el IVA no es relevante.</p>\n<p>Cada unidad de mueble de exportación requiere de <b>1,2 m&sup3;</b> de madera aserrada de alta calidad. Este insumo tiene muchos usos posibles, como molduras, juguetes, etc. En la zona existen varias empresas productoras de madera aserrada. Actualmente se transan <b>50.000 m&sup3;/año</b> a un precio de <b>150 US$/m&sup3;</b> de madera. Se estima que con la entrada del proyecto ese precio subiría a <b>160 US$/m&sup3;</b> de madera, en tanto que la cantidad transada llegaría a <b>53.000 m&sup3;/año</b>. Suponga que existe un <b>subsidio para los productores de madera</b> equivalente a <b>30 US$/m&sup3;</b> de madera aserrada.</p>\n<p>La tasa de descuento social es <b>12% real anual</b>. En la zona, el factor de corrección de la mano de obra no calificada es <b>0,5</b>, el de la mano de obra semi calificada es <b>0,7</b>, el de las divisas es <b>1,06</b> y la tasa de impuesto a la renta es de un <b>15%</b>.</p>\n<div class=\"nb-v-qs\">\n  <div class=\"nb-v-qs-tit\">Preguntas literales de la guía</div>\n  <div class=\"nb-v-qitem\"><b>a)</b> Represente gráficamente el efecto del proyecto en el mercado de muebles de exportación y en el de la madera aserrada. Usando el enfoque de eficiencia, identifique las áreas correspondientes a los beneficios y costos sociales directos.</div>\n  <div class=\"nb-v-qitem\"><b>b)</b> Determine la conveniencia de realizar el proyecto desde el punto de vista privado y para el país. Suponga, por simplicidad, que la vida útil del proyecto es superior a los 30 años y por lo tanto se puede suponer infinita y los activos fijos tienen una depreciación lineal en 20 años.</div>\n  <div class=\"nb-v-qitem\"><b>c)</b> Identifique quiénes ganan y quiénes pierden con el proyecto y estime la magnitud de las ganancias y las pérdidas respectivas. Demuestre que por esta vía se obtienen los mismos resultados que con los cálculos anteriores.</div>\n  <div class=\"nb-v-qitem\"><b>d)</b> Identifique eventuales efectos indirectos del proyecto y otros beneficios o costos no considerados en su evaluación.</div>\n</div>",
       c1Tit: "1. Proyecto e Inversiones (US$)",
       c1Kv: [
         ["Exportación anual", "4.000 u × $600 = $2,4M"],
@@ -1349,7 +1466,7 @@ JS_GUIA_03DIC_60FPS = r"""
       tag: "Ejercicio 4",
       titulo: "Pequeños Artesanos Exportadores (Flujo Dinámico 5 años + Externalidad)",
       piden: "Determinar el VANS (5 años, TSD = 12%)",
-      enunciado: "Capacidad 120.000 u/año a $580/u. Exportan 80.000 u el Año 1 y suben +10.000 u/año hasta 120.000 u el Año 5; la diferencia se vende en el mercado interno bajando el precio de $600 a $580. CF/u: MOC $5, MONC $5, G. varios $5. CV/u: MP imp $100, MP nac $100, MOC $30, MONC $120. La MP nacional sube +$10 (producción 500k→740k). Inversión $10M: 40% equipos importados, 20% CT, 20% equipos nacionales, 20% MONC (dep. 5 años). Externalidad positiva MIDEPLAN: +$1.000.000/año. TC oficial $100, social +10% (FCSD 1,10), FC MONC 0,7. Crédito al 10% a 5 años. TSD = 12%. Valores netos.",
+      enunciado: "<p><b>4.</b> Un grupo de pequeños artesanos se organizan para exportar un producto que estiman tiene una capacidad de producción de <b>120.000 unidades al año</b> a <b>$580 por unidad</b>. Sin embargo, dado que el mercado externo es exigente se asume la estrategia de vender al exterior <b>80.000 unidades en el primer año</b> e ir aumentando en <b>10.000 unidades cada año</b>; la diferencia se vendería en el mercado nacional.</p>\n<p>En el mercado interno el consumo aumentaría en las unidades que venda el proyecto, bajando el precio de <b>$600 a $580</b>. Los siguientes son los costos de producción:</p>\n<div class=\"nb-v-tbl-grid\">\n  <div class=\"nb-v-tbl-box\">\n    <div class=\"nb-v-tbl-cap\">Costos Fijos ($/unidad)</div>\n    <table class=\"nb-v-tbl\">\n      <thead><tr><th>Ítem</th><th>$/u</th></tr></thead>\n      <tbody>\n        <tr><td>M.O. calificada</td><td>5</td></tr>\n        <tr><td>M.O. no calificada</td><td>5</td></tr>\n        <tr><td>Gastos Varios</td><td>5</td></tr>\n      </tbody>\n    </table>\n  </div>\n  <div class=\"nb-v-tbl-box\">\n    <div class=\"nb-v-tbl-cap\">Costos Variables ($/unidad)</div>\n    <table class=\"nb-v-tbl\">\n      <thead><tr><th>Ítem</th><th>$/u</th></tr></thead>\n      <tbody>\n        <tr><td>Materia Prima importada</td><td>100</td></tr>\n        <tr><td>Materia Prima Nacional</td><td>100</td></tr>\n        <tr><td>M.O. calificada</td><td>30</td></tr>\n        <tr><td>M.O. No calificada</td><td>120</td></tr>\n      </tbody>\n    </table>\n  </div>\n</div>\n<p>La mayor demanda de la materia prima ocasiona que el precio suba en <b>$10</b>, y la producción pase de <b>500.000 a 740.000 unidades al año</b>.</p>\n<p>La inversión requerida es de <b>$10.000.000</b>: el <b>40%</b> equipos importados, el <b>20%</b> capital de trabajo, <b>20%</b> equipos nacionales y el <b>20%</b> restante M.O. no calificada. Los equipos se deprecian legalmente en <b>5 años</b> plazo en línea recta.</p>\n<p>Producto de esta inversión se estimulará la exportación en artesanías similares lo que el MIDEPLAN valora en <b>$1.000.000 anuales</b>.</p>\n<ul class=\"nb-v-params\">\n  <li>El tipo de cambio oficial es de <b>$100</b> y el social un <b>10% superior</b>.</li>\n  <li>La mano de obra no calificada tiene un factor de corrección para proyectos sociales del <b>0,7</b>.</li>\n  <li>La tasa de descuento es del <b>10%</b>, la que corresponde al interés cobrado por el crédito solicitado para cubrir la inversión inicial, que será amortizada <b>5 años</b> después de solicitar el préstamo.</li>\n  <li>La tasa de descuento social es del <b>12%</b>.</li>\n  <li><b>Todos los valores son netos.</b> Todos los valores que corresponden a transacciones con el exterior están valorizados a dólar oficial.</li>\n</ul>\n<div class=\"nb-v-qs\">\n  <div class=\"nb-v-qs-tit\">Pregunta literal de la guía</div>\n  <div class=\"nb-v-qitem\">Determinar el V.A.N.S.</div>\n</div>",
       c1Tit: "1. Ventas y Externalidad",
       c1Kv: [
         ["Producción fija", "120.000 u / año"],

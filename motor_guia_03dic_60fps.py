@@ -789,7 +789,16 @@ JS_GUIA_03DIC_60FPS = r"""
         <div class="kpi" style="border-left-color:#059669;"><div class="kpi-lbl">Beneficio Neto Social Anual</div><div id="g03-e2-kbns" class="kpi-val">$208.204.103</div><div id="g03-e2-kbnss" class="kpi-sub">LR + AD − Costo cruce</div></div>
         <div class="kpi" style="border-left-color:#0F766E;"><div class="kpi-lbl">VANS del Proyecto</div><div id="g03-e2-kvans" class="kpi-val">+$402.007.571</div><div id="g03-e2-kvanss" class="kpi-sub">Conviene construir</div></div>
       </div>
-      <div id="g03-e2-tbl" class="g03-box"></div>
+      <div class="g03-grid2">
+        <div class="g03-box">
+          <div class="g03-box-tit">Gráfico Puente vs. Barcaza: Liberación de Recursos (LR) y Tráfico Nuevo (AD)</div>
+          <svg id="svg-g03-ej2" viewBox="0 0 540 325"></svg>
+        </div>
+        <div class="g03-box">
+          <div class="g03-box-tit">Resumen de Valoración Social (Puente vs. Barcaza)</div>
+          <div id="g03-e2-tbl"></div>
+        </div>
+      </div>
     </div>
 
     <div id="g03-sub-ej3" class="g03-sub">
@@ -1235,6 +1244,76 @@ JS_GUIA_03DIC_60FPS = r"""
           <tr class="ra2-highlight-row"><td style="text-align:left;"><b>VANS (${g03H2} años al ${fmtDec(r*100,1)}%)</b></td><td style="text-align:left;"><b>FA = ${fmtDec(fa,4)}</b></td><td><b>${(VANS>=0?"+":"")+fClp(VANS)}</b></td></tr>
         </tbody>
       </table>`;
+
+    const svg = document.getElementById("svg-g03-ej2");
+    if (svg) {
+      svg.innerHTML = "";
+      addDefs(svg);
+      const M = { l: 84, r: 52, t: 28, b: 52 }, W = 540, H = 325;
+      const sx = q => M.l + (q / 285000) * (W - M.l - M.r);
+      const sy = p => H - M.b - (p / 2350) * (H - M.t - M.b);
+      drawAxesPizarra(svg, M.l, M.t, W - M.r, H - M.b, "Tarifa / Costo ($)", "Pasajes / año");
+
+      const q0 = 100000, q1 = 250000, p0 = 2000, p1 = 100;
+
+      // Areas principales: LR (verde) y AD (azul)
+      el("rect", { x: sx(0), y: sy(cmgS), width: sx(q0) - sx(0), height: sy(0) - sy(cmgS), fill: "rgba(5,150,105,0.20)", stroke: "#059669", "stroke-width": "1.3" }, svg);
+      el("polygon", { points: `${sx(q0)},${sy(0)} ${sx(q1)},${sy(0)} ${sx(q1)},${sy(p1)} ${sx(q0)},${sy(p0)}`, fill: "rgba(29,78,216,0.18)", stroke: "#1D4ED8", "stroke-width": "1.3" }, svg);
+
+      // Franja inferior si $100/pax es costo real de cruce (resta -$25M)
+      if (!esPeaje) {
+        el("rect", { x: sx(0), y: sy(p1), width: sx(q1) - sx(0), height: sy(0) - sy(p1), fill: "rgba(220,38,38,0.26)", stroke: "#DC2626", "stroke-width": "1.1" }, svg);
+      }
+
+      // Guias horizontales hacia eje Y
+      el("line", { x1: M.l, y1: sy(p0), x2: sx(q0), y2: sy(p0), stroke: "#475569", "stroke-dasharray": "4,3", "stroke-width": "1.2" }, svg);
+      el("line", { x1: M.l, y1: sy(cmgS), x2: sx(q0), y2: sy(cmgS), stroke: "#059669", "stroke-width": "2.2" }, svg);
+      el("line", { x1: M.l, y1: sy(p1), x2: sx(q1), y2: sy(p1), stroke: esPeaje ? "#64748B" : "#DC2626", "stroke-dasharray": esPeaje ? "4,3" : "none", "stroke-width": esPeaje ? "1.3" : "1.9" }, svg);
+
+      // Recta de demanda pasando exactamente por E0(100k, $2.000) y E1(250k, $100)
+      const mP = (p0 - p1) / (q1 - q0);
+      const pInt = p0 + mP * q0;
+      const qTop = (pInt - 2300) / mP;
+      const qBot = pInt / mP;
+      el("line", { x1: sx(qTop), y1: sy(2300), x2: sx(qBot), y2: sy(0), stroke: "#0F172A", "stroke-width": "2.5" }, svg);
+
+      // Guias verticales hacia eje X
+      el("line", { x1: sx(q0), y1: sy(p0), x2: sx(q0), y2: H - M.b, stroke: "#64748B", "stroke-dasharray": "4,3", "stroke-width": "1.2" }, svg);
+      el("line", { x1: sx(q1), y1: sy(p1), x2: sx(q1), y2: H - M.b, stroke: "#1D4ED8", "stroke-dasharray": "4,3", "stroke-width": "1.2" }, svg);
+
+      // Etiquetas numericas eje Y
+      [
+        [p0,   "P0 $2.000", "#0F172A"],
+        [cmgS, "CmgS $" + fmtInt(cmgS), "#059669"],
+        [p1,   (esPeaje ? "Peaje " : "P1 ") + "$100", esPeaje ? "#475569" : "#DC2626"]
+      ].forEach(([pv, lb, col]) => {
+        const ty = el("text", { x: M.l - 7, y: sy(pv) + 3.5, fill: col, "font-size": "9.3", "font-weight": "800", "text-anchor": "end" }, svg);
+        ty.textContent = lb;
+      });
+
+      // Llave caida tarifa (-$1.900)
+      el("line", { x1: M.l + 14, y1: sy(p0) + 3, x2: M.l + 14, y2: sy(p1) - 3, stroke: "#DC2626", "stroke-width": "1.5" }, svg);
+      drawPill(svg, M.l + 20, sy(1380), "↓ -$1.900", "#DC2626", "#FEF2F2", "start", "9.1");
+
+      // Puntos E0 y E1
+      el("circle", { cx: sx(q0), cy: sy(p0), r: 5, fill: "#0F172A", stroke: "#FFF", "stroke-width": "1.5" }, svg);
+      el("circle", { cx: sx(q1), cy: sy(p1), r: 5, fill: "#1D4ED8", stroke: "#FFF", "stroke-width": "1.5" }, svg);
+      drawPill(svg, sx(q0) + 8, sy(p0) - 13, "E0", "#0F172A", "#FFFFFF", "start", "9.4");
+      drawPill(svg, sx(q1) + 8, sy(p1) - 13, "E1", "#1D4ED8", "#EFF6FF", "start", "9.4");
+      drawPill(svg, sx(qTop) + 8, sy(2280), "D", "#0F172A", "#FFFFFF", "start", "9.3");
+
+      // Etiquetas de montos dentro de LR, AD y resumen BNS arriba a la derecha
+      drawPill(svg, sx(50000), sy(cmgS * 0.57), `LR: +$${fmtDec(LR / 1e6, 1)}M`, "#059669", "#ECFDF5", "middle", "9.2");
+      drawPill(svg, sx(152000), sy(640), `AD: +$${fmtDec(AD / 1e6, 1)}M`, "#1D4ED8", "#EFF6FF", "middle", "9.2");
+      drawPill(svg, sx(270000), sy(2100), `BNS = $${fmtDec(BNS / 1e6, 1)}M/año`, "#0F172A", "#F8FAFC", "end", "9.3");
+      drawPill(svg, sx(270000), sy(1820), esPeaje ? "Peaje $100 = transf. ($0)" : "Costo cruce: -$25,0M/año", esPeaje ? "#059669" : "#DC2626", esPeaje ? "#ECFDF5" : "#FEF2F2", "end", "8.8");
+
+      // Etiquetas eje X (misma altura para no chocar con 'Pasajes / año')
+      const tx0 = el("text", { x: sx(q0), y: H - M.b + 15, fill: "#0F172A", "font-size": "9.3", "font-weight": "800", "text-anchor": "middle" }, svg);
+      tx0.textContent = "Q0 (100.000)";
+      const tx1 = el("text", { x: sx(q1), y: H - M.b + 15, fill: "#1D4ED8", "font-size": "9.3", "font-weight": "800", "text-anchor": "middle" }, svg);
+      tx1.textContent = "Q1 (250.000)";
+    }
   };
 
   window.drawG03Ej3 = function() {

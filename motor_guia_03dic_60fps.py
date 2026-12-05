@@ -1107,13 +1107,13 @@ JS_GUIA_03DIC_60FPS = r"""
       // Valores en millones dentro de las areas sombreadas
       const netoDQ = AD - cosDQ;
       drawPill(svg, sx(Q0 * 0.5), sy((CmgS0 + CmgS1) / 2), `Ahorro Q0: +$${fmtDec(ahorQ0 / 1e6, 1)}M`, "#059669", "#ECFDF5", "middle", "9.3");
-      drawPill(svg, sx((Q0 + Q1) / 2), sy(2350), `AD−CmgS1: +$${fmtDec(netoDQ / 1e6, 1)}M`, "#1D4ED8", "#EFF6FF", "middle", "9.2");
+      drawPill(svg, sx((Q0 + Q1) / 2), sy(2350), `Neto nuevos: +$${fmtDec(netoDQ / 1e6, 1)}M`, "#1D4ED8", "#EFF6FF", "middle", "9.2");
       drawPill(svg, sx((Q0 + Q1) / 2), H - M.b - 13, `+${fmtInt(dQ)} pax`, "#1D4ED8", "#FFFFFF", "middle", "8.6");
 
       // Etiquetas numericas en eje X
       const t1 = el("text", { x: sx(Q0), y: H - M.b + 15, fill: "#0F172A", "font-size": "9.4", "font-weight": "800", "text-anchor": "middle" }, svg);
       t1.textContent = "Q0 (70.000)";
-      const t2 = el("text", { x: sx(Q1), y: H - M.b + 28, fill: "#1D4ED8", "font-size": "9.4", "font-weight": "800", "text-anchor": "middle" }, svg);
+      const t2 = el("text", { x: sx(Q1), y: H - M.b + 15, fill: "#1D4ED8", "font-size": "9.4", "font-weight": "800", "text-anchor": "middle" }, svg);
       t2.textContent = `Q1 (${fmtInt(Q1)})`;
     }
   };

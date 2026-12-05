@@ -381,7 +381,7 @@ CSS_GUIA_03DIC_60FPS = r"""
   .nb-calc-row {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
     flex-wrap: wrap;
     gap: 8px;
     background: #F8FAFC;
@@ -392,8 +392,10 @@ CSS_GUIA_03DIC_60FPS = r"""
   .nb-eq {
     font-family: Consolas, monospace;
     font-size: 11.3px;
+    line-height: 1.55;
     color: #1E293B;
     word-break: break-word;
+    flex: 1 1 320px;
   }
   .nb-res {
     display: inline-block;
@@ -979,7 +981,7 @@ JS_GUIA_03DIC_60FPS = r"""
           why: "La tarifa cae 30% ((3.500−5.000)/5.000 = −0,30). Verifica que Q1 no supere el tope de 120.000.",
           por_que: "El pasajero reacciona a la tarifa total que paga de su bolsillo (Pc, con impuesto incluido), no al precio neto del operador (Pp). Siempre se valida la restricción física (120k pax) para no sobreestimar la demanda.",
           formula: "ΔQ = Q₀ · ε · [(Pc₁ − Pc₀) / Pc₀]   ⇒   Q₁ = min(Q₀ + ΔQ, Cap. máx)",
-          eq: `dQ = 70.000 × (-1,43) × (-0,30) = +${fmtInt(dQ)}`,
+          eq: `ΔP/P₀ = ($3.500 − $5.000) / $5.000 = −0,30<br>ΔQ = 70.000 × (−1,43) × (−0,30) = +${fmtInt(dQ)} pax<br>Q₁ = 70.000 + ${fmtInt(dQ)} = ${fmtInt(Q1)} pax (≤ 120.000)`,
           res: `Q1 = ${fmtInt(Q1)} pax`,
           conecta: `↳ Q₁ = ${fmtInt(Q1)} pax entra en BN₁ (Paso 02) y en el trapecio AD (Paso 03).`
         },
@@ -989,7 +991,7 @@ JS_GUIA_03DIC_60FPS = r"""
           why: "Resta el beneficio anual con proyecto menos el sin proyecto y divide por r = " + fmtDec(rSoc*100,1) + "%.",
           por_que: "El operador usa su ingreso neto de impuesto (Pp = $4.500 → $3.000) y su costo privado (no paga la externalidad del ruido de $" + ext + "/pax). Como el aeropuerto ya operaba ganando BN₀, el proyecto solo suma la diferencia ΔBN.",
           formula: "BN = Q·(Pp − CmgP) − CF   |   VANp = −InvP + (BN₁ − BN₀) / r",
-          eq: `BN0=${fClp(BN0)} | BN1=${fClp(BN1)} | ΔBN=${fClp(dBN)} | VAN = -1.000M + ΔBN/${fmtDec(rSoc,3)}`,
+          eq: `BN₀ = 70.000 × ($4.500 − $1.500) − $60.000.000 = ${fClp(BN0)}<br>BN₁ = ${fmtInt(Q1)} × ($3.000 − $500) − $80.000.000 = ${fClp(BN1)}<br>ΔBN = ${fClp(BN1)} − ${fClp(BN0)} = ${fClp(dBN)}<br>VANp = −$1.000.000.000 + ${fClp(dBN)} / ${fmtDec(rSoc,3)} = −$1.000M + ${fClp(dBN / rSoc)}`,
           res: `VANp = ${fClp(VANp)}`,
           conecta: `↳ Guarda BN₁ = ${fClp(BN1)}: lo necesitarás íntegro para la licitación del Paso 05.`
         },
@@ -999,7 +1001,7 @@ JS_GUIA_03DIC_60FPS = r"""
           why: "Suma el trapecio AD + ahorro en los 70k viajes antiguos, y resta el costo social de nuevos viajes y ΔCF ($20M).",
           por_que: "El trapecio AD valora los nuevos viajes a tarifa CON impuesto (disposición real a pagar del usuario), mientras que los costos incorporan el ruido (CmgS = CmgP + $" + ext + "). En los 70k viajes antiguos el beneficio es el ahorro de recursos reales al bajar CmgS de $" + fmtInt(CmgS0) + " a $" + fmtInt(CmgS1) + ".",
           formula: "BNS = ΔQ·(Pc₀+Pc₁)/2 + Q₀·(CmgS₀ − CmgS₁) − ΔQ·CmgS₁ − ΔCF",
-          eq: `BNS = ${fClp(AD)} + ${fClp(ahorQ0)} − ${fClp(cosDQ)} − $20M`,
+          eq: `AD = ${fmtInt(dQ)} × ($5.000 + $3.500) / 2 = ${fClp(AD)}<br>Ahorro Q₀ = 70.000 × ($${fmtInt(CmgS0)} − $${fmtInt(CmgS1)}) = ${fClp(ahorQ0)}<br>Costo ΔQ = ${fmtInt(dQ)} × $${fmtInt(CmgS1)} = ${fClp(cosDQ)}  |  ΔCF = $80M − $60M = $20.000.000<br>BNS = ${fClp(AD)} + ${fClp(ahorQ0)} − ${fClp(cosDQ)} − $20.000.000`,
           res: `BNS = ${fClp(BNS)}/año`,
           conecta: `↳ Este BNS = ${fClp(BNS)}/año pasa al numerador del VANS en el Paso 04.`
         },
@@ -1009,7 +1011,7 @@ JS_GUIA_03DIC_60FPS = r"""
           why: "Descuenta BNS en perpetuidad al " + fmtDec(rSoc*100,1) + "% y resta la inversión social ($800M).",
           por_que: "¿Por qué el privado pierde (" + fClp(VANp) + ") y el país gana (" + (VANS>=0?"+":"") + fClp(VANS) + ")? Porque bajar la tarifa transfiere un excedente masivo a los pasajeros (ΔEC = +" + fClp(dEC) + "/año) que el operador no captura, el Fisco recauda +" + fClp(dFisco) + "/año extra y la inversión social cuesta $200M menos.",
           formula: "VANS = −InvS + BNS / r   ≡   (ΔEC + ΔOp + ΔFisco + ΔExt) / r − InvS",
-          eq: `VANS = -$800M + ${fClp(BNS)} / ${fmtDec(rSoc,3)}`,
+          eq: `VP(BNS) = ${fClp(BNS)} / ${fmtDec(rSoc,3)} = ${fClp(BNS / rSoc)}<br>VANS = −$800.000.000 + ${fClp(BNS / rSoc)}<br>Agencia/año: ΔEC(${fClp(dEC)}) + ΔOp(${fClp(dBN)}) + ΔFisco(${fClp(dFisco)}) + ΔExt(${fClp(dExt)}) = ${fClp(BNS)}`,
           res: `VANS = ${(VANS>=0?"+":"")+fClp(VANS)}`,
           conecta: `↳ Comprueba el cuadre exacto Eficiencia ≡ Agencia en la tabla inferior derecha.`
         },
@@ -1019,7 +1021,7 @@ JS_GUIA_03DIC_60FPS = r"""
           why: "Trae BN1 completo por 10 años al " + fmtDec(rLic*100,1) + "% (FA = " + fmtDec(fa10,4) + ") y resta la inversión privada ($1.000M).",
           por_que: "Clave de certamen: a diferencia del Paso 02 (donde el Estado ya ganaba BN₀), un privado nuevo que postula a la licitación parte en $0 si no se la adjudica; por lo tanto, evalúa el flujo completo BN₁ descontado a su tasa exigida (" + fmtDec(rLic*100,1) + "%) durante 10 años.",
           formula: "Pago máx = −InvP + BN₁ · FA(r_lic, 10)",
-          eq: `Pago = -$1.000M + ${fClp(BN1)} × ${fmtDec(fa10,4)}`,
+          eq: `FA(${fmtDec(rLic*100,1)}%, 10) = [1 − (1 + ${fmtDec(rLic,3)})⁻¹⁰] / ${fmtDec(rLic,3)} = ${fmtDec(fa10,4)}<br>VP(BN₁) = ${fClp(BN1)} × ${fmtDec(fa10,4)} = ${fClp(vpLic)}<br>Pago máx = −$1.000.000.000 + ${fClp(vpLic)}`,
           res: maxPago < 0 ? `Paga $0 (subsidio ${fClp(-maxPago)})` : `Máx. ${fClp(maxPago)}`,
           conecta: maxPago < 0 ? `↳ Al dar negativo, ningún privado pagará: el Estado debe licitar con subsidio mínimo de ${fClp(-maxPago)}.` : `↳ Oferta tope racional que un privado pagaría al Estado por la concesión.`
         }
@@ -1125,7 +1127,7 @@ JS_GUIA_03DIC_60FPS = r"""
           why: "Se repiten idénticos en la tabla del puente y en la de la barcaza.",
           por_que: "IVA (19%) y arancel (11%) son transferencias internas al Fisco, por eso se dividen. Luego los bienes importados se multiplican por 1,06 (escasez social de divisas) y la mano de obra semi/no calificada refleja menor costo de oportunidad por desempleo (0,80 y 0,70).",
           formula: "F_imp = FCSD / [(1+IVA)·(1+t_a)]   |   F_nac = 1 / (1+IVA)",
-          eq: "F_imp = 1,06 / (1,19×1,11) = 0,8025 | F_nac = 0,8403 | MOC=1,0 · MOSC=0,8 · MONC=0,7",
+          eq: `F_imp = 1,06 / (1,19 × 1,11) = 1,06 / 1,3209 = ${fmtDec(fImp,4)}<br>F_nac = 1 / 1,19 = ${fmtDec(fNac,4)}  |  MOC = 1,0 · MOSC = 0,8 · MONC = 0,7`,
           res: "Factores listos",
           conecta: "↳ Estos factores limpian tanto la inversión (Paso 02) como la barcaza (Paso 03)."
         },
@@ -1135,7 +1137,7 @@ JS_GUIA_03DIC_60FPS = r"""
           why: "Multiplica cada % por $2.000M y su factor; omite Depreciación (10%) e Intereses (5%).",
           por_que: "La depreciación no es flujo real de recursos (el puente ya se descuenta íntegro en t=0) y los intereses son una transferencia entre deudor y acreedor, no cemento ni horas de trabajo.",
           formula: "I_s = ∑ (Monto_i · FC_i)   [Dep = $0; Intereses = $0]",
-          eq: "140M + 144M + 238M + 500M×0,8025 + 540M×0,8403",
+          eq: `MO: $140M×1 + $180M×0,8 + $340M×0,7 = $140M + $144M + $238M = $522M<br>Imp (25%): $500M × ${fmtDec(fImp,4)} = ${fClp(500e6*fImp)}  |  Nac (27%): $540M × ${fmtDec(fNac,4)} = ${fClp(540e6*fNac)}<br>I_s = $522M + ${fClp(500e6*fImp)} + ${fClp(540e6*fNac)} (Dep 10% e Int 5% = $0)`,
           res: `Is = ${fClp(invS)}`,
           conecta: `↳ I_s = ${fClp(invS)} entra negativo en t=0 en el Paso 05.`
         },
@@ -1145,7 +1147,7 @@ JS_GUIA_03DIC_60FPS = r"""
           why: "Aplica los mismos factores sobre $1.000; omite Depreciación (5%) e Intereses (3%).",
           por_que: "Al reemplazar la barcaza por el puente, el país ahorra combustible, repuestos y tripulación en los 100k viajes actuales. Valorarlo a costo social (y no a la tarifa de $2.000) evita contar utilidades privadas del naviero como ahorro de recursos.",
           formula: "CmgS_barc = ∑ (CP_i · FC_i)",
-          eq: "80 + 80 + 35 + 470×0,8025 + 220×0,8403",
+          eq: `MO: $80×1 + $100×0,8 + $50×0,7 = $80 + $80 + $35 = $195<br>Imp (47%): $470 × ${fmtDec(fImp,4)} = ${fClp(470*fImp,2)}  |  Nac (22%): $220 × ${fmtDec(fNac,4)} = ${fClp(220*fNac,2)}<br>CmgS = $195 + ${fClp(470*fImp,2)} + ${fClp(220*fNac,2)} (Dep 5% e Int 3% = $0)`,
           res: `CmgS = ${fClp(cmgS,2)}/pax`,
           conecta: `↳ Multiplicado por 100.000 pasajes genera la Liberación de Recursos (LR) del Paso 04.`
         },
@@ -1155,7 +1157,7 @@ JS_GUIA_03DIC_60FPS = r"""
           why: "Liberas recursos en 100k viajes (LR) y sumas el trapecio de 150k viajes nuevos (AD)." + (esPeaje ? "" : " Resta 250k × $100 de costo de cruce."),
           por_que: "Los 100k viajeros antiguos liberan recursos de la barcaza (LR) y los 150k viajeros nuevos revelan su disposición a pagar bajo el trapecio de demanda (AD)." + (esPeaje ? " Al tratar $100 como peaje, es transferencia y no resta al BNS." : " Como los $100 son costo real de cruce, se restan en los 250k viajes totales."),
           formula: "VSP = Q₀·CmgS_barc + (Q₁ − Q₀)·(P₀ + P₁)/2   |   BNS = VSP − CS_puente",
-          eq: `LR=${fClp(LR)} + AD=${fClp(AD)} = ${fClp(VSP)}${esPeaje ? "" : " − $25M"}`,
+          eq: `LR = 100.000 × ${fClp(cmgS,2)} = ${fClp(LR)}<br>AD = (250.000 − 100.000) × ($2.000 + $100) / 2 = 150.000 × $1.050 = ${fClp(AD)}<br>BNS = ${fClp(LR)} + ${fClp(AD)}${esPeaje ? " (peaje = transferencia $0)" : " − 250.000 × $100 ($25.000.000)"}`,
           res: `BNS = ${fClp(BNS)}/año`,
           conecta: `↳ Este flujo anual se actualiza por ${g03H2} años en el Paso 05.`
         },
@@ -1165,7 +1167,7 @@ JS_GUIA_03DIC_60FPS = r"""
           why: "Calcula FA(" + fmtDec(r*100,1) + "%, " + g03H2 + ") = " + fmtDec(fa,4) + ", resta Is y suma +$50M de barcazas.",
           por_que: "Las barcazas desplazadas quedan libres para trabajar en otra ruta: su beneficio social en t=0 es su costo de oportunidad alternativo ($40M × 1,25 = +$50M). El impuesto a la renta de 45% que pagaba el naviero es solo transferencia.",
           formula: "VANS = −I_s + Rescate_barcazas + BNS · FA(r, n)",
-          eq: `VANS = -${fClp(invS)} + ${fClp(emb)} + ${fClp(BNS)} × ${fmtDec(fa,4)}`,
+          eq: `FA(${fmtDec(r*100,1)}%, ${g03H2}) = [1 − (1 + ${fmtDec(r,3)})^(-${g03H2})] / ${fmtDec(r,3)} = ${fmtDec(fa,4)}<br>VP(BNS) = ${fClp(BNS)} × ${fmtDec(fa,4)} = ${fClp(BNS * fa)}  |  Rescate = ${incEmb ? "$40M × 1,25 = +$50M" : "$0"}<br>VANS = −${fClp(invS)} + ${fClp(emb)} + ${fClp(BNS * fa)}`,
           res: `VANS = ${(VANS>=0?"+":"")+fClp(VANS)}`,
           conecta: VANS >= 0 ? "↳ VANS > 0: conviene construir el puente." : "↳ VANS < 0: no conviene construir bajo estos supuestos."
         }
@@ -1243,7 +1245,7 @@ JS_GUIA_03DIC_60FPS = r"""
           why: "Divide TC social por TC privado y calcula FA para 5 años al " + fmtDec(r*100,1) + "%.",
           por_que: "Como el tipo de cambio social ($" + tcs + ") supera al de mercado ($" + tcp + "), cada dólar que el proyecto genera o ahorra vale " + fmtDec((fcsd-1)*100,1) + "% más para el país. Ese factor FCSD es el criterio que separa bienes transables de no transables.",
           formula: "FCSD = R* / R   |   FA(r, 5) = [1 − (1+r)^(−5)] / r",
-          eq: `FCSD = ${tcs}/${tcp} = ${fmtDec(fcsd,4)} | FA = [1 − (1+${fmtDec(r,3)})^(-5)] / ${fmtDec(r,3)}`,
+          eq: `FCSD = $${tcs} / $${tcp} = ${fmtDec(fcsd,4)}<br>FA(${fmtDec(r*100,1)}%, 5) = [1 − (1 + ${fmtDec(r,3)})⁻⁵] / ${fmtDec(r,3)} = ${fmtDec(fa,6)}`,
           res: `FA = ${fmtDec(fa,6)}`,
           conecta: `↳ Usaremos FCSD = ${fmtDec(fcsd,4)} únicamente en partidas transables (Pasos 03 y 04).`
         },
@@ -1253,7 +1255,7 @@ JS_GUIA_03DIC_60FPS = r"""
           why: "Convierte US$100k a TC=$" + tcp + ", suma $150M de ingresos y resta $100M de costos.",
           por_que: "El inversionista privado valora sus dólares al tipo de cambio de mercado ($" + tcp + ") y trata por igual ventas exportadas, sustitución de importaciones y consumo interno.",
           formula: "VANp = −(Inv_nac + Inv_USD·R) + (Ing_P − Cos_P) · FA",
-          eq: `InvP=${fClp(invP)} | BN=$50M | VANp = -${fClp(invP)} + $50M × ${fmtDec(fa,4)}`,
+          eq: `InvP = $20M + US$100.000 × $${tcp} = ${fClp(invP)}  |  BN_P = $150M − $100M = $50.000.000<br>VP(BN_P) = $50M × ${fmtDec(fa,4)} = ${fClp(bnP * fa)}<br>VANp = −${fClp(invP)} + ${fClp(bnP * fa)}`,
           res: `VANp = ${fClp(vanP)}`,
           conecta: `↳ Compararemos este VAN privado contra el VANS social del Paso 04.`
         },
@@ -1263,7 +1265,7 @@ JS_GUIA_03DIC_60FPS = r"""
           why: "Aplica × " + fmtDec(fcsd,2) + " a la inversión externa y a los insumos susceptibles de exportación.",
           por_que: "Consumir insumos nacionales 'susceptibles de exportación' ($50M) reduce las exportaciones del país: su costo de oportunidad son divisas perdidas (× " + fmtDec(fcsd,2) + "). Los no exportables ($50M) y bienes nacionales ($20M) no afectan la balanza de pagos y quedan × 1.",
           formula: "InvS = Inv_nac + Inv_USD·R*   |   CosS = Ins_exp·FCSD + Ins_no_exp",
-          eq: `InvS = $20M + 100k×${tcs} = ${fClp(invS)} | CosS = $50M×${fmtDec(fcsd,2)} + $50M`,
+          eq: `InvS = $20M + US$100.000 × $${tcs} = $20M + ${fClp(100000*tcs)} = ${fClp(invS)}<br>CosS = $50M × ${fmtDec(fcsd,4)} + $50M = ${fClp(50e6*fcsd)} + $50.000.000`,
           res: `CosS = ${fClp(cosS)}/año`,
           conecta: `↳ Este costo social anual se resta a los ingresos corregidos del Paso 04.`
         },
@@ -1273,7 +1275,7 @@ JS_GUIA_03DIC_60FPS = r"""
           why: "Exp + Sust = $100M × " + fmtDec(fcsd,2) + " = " + fClp(expSust) + ". Suma el consumo interno a precio medio US$9 (" + fClp(cB) + " a TC priv o " + fClp(cC) + " a TC*).",
           por_que: "Exportar genera divisas y sustituir importaciones las ahorra (ambos × FCSD). Para el consumo interno ($50M a US$8 vs. US$10 externo), la regla del trapecio valora las " + fmtInt(qCons) + " u. al promedio US$9 (Variante B con R privado o Variante C si se indexa a R*).",
           formula: "VSP = (Exp + Sust)·FCSD + Q_cons · [(P_ext + P_int)/2]",
-          eq: `Var B: BN=${fClp(expSust+cB-cosS)} × ${fmtDec(fa,4)} − ${fClp(invS)}`,
+          eq: `Exp + Sust = ($50M + $50M) × ${fmtDec(fcsd,4)} = ${fClp(expSust)}<br>Q_cons = $50M / (US$8 × $${tcp}) = ${fmtInt(qCons)} u  ⇒  Consumo (Var B) = ${fmtInt(qCons)} × US$9 × $${tcp} = ${fClp(cB)}<br>BN_S = ${fClp(expSust)} + ${fClp(cB)} − ${fClp(cosS)} = ${fClp(expSust+cB-cosS)}/año<br>VANS B = −${fClp(invS)} + ${fClp(expSust+cB-cosS)} × ${fmtDec(fa,4)} = −${fClp(invS)} + ${fClp((expSust+cB-cosS)*fa)}`,
           res: `VANS B = ${fClp(vB)}`,
           conecta: `↳ En la tabla inferior puedes comparar las 3 variantes (A, B y C) y dejar explícito tu supuesto en la prueba.`
         }
@@ -1360,7 +1362,7 @@ JS_GUIA_03DIC_60FPS = r"""
           why: "EBITDA = $2.400k − $1.938k = $462k. Como la depreciación dura 20 años, suma su escudo (15% × $54k = $8.100/a) solo por 20 años.",
           por_que: "Error típico en examen: perpetuar el escudo fiscal de la depreciación. Aunque el flujo operativo sea infinito, los activos terminan de depreciarse en el año 20; por eso el ahorro tributario (t·Dep) se descuenta con FA(20) y no ÷ r.",
           formula: "VANp = −InvP + [EBITDA·(1 − t)] / r + (t · Dep) · FA(r, 20)",
-          eq: `VANp = -1.180k + (462k×0,85)/${fmtDec(r,3)} + 8.100×${fmtDec(fa20,4)}`,
+          eq: `EBITDA = 4.000×$600 − (4.000×$422 + $250k) = $2.400k − $1.938k = $462.000<br>VP(Op) = ($462.000 × 0,85) / ${fmtDec(r,3)} = ${fUsd((ebitda*0.85)/r,0)}<br>Escudo Dep (20a) = (0,15 × $54.000) × ${fmtDec(fa20,4)} = $8.100 × ${fmtDec(fa20,4)} = ${fUsd(escDep*fa20,0)}<br>VANp = −$1.180.000 + ${fUsd((ebitda*0.85)/r,0)} + ${fUsd(escDep*fa20,0)}`,
           res: `VANp = +${fUsd(vanP,2)}`,
           conecta: `↳ Este VANp entra como primer actor en el cuadre de Agencia (Paso 05).`
         },
@@ -1370,7 +1372,7 @@ JS_GUIA_03DIC_60FPS = r"""
           why: "Quita arancel 10% a maquinaria (÷ 1,10) y multiplica por FCSD " + fmtDec(fcsd,2) + "; en oficinas aplica FC MONC 0,5.",
           por_que: "Primero se limpia el arancel (transferencia interna) y luego se valora la divisa a su prima social (" + fmtDec(fcsd,2) + "). El factor MONC = 0,5 en la zona del carbón refleja alto desempleo estructural: contratar mano de obra no calificada cuesta al país solo la mitad del salario privado.",
           formula: "Is = Terr + Mat + MONC·0,5 + MOC + (Maq / 1,10)·FCSD",
-          eq: `Is = 100k + 300k + 200k×0,5 + 80k + (500k/1,10)×${fmtDec(fcsd,2)}`,
+          eq: `Terr + Oficinas = $100k + $300k + ($200k × 0,5) + $80k = $580.000<br>Maquinaria = ($500.000 / 1,10) × ${fmtDec(fcsd,2)} = ${fUsd((500000/1.10)*fcsd,2)}<br>I_s = $580.000 + ${fUsd((500000/1.10)*fcsd,2)}`,
           res: `Is = ${fUsd(invS,2)}`,
           conecta: `↳ Is = ${fUsd(invS,2)} se resta al valor presente del BNS en el Paso 04.`
         },
@@ -1380,7 +1382,7 @@ JS_GUIA_03DIC_60FPS = r"""
           why: "Oferta nueva (3.000 m³) a precio productor promedio; menor consumo (1.800 m³) a precio consumidor promedio.",
           por_que: "Corazón conceptual del ejercicio: el subsidio de US$" + sub + "/m³ oculta el verdadero costo marginal de producir madera (Pp = US$" + Pp0 + "→US$" + Pp1 + "). Por eso los 3.000 m³ adicionales se valoran a Pp promedio, mientras los 1.800 m³ desplazados a otros compradores se valoran a Pc (US$150→US$160).",
           formula: "CS_mad = ΔQ_of·(Pp₀+Pp₁)/2 + ΔQ_cons·(Pc₀+Pc₁)/2",
-          eq: `CS_mad = 3.000×${(Pp0+Pp1)/2} + 1.800×155 = ${fUsd(csMadProd,0)} + ${fUsd(csMadCons,0)}`,
+          eq: `Oferta nueva (3.000 m³): 3.000 × ($${Pp0} + $${Pp1}) / 2 = 3.000 × $${(Pp0+Pp1)/2} = ${fUsd(csMadProd,0)}<br>Menor consumo (1.800 m³): 1.800 × ($150 + $160) / 2 = 1.800 × $155 = ${fUsd(csMadCons,0)}<br>CS_mad = ${fUsd(csMadProd,0)} + ${fUsd(csMadCons,0)}`,
           res: `CS_mad = ${fUsd(csMad,0)}/año`,
           conecta: `↳ Al ser mayor que el costo privado (US$768k), castiga el BNS en el Paso 04.`
         },
@@ -1390,7 +1392,7 @@ JS_GUIA_03DIC_60FPS = r"""
           why: "VSP = $2,4M × " + fmtDec(fcsd,2) + " = " + fUsd(vsp,0) + ". Suma CS_mad + MONC ($100k) + MOSC ($364k) + Mat ($200k) + CF ($200k).",
           por_que: "Como el 100% de los muebles se exporta, el país captura divisas puras (× FCSD). El impuesto a la renta (15%) desaparece del flujo social por ser transferencia, y los costos fijos se toman a su costo real (80%).",
           formula: "VSP = Ventas_FOB·FCSD   |   VANS = −Is + (VSP − CT_S) / r",
-          eq: `BNS = ${fUsd(vsp,0)} − ${fUsd(ctS,0)} = ${fUsd(bns,0)} | VANS = -${fUsd(invS,2)} + BNS/${fmtDec(r,3)}`,
+          eq: `VSP = $2.400.000 × ${fmtDec(fcsd,2)} = ${fUsd(vsp,0)}<br>CT_S = ${fUsd(csMad,0)} + $100k(MONC) + $364k(MOSC) + $200k(Mat) + $200k(CF) = ${fUsd(ctS,0)}<br>BNS = ${fUsd(vsp,0)} − ${fUsd(ctS,0)} = ${fUsd(bns,0)}/año<br>VANS = −${fUsd(invS,2)} + ${fUsd(bns,0)} / ${fmtDec(r,3)} = −${fUsd(invS,2)} + ${fUsd(bns/r,2)}`,
           res: `VANS = +${fUsd(vans,2)}`,
           conecta: `↳ Verificamos este resultado exacto por Ganadores y Perdedores en el Paso 05.`
         },
@@ -1400,7 +1402,7 @@ JS_GUIA_03DIC_60FPS = r"""
           why: "Suma los 5 actores en Valor Presente (tabla inferior derecha) para demostrar que da idéntico.",
           por_que: "El Enfoque de Agencia descompone el bienestar social por actor: confirma que nadie fue contado dos veces y revela quién gana (trabajadores, productores de madera, inversionista) y quién pierde (otros compradores de madera por el alza de precio).",
           formula: "VANS = VANp + VP(Trab) + VP(Prod.Mad) + VP(Cons.Mad) + VP(Fisco/Div)",
-          eq: "Priv + Trab + Prod.Mad + Cons.Mad + Fisco/Div",
+          eq: `Priv(${fUsd(vanP,0)}) + Trab(${fUsd(vpTrab,0)}) + Prod.Mad(${fUsd(vpProdMad,0)})<br>+ Cons.Mad(${fUsd(vpConsMad,0)}) + Fisco/Div(${fUsd(vpFisco,0)})`,
           res: `Agencia = +${fUsd(vans,2)}`,
           conecta: "↳ Si cuadra al centavo con el Paso 04, tu desarrollo está 100% blindado."
         }
@@ -1495,7 +1497,7 @@ JS_GUIA_03DIC_60FPS = r"""
           why: "Multiplica equipos importados por 1,10 y MONC por 0,7; CT y equipos nacionales quedan × 1.",
           por_que: "Como los valores ya vienen netos de IVA, solo aplicamos prima de divisa (1,10) a equipos importados y FC MONC (0,70) por desempleo. El crédito bancario al 10% y la depreciación lineal son trampas: en evaluación social pura se excluyen.",
           formula: "InvS = Eq_imp·FCSD + CT + Eq_nac + MONC·0,70",
-          eq: "InvS = 4M×1,10 + 2M + 2M + 2M×0,7",
+          eq: "Eq.Imp = $4M × 1,10 = $4.400.000  |  MONC = $2M × 0,70 = $1.400.000<br>InvS = $4.400.000 + $2.000.000(CT) + $2.000.000(Nac) + $1.400.000",
           res: "InvS = $9.800.000",
           conecta: "↳ InvS sale en t=0 y los $2.000.000 de Capital de Trabajo retornan en el Año 5."
         },
@@ -1505,7 +1507,7 @@ JS_GUIA_03DIC_60FPS = r"""
           why: "CF = 120k×(5 + 5×0,7 + 5) = $1,62M. CV/u = 100×1,10 + " + g03Mp4 + " + 30 + 120×0,7.",
           por_que: "Como la MP nacional sube +$10 en un mercado sin impuestos ni subsidios, el precio de oferta coincide con el de demanda: su costo social unitario es exactamente el promedio (P₀ + P₁)/2 = $" + g03Mp4 + "/u.",
           formula: "CT_S = CF_S + Q·(MP_imp·1,10 + MP_nac_prom + MOC + MONC·0,70)",
-          eq: `CT_S = $1.620.000 + 120.000 × $${224 + g03Mp4}`,
+          eq: `CF_S = 120.000 × ($5 + $5×0,70 + $5) = 120.000 × $13,5 = $1.620.000<br>CV_S/u = $100×1,10 + $${g03Mp4} + $30 + $120×0,70 = $110 + $${g03Mp4} + $30 + $84 = $${224 + g03Mp4}/u<br>CT_S = $1.620.000 + 120.000 × $${224 + g03Mp4} = $1.620.000 + ${fClp(120000*(224+g03Mp4))}`,
           res: `CT_S = ${fClp(ctS)}/año`,
           conecta: "↳ Como la producción total es fija (120k u/año), CT_S se repite constante los 5 años."
         },
@@ -1515,7 +1517,7 @@ JS_GUIA_03DIC_60FPS = r"""
           why: "Cada unidad exportada vale $580×1,10 = $638; cada unidad nacional vale (600+580)/2 = $590.",
           por_que: "Reasignar 10.000 unidades al año desde mercado interno ($590 de DAP media) hacia exportación ($638 con prima de divisa) crea +$480.000/año adicionales de riqueza social. Por cambiar el flujo año a año, no se puede usar FA.",
           formula: "VSP_t = Q_exp,t · ($580·1,10) + Q_nac,t · [($600+$580)/2]",
-          eq: "VSP_t = Q_exp × $638 + Q_nac × $590 (Año 1: $74,64M → Año 5: $76,56M)",
+          eq: "P_exp = $580 × 1,10 = $638/u  |  P_nac = ($600 + $580) / 2 = $590/u<br>Año 1: 80k×$638 + 40k×$590 = $74.640.000  →  Año 5: 120k×$638 = $76.560.000",
           res: "+$480k cada año",
           conecta: "↳ Estos VSP crecientes alimentan la tabla de descuento año a año del Paso 04."
         },
@@ -1525,7 +1527,7 @@ JS_GUIA_03DIC_60FPS = r"""
           why: "Trae cada flujo anual dividiendo por (1,12)^t y resta InvS = $9.800.000.",
           por_que: "La externalidad positiva de MIDEPLAN (+$1M/año) se suma directo al beneficio social, el Capital de Trabajo ($2M) se recupera al cerrar el Año 5 y todo se descuenta siempre a la TSD del 12% (jamás al 10% del crédito).",
           formula: "VANS = −InvS + ∑ [VSP_t + Ext − CT_S + Rec_CT₅] / (1,12)^t",
-          eq: `VANS = -$9.800.000 + ∑ Flujo_t / (1,12)^t`,
+          eq: `Flujo_t = VSP_t + $1.000.000(Ext) − ${fClp(ctS)}${recCt ? " (+$2.000.000 CT en Año 5)" : ""}<br>VANS = −$9.800.000 + ∑ Flujo_t / (1,12)^t = −$9.800.000 + ${fClp(vans + invS)}`,
           res: `VANS = +${fClp(vans)}`,
           conecta: "↳ Verifica cada año descontado en la tabla inferior."
         }

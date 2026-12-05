@@ -762,7 +762,7 @@ JS_GUIA_03DIC_60FPS = r"""
       <div class="g03-grid2">
         <div class="g03-box">
           <div class="g03-box-tit">Gráfico Mercado Aeropuerto: Tarifa ($5.000 → $3.500), Impuesto ($500) y CmgS</div>
-          <svg id="svg-g03-ej1" viewBox="0 0 500 300"></svg>
+          <svg id="svg-g03-ej1" viewBox="0 0 540 325"></svg>
         </div>
         <div class="g03-box">
           <div class="g03-box-tit">Conciliación Exacta: Enfoque Eficiencia vs. Enfoque Agencia (Anual)</div>
@@ -823,7 +823,7 @@ JS_GUIA_03DIC_60FPS = r"""
       <div class="g03-grid2">
         <div class="g03-box">
           <div class="g03-box-tit">Gráfico Mercado Madera Aserrada con Subsidio (CS = Producción + Menor Consumo)</div>
-          <svg id="svg-g03-madera" viewBox="0 0 500 300"></svg>
+          <svg id="svg-g03-madera" viewBox="0 0 540 325"></svg>
         </div>
         <div class="g03-box">
           <div class="g03-box-tit">Comprobación Exacta (c): Ganadores y Perdedores (Valor Presente)</div>
@@ -1049,24 +1049,72 @@ JS_GUIA_03DIC_60FPS = r"""
     if (svg) {
       svg.innerHTML = "";
       addDefs(svg);
-      const M = { l: 55, r: 22, t: 22, b: 40 }, W = 500, H = 300;
+      const M = { l: 84, r: 52, t: 28, b: 52 }, W = 540, H = 325;
       const sx = q => M.l + (q / 125000) * (W - M.l - M.r);
-      const sy = p => H - M.b - (p / 6200) * (H - M.t - M.b);
+      const sy = p => H - M.b - (p / 6000) * (H - M.t - M.b);
       drawAxesPizarra(svg, M.l, M.t, W - M.r, H - M.b, "Tarifa / Costo ($)", "Pasajeros / año");
 
-      el("rect", { x: sx(0), y: sy(CmgS0), width: sx(Q0) - sx(0), height: sy(CmgS1) - sy(CmgS0), fill: "rgba(5,150,105,0.22)", stroke: "#059669" }, svg);
-      el("polygon", { points: `${sx(Q0)},${sy(CmgS1)} ${sx(Q1)},${sy(CmgS1)} ${sx(Q1)},${sy(Pc1)} ${sx(Q0)},${sy(Pc0)}`, fill: "rgba(29,78,216,0.20)", stroke: "#1D4ED8" }, svg);
+      // Areas sombreadas
+      el("rect", { x: sx(0), y: sy(CmgS0), width: sx(Q0) - sx(0), height: sy(CmgS1) - sy(CmgS0), fill: "rgba(5,150,105,0.20)", stroke: "#059669", "stroke-width": "1.3" }, svg);
+      el("polygon", { points: `${sx(Q0)},${sy(CmgS1)} ${sx(Q1)},${sy(CmgS1)} ${sx(Q1)},${sy(Pc1)} ${sx(Q0)},${sy(Pc0)}`, fill: "rgba(29,78,216,0.18)", stroke: "#1D4ED8", "stroke-width": "1.3" }, svg);
+
+      // Lineas guia horizontales hacia el eje Y
+      el("line", { x1: M.l, y1: sy(Pc0), x2: sx(Q0), y2: sy(Pc0), stroke: "#475569", "stroke-dasharray": "4,3", "stroke-width": "1.2" }, svg);
+      el("line", { x1: M.l, y1: sy(Pc1), x2: sx(Q1), y2: sy(Pc1), stroke: "#1D4ED8", "stroke-dasharray": "4,3", "stroke-width": "1.2" }, svg);
+
+      // Recta de demanda EXACTA pasando por E0(Q0, Pc0) y E1(Q1, Pc1)
       const mPend = (Pc0 - Pc1) / (Q1 - Q0);
       const pInt = Pc0 + mPend * Q0;
-      el("line", { x1: sx(20000), y1: sy(Math.min(6100, pInt - mPend * 20000)), x2: sx(120000), y2: sy(Math.max(0, pInt - mPend * 120000)), stroke: "#0F172A", "stroke-width": "2.4" }, svg);
-      el("line", { x1: M.l, y1: sy(CmgS0), x2: sx(Q0), y2: sy(CmgS0), stroke: "#DC2626", "stroke-width": "2" }, svg);
-      el("line", { x1: M.l, y1: sy(CmgS1), x2: sx(120000), y2: sy(CmgS1), stroke: "#059669", "stroke-width": "2" }, svg);
-      el("line", { x1: sx(Q0), y1: sy(Pc0), x2: sx(Q0), y2: H - M.b, stroke: "#64748B", "stroke-dasharray": "4,3" }, svg);
-      el("line", { x1: sx(Q1), y1: sy(Pc1), x2: sx(Q1), y2: H - M.b, stroke: "#1D4ED8", "stroke-dasharray": "4,3" }, svg);
-      drawPill(svg, sx(Q0 * 0.5), sy((CmgS0 + CmgS1) / 2), "Ahorro Q0", "#059669", "#ECFDF5", "middle", "9.5");
-      drawPill(svg, sx((Q0 + Q1) / 2), sy(2600), "AD − Costo ΔQ", "#1D4ED8", "#EFF6FF", "middle", "9.5");
-      const t1 = el("text", { x: sx(Q0), y: H - M.b + 15, fill: "#334155", "font-size": "9.5", "font-weight": "800", "text-anchor": "middle" }, svg); t1.textContent = "70k";
-      const t2 = el("text", { x: sx(Q1), y: H - M.b + 15, fill: "#1D4ED8", "font-size": "9.5", "font-weight": "800", "text-anchor": "middle" }, svg); t2.textContent = fmtInt(Q1/1000) + "k";
+      const qTop = Math.max(0, (pInt - 5900) / mPend);
+      const pTop = pInt - mPend * qTop;
+      const qBot = 120000;
+      const pBot = Math.max(0, pInt - mPend * qBot);
+      el("line", { x1: sx(qTop), y1: sy(pTop), x2: sx(qBot), y2: sy(pBot), stroke: "#0F172A", "stroke-width": "2.6" }, svg);
+
+      // Pisos de Costo Marginal Social (CmgS0 y CmgS1)
+      el("line", { x1: M.l, y1: sy(CmgS0), x2: sx(Q0), y2: sy(CmgS0), stroke: "#DC2626", "stroke-width": "2.2" }, svg);
+      el("line", { x1: M.l, y1: sy(CmgS1), x2: sx(120000), y2: sy(CmgS1), stroke: "#059669", "stroke-width": "2.2" }, svg);
+
+      // Lineas guia verticales hacia el eje X
+      el("line", { x1: sx(Q0), y1: sy(Pc0), x2: sx(Q0), y2: H - M.b, stroke: "#64748B", "stroke-dasharray": "4,3", "stroke-width": "1.2" }, svg);
+      el("line", { x1: sx(Q1), y1: sy(Pc1), x2: sx(Q1), y2: H - M.b, stroke: "#1D4ED8", "stroke-dasharray": "4,3", "stroke-width": "1.2" }, svg);
+
+      // Etiquetas numericas en eje Y
+      [
+        [Pc0,   "Pc0 $" + fmtInt(Pc0),    "#0F172A"],
+        [Pc1,   "Pc1 $" + fmtInt(Pc1),    "#1D4ED8"],
+        [CmgS0, "CmgS0 $" + fmtInt(CmgS0), "#DC2626"],
+        [CmgS1, "CmgS1 $" + fmtInt(CmgS1), "#059669"]
+      ].forEach(([pv, lb, col]) => {
+        const ty = el("text", { x: M.l - 7, y: sy(pv) + 3.5, fill: col, "font-size": "9.4", "font-weight": "800", "text-anchor": "end" }, svg);
+        ty.textContent = lb;
+      });
+
+      // Llave visual caida de tarifa (-$1.500 / -30%)
+      el("line", { x1: M.l + 14, y1: sy(Pc0) + 3, x2: M.l + 14, y2: sy(Pc1) - 3, stroke: "#DC2626", "stroke-width": "1.6" }, svg);
+      drawPill(svg, M.l + 20, sy((Pc0 + Pc1) / 2), "↓ -$1.500 (-30%)", "#DC2626", "#FEF2F2", "start", "9.2");
+
+      // Puntos E0 y E1
+      el("circle", { cx: sx(Q0), cy: sy(Pc0), r: 5, fill: "#0F172A", stroke: "#FFF", "stroke-width": "1.5" }, svg);
+      el("circle", { cx: sx(Q1), cy: sy(Pc1), r: 5, fill: "#1D4ED8", stroke: "#FFF", "stroke-width": "1.5" }, svg);
+      drawPill(svg, sx(Q0) + 8, sy(Pc0) - 14, "E0", "#0F172A", "#FFFFFF", "start", "9.5");
+      drawPill(svg, sx(Q1) + 8, sy(Pc1) - 13, "E1", "#1D4ED8", "#EFF6FF", "start", "9.5");
+
+      // Etiquetas de curvas a la derecha
+      drawPill(svg, sx(qBot) + 6, sy(pBot), "D", "#0F172A", "#FFFFFF", "start", "9.5");
+      drawPill(svg, sx(120000) + 6, sy(CmgS1), "CmgS1", "#059669", "#ECFDF5", "start", "9.0");
+
+      // Valores en millones dentro de las areas sombreadas
+      const netoDQ = AD - cosDQ;
+      drawPill(svg, sx(Q0 * 0.5), sy((CmgS0 + CmgS1) / 2), `Ahorro Q0: +$${fmtDec(ahorQ0 / 1e6, 1)}M`, "#059669", "#ECFDF5", "middle", "9.3");
+      drawPill(svg, sx((Q0 + Q1) / 2), sy(2350), `AD−CmgS1: +$${fmtDec(netoDQ / 1e6, 1)}M`, "#1D4ED8", "#EFF6FF", "middle", "9.2");
+      drawPill(svg, sx((Q0 + Q1) / 2), H - M.b - 13, `+${fmtInt(dQ)} pax`, "#1D4ED8", "#FFFFFF", "middle", "8.6");
+
+      // Etiquetas numericas en eje X
+      const t1 = el("text", { x: sx(Q0), y: H - M.b + 15, fill: "#0F172A", "font-size": "9.4", "font-weight": "800", "text-anchor": "middle" }, svg);
+      t1.textContent = "Q0 (70.000)";
+      const t2 = el("text", { x: sx(Q1), y: H - M.b + 28, fill: "#1D4ED8", "font-size": "9.4", "font-weight": "800", "text-anchor": "middle" }, svg);
+      t2.textContent = `Q1 (${fmtInt(Q1)})`;
     }
   };
 
@@ -1427,21 +1475,65 @@ JS_GUIA_03DIC_60FPS = r"""
     if (svg) {
       svg.innerHTML = "";
       addDefs(svg);
-      const M = { l: 52, r: 22, t: 22, b: 40 }, W = 500, H = 300;
-      const sx = q => M.l + ((q - 45000) / 10500) * (W - M.l - M.r);
-      const sy = p => H - M.b - ((p - 120) / 115) * (H - M.t - M.b);
-      drawAxesPizarra(svg, M.l, M.t, W - M.r, H - M.b, "Precio US$/m³", "Madera (m³/año)");
+      const M = { l: 76, r: 58, t: 28, b: 52 }, W = 540, H = 325;
+      const pMax = Math.max(210, Pp1 + 18);
+      const sx = q => M.l + ((q - 45500) / 10000) * (W - M.l - M.r);
+      const sy = p => H - M.b - ((p - 120) / (pMax - 120)) * (H - M.t - M.b);
+      drawAxesPizarra(svg, M.l, M.t, W - M.r, H - M.b, "Precio (US$/m³)", "Madera (m³/año)");
 
-      el("polygon", { points: `${sx(48200)},${H-M.b} ${sx(50000)},${H-M.b} ${sx(50000)},${sy(150)} ${sx(48200)},${sy(160)}`, fill: "rgba(29,78,216,0.22)", stroke: "#1D4ED8" }, svg);
-      el("polygon", { points: `${sx(50000)},${H-M.b} ${sx(53000)},${H-M.b} ${sx(53000)},${sy(Pp1)} ${sx(50000)},${sy(Pp0)}`, fill: "rgba(220,38,38,0.22)", stroke: "#DC2626" }, svg);
-      el("line", { x1: sx(47000), y1: sy(Pp0 - 10), x2: sx(54500), y2: sy(Pp1 + 5), stroke: "#DC2626", "stroke-width": "2.3" }, svg);
-      el("line", { x1: sx(46500), y1: sy(169.4), x2: sx(52000), y2: sy(138.9), stroke: "#1D4ED8", "stroke-width": "2.2" }, svg);
-      el("line", { x1: sx(51300), y1: sy(169.4), x2: sx(54800), y2: sy(150), stroke: "#1D4ED8", "stroke-width": "2.2", "stroke-dasharray": "5,3" }, svg);
-      drawPill(svg, sx(49100), sy(137), "Cons $279k", "#1D4ED8", "#EFF6FF", "middle", "9.2");
-      drawPill(svg, sx(51500), sy(158), "Prod " + fUsd(csMadProd/1000,0) + "k", "#DC2626", "#FEF2F2", "middle", "9.2");
-      drawPill(svg, sx(53000), sy(Pp1) - 12, "Pp1=$" + Pp1, "#DC2626", "#FFFFFF", "middle", "9.0");
-      [[48200,"48,2k"],[50000,"50k"],[53000,"53k"]].forEach(([qv, lb]) => {
-        const tx = el("text", { x: sx(qv), y: H - M.b + 15, fill: "#334155", "font-size": "9.3", "font-weight": "800", "text-anchor": "middle" }, svg);
+      // Areas sombreadas: Menor consumo ajeno (azul) + Nueva oferta a Pp (rojo)
+      el("polygon", { points: `${sx(48200)},${H-M.b} ${sx(50000)},${H-M.b} ${sx(50000)},${sy(150)} ${sx(48200)},${sy(160)}`, fill: "rgba(29,78,216,0.20)", stroke: "#1D4ED8", "stroke-width": "1.2" }, svg);
+      el("polygon", { points: `${sx(50000)},${H-M.b} ${sx(53000)},${H-M.b} ${sx(53000)},${sy(Pp1)} ${sx(50000)},${sy(Pp0)}`, fill: "rgba(220,38,38,0.20)", stroke: "#DC2626", "stroke-width": "1.2" }, svg);
+
+      // Guias horizontales hacia eje Y
+      el("line", { x1: M.l, y1: sy(150), x2: sx(50000), y2: sy(150), stroke: "#475569", "stroke-dasharray": "4,3", "stroke-width": "1.1" }, svg);
+      el("line", { x1: M.l, y1: sy(160), x2: sx(53000), y2: sy(160), stroke: "#1D4ED8", "stroke-dasharray": "4,3", "stroke-width": "1.1" }, svg);
+      if (sub > 0) {
+        el("line", { x1: M.l, y1: sy(Pp0), x2: sx(50000), y2: sy(Pp0), stroke: "#DC2626", "stroke-dasharray": "4,3", "stroke-width": "1.1" }, svg);
+        el("line", { x1: M.l, y1: sy(Pp1), x2: sx(53000), y2: sy(Pp1), stroke: "#991B1B", "stroke-dasharray": "4,3", "stroke-width": "1.1" }, svg);
+      }
+
+      // Curvas Oferta Social S(Pp), Oferta Privada con Subsidio (S-Sub), Demanda D y D'
+      el("line", { x1: sx(47000), y1: sy(Pp0 - 10), x2: sx(54500), y2: sy(Pp1 + 5), stroke: "#DC2626", "stroke-width": "2.4" }, svg);
+      if (sub > 0) {
+        el("line", { x1: sx(47000), y1: sy(140), x2: sx(54500), y2: sy(165), stroke: "#F97316", "stroke-width": "1.8", "stroke-dasharray": "5,3" }, svg);
+      }
+      el("line", { x1: sx(46500), y1: sy(169.4), x2: sx(52000), y2: sy(138.9), stroke: "#0F172A", "stroke-width": "2.3" }, svg);
+      el("line", { x1: sx(51300), y1: sy(169.4), x2: sx(54800), y2: sy(150), stroke: "#1D4ED8", "stroke-width": "2.3", "stroke-dasharray": "5,3" }, svg);
+
+      // Etiquetas eje Y
+      const yTicks = [[150, "Pc0 $150", "#475569"], [160, "Pc1 $160", "#1D4ED8"]];
+      if (sub > 0) yTicks.push([Pp0, "Pp0 $" + Pp0, "#DC2626"], [Pp1, "Pp1 $" + Pp1, "#991B1B"]);
+      yTicks.forEach(([pv, lb, col]) => {
+        const ty = el("text", { x: M.l - 7, y: sy(pv) + 3.5, fill: col, "font-size": "9.2", "font-weight": "800", "text-anchor": "end" }, svg);
+        ty.textContent = lb;
+      });
+
+      // Cuna de subsidio entre Pp1 y Pc1
+      if (sub > 0) {
+        el("line", { x1: sx(53000) + 5, y1: sy(Pp1) + 2, x2: sx(53000) + 5, y2: sy(160) - 2, stroke: "#EA580C", "stroke-width": "1.8" }, svg);
+        drawPill(svg, sx(53000) + 10, sy((Pp1 + 160) / 2), `Sub +$${sub}`, "#EA580C", "#FFF7ED", "start", "8.9");
+      }
+
+      // Puntos clave
+      [[50000, 150, "#0F172A"], [53000, 160, "#1D4ED8"], [48200, 160, "#1D4ED8"], [50000, Pp0, "#DC2626"], [53000, Pp1, "#991B1B"]].forEach(([qv, pv, col]) => {
+        el("circle", { cx: sx(qv), cy: sy(pv), r: 4.3, fill: col, stroke: "#FFF", "stroke-width": "1.3" }, svg);
+      });
+
+      // Badges de curvas a la derecha
+      drawPill(svg, sx(54500) + 5, sy(Pp1 + 5), "S (Pp)", "#DC2626", "#FEF2F2", "start", "8.9");
+      if (sub > 0) drawPill(svg, sx(54500) + 5, sy(165), "S−Sub", "#EA580C", "#FFF7ED", "start", "8.6");
+      drawPill(svg, sx(54800) + 5, sy(150), "D'", "#1D4ED8", "#EFF6FF", "start", "9.0");
+      drawPill(svg, sx(52000) + 4, sy(138.9) + 10, "D", "#0F172A", "#FFFFFF", "start", "9.0");
+
+      // Badges numericos sobre las areas + total CS arriba
+      drawPill(svg, sx(49100), sy(134), `Cons: $${fmtInt(csMadCons / 1000)}k`, "#1D4ED8", "#EFF6FF", "middle", "8.9");
+      drawPill(svg, sx(51500), sy(134), `Prod: $${fmtInt(csMadProd / 1000)}k`, "#DC2626", "#FEF2F2", "middle", "8.9");
+      drawPill(svg, sx(47600), sy(pMax - 6), `CS Madera = US$${fmtInt(csMad)}/año`, "#0F172A", "#F8FAFC", "start", "9.1");
+
+      // Etiquetas eje X
+      [[48200, "48,2k", "#1D4ED8", 15], [50000, "50k", "#0F172A", 15], [53000, "53k", "#DC2626", 15]].forEach(([qv, lb, col, dy]) => {
+        const tx = el("text", { x: sx(qv), y: H - M.b + dy, fill: col, "font-size": "9.3", "font-weight": "800", "text-anchor": "middle" }, svg);
         tx.textContent = lb;
       });
     }

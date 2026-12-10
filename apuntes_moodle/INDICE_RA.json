@@ -2,11 +2,11 @@
   "repo": "PROYECTOS-2026",
   "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
   "carpeta": "apuntes_moodle",
-  "total_archivos": 39,
+  "total_archivos": 40,
   "resumen_ra": {
     "General": 13,
     "RA1": 21,
-    "RA2": 5
+    "RA2": 6
   },
   "programa_ra_auto": {},
   "por_ra": {
@@ -53,7 +53,8 @@
       "Clase EA 3.pdf",
       "Clase EA 4.pdf",
       "Clase EA 5.pdf",
-      "Clse 16 nov.pdf"
+      "Clse 16 nov.pdf",
+      "Ejercicio 09,12.pdf"
     ]
   },
   "archivos": [
@@ -524,6 +525,18 @@
       "titulo_detectado": "Evaluación integrada de",
       "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23008",
       "ruta_repo": "apuntes_moodle/Clse 16 nov.pdf"
+    },
+    {
+      "archivo": "Ejercicio 09,12.pdf",
+      "ra": "RA2",
+      "ra_motivo": "modulo_moodle",
+      "modulo": "INTRODUCCIÓN A LA EVALUACIÓN AMBIENTAL",
+      "ubicacion": "Pestaña del curso",
+      "paginas": 1,
+      "tamano": "59 KB",
+      "titulo_detectado": "Lagos. En las comunas costeras hay una mayor desempleo y el empleo por cuenta propia ",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23008",
+      "ruta_repo": "apuntes_moodle/Ejercicio 09,12.pdf"
     }
   ]
 }

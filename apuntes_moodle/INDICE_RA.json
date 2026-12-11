@@ -2,9 +2,9 @@
   "repo": "PROYECTOS-2026",
   "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
   "carpeta": "apuntes_moodle",
-  "total_archivos": 40,
+  "total_archivos": 41,
   "resumen_ra": {
-    "General": 13,
+    "General": 14,
     "RA1": 21,
     "RA2": 6
   },
@@ -13,6 +13,7 @@
     "General": [
       "Evaluación Integrada de Proyectos.pdf",
       "Evaluación Social Mangueras rev.docx",
+      "FERTILIZANTE CAPILAR.docx",
       "Ideas de proyectos con comentarios.rar",
       "INFORME PROYECTO PAPEL CIRCULAR REV.docx",
       "Informe Valorización Cascara de Huevo Rev.docx",
@@ -81,6 +82,18 @@
       "titulo_detectado": "",
       "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=44412",
       "ruta_repo": "apuntes_moodle/Evaluación Social Mangueras rev.docx"
+    },
+    {
+      "archivo": "FERTILIZANTE CAPILAR.docx",
+      "ra": "General",
+      "ra_motivo": "sin_match",
+      "modulo": "Trabajos con comentarios",
+      "ubicacion": "Pestaña del curso",
+      "paginas": null,
+      "tamano": "3,3 MB",
+      "titulo_detectado": "",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=44412",
+      "ruta_repo": "apuntes_moodle/FERTILIZANTE CAPILAR.docx"
     },
     {
       "archivo": "Ideas de proyectos con comentarios.rar",

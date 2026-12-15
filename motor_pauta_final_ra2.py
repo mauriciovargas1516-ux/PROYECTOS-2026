@@ -622,3 +622,8 @@ def inyectar_pauta_final_en_word(ruta_word, carpeta_tmp, resultados):
             p_sec10._p.addprevious(el)
 
     doc.save(ruta_word)
+    try:
+        import motor_naturalizador_estilo as _mne
+        _mne.naturalizar_informe_word(ruta_word, resultados)
+    except Exception:
+        pass

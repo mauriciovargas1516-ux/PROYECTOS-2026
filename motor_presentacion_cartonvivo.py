@@ -479,6 +479,11 @@ def construir_presentacion_cartonvivo(resultados, carpeta_destino, escenarios_se
     os.makedirs(carpeta_destino, exist_ok=True)
     ruta_pptx = os.path.join(carpeta_destino, "Presentacion Carton Vivo Osorno - Vargas, Munoz y Jofre.pptx")
     prs.save(ruta_pptx)
+    try:
+        import motor_naturalizador_estilo as _mne
+        _mne.naturalizar_pptx(ruta_pptx)
+    except Exception:
+        pass
     shutil.rmtree(tmp_img_dir, ignore_errors=True)
     return ruta_pptx
 

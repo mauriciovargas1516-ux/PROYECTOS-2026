@@ -81,7 +81,7 @@ def fmt_int_cl(valor):
 
 DEFAULTS = {
     "NOMBRE_PROYECTO": "Cartón Vivo Osorno",
-    "INTEGRANTES": "MAURICIO ALEJANDRO VARGAS ORTEGA, OLIVER MUÑOZ, JOSUE JOFRE",
+    "INTEGRANTES": "MAURICIO ALEJANDRO VARGAS ORTEGA, OLIVER MUÑOZ, JOSUÉ JOFRÉ",
     "APELLIDOS_ENTREGA": "Vargas,Muñoz,Jofre",
     "DOCENTE": "Dra. Luz María Ferrada B.",
     "HORIZONTE_ANIOS": 10,
@@ -1613,7 +1613,7 @@ def generar_informe_word_limpio(resultados, ruta_word, generar_pdf=True):
     # RESUMEN EJECUTIVO (100% dinámico con métricas SNI 2026)
     add_titulo_seccion("RESUMEN EJECUTIVO", "_Toc_Sec_0")
     add_parrafo(
-        f'El proyecto "{cfg["NOMBRE_PROYECTO"]}" aborda el bajo aprovechamiento y la alta disposición en vertedero del cartón corrugado comercial recuperable generado en el eje céntrico de Osorno. Evaluado en un horizonte de {cfg["HORIZONTE_ANIOS"]} años, propone instalar un taller de valorización en el Sector Industrial de Ovejería (140 m2) para recuperar cajas limpias antes del paso del camión recolector municipal (06:00 a 07:00 AM) y transformarlas en juegos didácticos infantiles y kits cognitivos para personas mayores.'
+        f'El proyecto "{cfg["NOMBRE_PROYECTO"]}" aborda el bajo aprovechamiento local y la alta disposición final del cartón corrugado comercial recuperable generado en el eje céntrico de Osorno. Evaluado en un horizonte de {cfg["HORIZONTE_ANIOS"]} años, propone instalar un taller de valorización de 140 m2 en el Sector Industrial de Ovejería para recuperar cajas limpias antes del paso del camión recolector municipal (06:00 a 07:00 AM) y transformarlas en juegos didácticos infantiles y kits cognitivos para personas mayores.'
     )
     add_parrafo(
         f"El suministro inicial proviene de 6 locales comerciales catastrados en calle Eleuterio Ramírez (50 kg/día hábil = 1.250 kg/mes = {fmt_dec_cl(ton_a1,2)} toneladas/año en Año 1), con un balance de masa técnico de 70% de fibra incorporada ({fmt_dec_cl(ton_inc_1,2)} t/año) y 30% de fracción residual ({fmt_dec_cl(ton_mer_1,2)} t/año entre selección y retazo de troquelado) entregada con trazabilidad a un reciclador autorizado bajo Ley REP. La proyección de crecimiento adopta una tasa conservadora de {fmt_dec_cl(crec_pct,1)}% anual, respaldada por la incorporación gradual de comercios aledaños y contrastada con un escenario estancado (0%)."
@@ -1628,7 +1628,7 @@ def generar_informe_word_limpio(resultados, ruta_word, generar_pdf=True):
     # SECCIÓN 1: PROBLEMA Y CATASTRO DEL RESIDUO
     add_titulo_seccion("1. EL PROBLEMA EN OSORNO Y CATASTRO DEL RESIDUO", "_Toc_Sec_1")
     add_parrafo(
-        "El Vertedero Provincial de Curaco en Osorno enfrenta una presión creciente sobre su vida útil debido a la disposición diaria de residuos valorizables, entre ellos cajas de cartón corrugado limpio descartadas por el comercio céntrico. En calle Eleuterio Ramírez, las tiendas sacan temprano sus embalajes a la vereda sin segregación diferenciada, por lo que el camión municipal los mezcla con basura domiciliaria entre las 06:00 y 07:00 AM."
+        "El Vertedero Provincial de Curaco en Osorno enfrenta una presión creciente sobre su vida útil debido a la alta disposición diaria de residuos valorizables, entre ellos cajas de cartón corrugado limpio provenientes del sector comercial céntrico. En una de las arterias principales de la ciudad, calle Eleuterio Ramírez, los locales sacan temprano sus embalajes a la vereda sin segregación diferenciada, por lo que el camión municipal los mezcla con basura domiciliaria entre las 06:00 y 07:00 AM."
     )
     add_parrafo(
         f"El levantamiento preliminar en terreno sobre 6 locales de calle Eleuterio Ramírez identifica una disponibilidad inicial de 50 kg diarios (1.250 kg/mes en 25 días hábiles = {fmt_dec_cl(ton_a1,2)} toneladas/año), tal como detalla la Tabla 1.1:"
@@ -1649,12 +1649,12 @@ def generar_informe_word_limpio(resultados, ruta_word, generar_pdf=True):
         col_izq_indices=(0, 1, 2, 4), anchos_pulgadas=[1.15, 2.05, 1.05, 0.90, 1.55]
     )
     add_parrafo(
-        "Estrategia Evolutiva de Cartera (Horizonte 10 años, Piloto 3 años y Alianza ULagos): frente a la alta incertidumbre tecnológica y de diseño en productos para adultos mayores en un plazo de 20 años, se justifica evaluar el proyecto en un horizonte de 10 años dividido en dos fases. En la Fase Piloto (Años 1 a 3) se priorizan productos estandarizados y masivos —especialmente sets escolares alineados a los programas de estudio vigentes y kits cognitivos base— para validar procesos, troqueles y aceptación comercial. A partir de la Fase de Expansión (Años 4 a 10) se incorporan innovaciones de cartera y una línea a pedido/personalizada asesorada por especialistas (kinesiólogos, fonoaudiólogos, terapeutas ocupacionales y geriatras), articulando además una alianza virtuosa con unidades académicas de la Universidad de Los Lagos (ULagos) para el codiseño y actualización permanente de prototipos."
+        "Estrategia Evolutiva de Cartera (Horizonte 10 años, Piloto 3 años y Alianza ULagos): frente a la alta incertidumbre tecnológica sobre la evolución de los diseños en un horizonte de 10 años, se establece una cartera base fija durante la Fase Piloto (Años 1 a 3), centrada en sets escolares alineados a los programas de estudio vigentes y kits cognitivos que consolidan la fuente principal de ingresos y validan troqueles y procesos. A partir de la Fase de Expansión (Años 4 a 10) se incorporan innovaciones de cartera y una línea a pedido asesorada por especialistas (kinesiólogos, fonoaudiólogos, terapeutas ocupacionales y geriatras), en alianza con unidades académicas de la Universidad de Los Lagos (ULagos) para renovar prototipos según los requerimientos del mercado sin perder la línea base."
     )
 
     add_subtitulo("2.2 Estimación de Demanda, Proyección de Juegos y Diversificación de Canales")
     add_parrafo(
-        f"El dimensionamiento del mercado objetivo en la comuna de Osorno distingue: (a) mercado escolar y parvulario (jardines infantiles particulares, salas cuna, colegios subvencionados y establecimientos municipales), cuya meta inicial conservadora es de {fmt_int_cl(cfg['P1_UNIDADES'])} sets anuales; y (b) mercado de personas mayores (hogares/ELEAM privados, clubes comunales, fundaciones, cajas de compensación y familias cuidadoras), con meta inicial de {fmt_int_cl(cfg['P2_UNIDADES'])} kits anuales. Dado que el acceso a compradores públicos exige participar en procesos competitivos (Compra Ágil y licitaciones en Mercado Público), la estrategia diversifica los canales de comercialización para no depender de un solo cliente (Tabla 2.2):"
+        f"El dimensionamiento del mercado objetivo en la comuna de Osorno distingue dos segmentos complementarios: primero, el mercado escolar y parvulario (jardines infantiles, salas cuna, colegios subvencionados y establecimientos municipales), con una meta inicial conservadora de {fmt_int_cl(cfg['P1_UNIDADES'])} sets anuales; y segundo, el mercado de personas mayores (hogares/ELEAM privados, clubes comunales, fundaciones, cajas de compensación y familias cuidadoras), con una meta inicial de {fmt_int_cl(cfg['P2_UNIDADES'])} kits anuales. Dado que el acceso a compradores públicos exige participar en procesos competitivos como Compra Ágil y licitaciones en Mercado Público, la estrategia diversifica los canales de comercialización para no depender de un solo cliente ni del sector estatal, tal como demuestra la Tabla 2.2:"
     )
     agregar_tabla_word_proporcionada(
         doc, resultados["df_demanda_3"], incluir_indice=False, fuente_pt=7.7,
@@ -1666,7 +1666,7 @@ def generar_informe_word_limpio(resultados, ruta_word, generar_pdf=True):
 
     add_subtitulo("2.3 Diseño de Encuesta a Demandantes y Registro de Entrevistas (Validación en Terreno)")
     add_parrafo(
-        "Con el fin de respaldar empíricamente la disposición a pagar, la preferencia por juegos concretos y los requisitos de compra de cada canal, se diseñó un instrumento mixto compuesto por una encuesta estructurada a demandantes y una pauta de entrevista semiestructurada para actores clave. Nota metodológica de transparencia: los campos marcados como [POR COMPLETAR] corresponden al trabajo de campo en ejecución y se completarán con las respuestas verificables antes de la etapa de factibilidad definitiva (pauta completa en Anexo 1):"
+        "Con el fin de respaldar empíricamente la disposición a pagar, la preferencia por juegos concretos y los requisitos de compra de cada canal, se diseñó un instrumento mixto compuesto por una encuesta estructurada a demandantes y una pauta de entrevista semiestructurada para actores clave. Nota metodológica de transparencia: los campos marcados como [POR COMPLETAR] corresponden al trabajo de campo en ejecución y se completarán con las respuestas verificables antes de la etapa de factibilidad definitiva (Tablas 2.3 y 2.4; pauta completa en Anexo 1):"
     )
     agregar_tabla_word_proporcionada(
         doc, resultados["df_encuesta"], incluir_indice=False, fuente_pt=7.7,

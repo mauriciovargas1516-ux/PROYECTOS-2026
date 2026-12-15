@@ -89,6 +89,15 @@ def cargar_modulo_por_ruta(nombre_interno, nombre_archivo):
 
 mod2 = cargar_modulo_por_ruta("script2_corrector", "2_corrector_formato_y_excels.py")
 mod3 = cargar_modulo_por_ruta("script3_josue", "3_integrador_arboles_y_pauta_josue.py")
+try:
+    _mod_ppt = cargar_modulo_por_ruta("motor_presentacion_cartonvivo", "motor_presentacion_cartonvivo.py")
+except Exception:
+    _mod_ppt = None
+try:
+    _mod_def_p = cargar_modulo_por_ruta("vista_defensa_proyectos", "vista_defensa_proyectos.py")
+    renderizar_vista_defensa_proyectos = getattr(_mod_def_p, "renderizar_vista_defensa_proyectos", None)
+except Exception:
+    renderizar_vista_defensa_proyectos = None
 HUB_BASE_URL = "https://app-context-extractor-cl8x5kwfdodzvmx7m3vean.streamlit.app/"
 try:
     _mod_cat = cargar_modulo_por_ruta("motor_catedra_proyectos_sni", "motor_catedra_proyectos_sni.py")
@@ -1450,13 +1459,28 @@ def generar_entrega_completa_en_servidor(cfg_vivo, directorio_destino, aplicar_e
             else:
                 _convertir_docx_a_pdf_libreoffice(ruta_word, carpeta_entrega)
 
-    # Empaquetado final limpio y determinista del archivo ZIP (solo los 5 entregables válidos)
+    # Generación de Presentación PowerPoint ULagos (.pptx) y Apunte de Defensa Oral (.txt) nivelados con Territorial
+    ruta_pptx, ruta_apunte = None, None
+    if _mod_ppt is not None and hasattr(_mod_ppt, "generar_presentacion_y_guia_cartonvivo"):
+        try:
+            ruta_pptx, ruta_apunte = _mod_ppt.generar_presentacion_y_guia_cartonvivo(
+                resultados_vivos,
+                carpeta_entrega,
+                escenarios_sens=[esc_pes, esc_cos, esc_bas, esc_cer],
+                sin_dbx=True,
+            )
+        except Exception:
+            ruta_pptx, ruta_apunte = None, None
+
+    # Empaquetado final limpio y determinista del archivo ZIP (Word, PDF, 3 Excels, PPTX y Apunte Defensa)
     archivos_esperados = [
         ruta_word,
         ruta_pdf if (pdf_ok and os.path.exists(ruta_pdf)) else None,
         r_exc1,
         r_exc2,
         r_exc3,
+        ruta_pptx if (ruta_pptx and os.path.exists(ruta_pptx)) else None,
+        ruta_apunte if (ruta_apunte and os.path.exists(ruta_apunte)) else None,
     ]
     archivos_incluidos = []
     if os.path.exists(ruta_zip):
@@ -1479,6 +1503,8 @@ def generar_entrega_completa_en_servidor(cfg_vivo, directorio_destino, aplicar_e
         "toc_sincronizado": bool(pdf_ok and pdf_pags > 0),
         "archivos_zip": archivos_incluidos,
         "excels": [r_exc1, r_exc2, r_exc3],
+        "ruta_pptx": ruta_pptx,
+        "ruta_apunte": ruta_apunte,
     }
 
 
@@ -1771,10 +1797,11 @@ elif vista_activa.startswith("3."):
     st.session_state.solo_ton_inc = c_ck2.checkbox("Ahorro Municipal sobre 70% útil", value=st.session_state.get("solo_ton_inc", True))
     st.session_state.usar_pro_pyme = c_ck3.checkbox("Pro Pyme SII (12,5% / 15% / 25%)", value=st.session_state.get("usar_pro_pyme", False))
 
-    sub_sup, sub_deu, sub_idi = st.tabs([
+    sub_sup, sub_deu, sub_idi, sub_ppt = st.tabs([
         "1. Editor de Supuestos y Generador (.ZIP)",
         "2. Deuda Bancaria, VAC/CAE y Carbono",
         "3. Ficha Oficial IDI / BIP en UF",
+        "4. Presentación PPTX y Defensa Oral",
     ])
 
     with sub_deu:
@@ -1938,6 +1965,12 @@ elif vista_activa.startswith("3."):
         ], columns=["Campo Ficha IDI / BIP", "Valor ($ CLP)", "Equivalente en UF ($39.727,96)"])
         st.table(df_idi)
 
+    with sub_ppt:
+        if callable(renderizar_vista_defensa_proyectos):
+            renderizar_vista_defensa_proyectos(res_vivo, cfg)
+        else:
+            st.info("Módulo vista_defensa_proyectos.py no cargado.")
+
     with sub_sup:
         st.divider()
         pend_campo = sum(
@@ -1956,7 +1989,7 @@ elif vista_activa.startswith("3."):
         else:
             st.success("Validación en terreno completa: 0 campos [POR COMPLETAR] pendientes.")
 
-        if st.button("GENERAR CARPETA DE ENTREGA (.ZIP CON WORD, PDF Y 3 EXCELS)", type="primary", use_container_width=True):
+        if st.button("GENERAR PACK COMPLETO (.ZIP: WORD + PDF + 3 EXCELS + PPTX + GUION DEFENSA)", type="primary", use_container_width=True):
             with st.spinner("Compilando Word ULagos, sincronizando índice exacto en PDF y generando los 3 Excels con fórmulas y caché..."):
                 dir_temp = tempfile.mkdtemp()
                 info = generar_entrega_completa_en_servidor(

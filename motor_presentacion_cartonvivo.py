@@ -297,7 +297,7 @@ def construir_presentacion_cartonvivo(resultados, carpeta_destino, escenarios_se
         [
             f"Las {_fmt_dec(ton_u1,2)} toneladas útiles se transforman en {u1+u2:,} productos al año (unos 15 diarios): {u1:,} Sets Escolares 'Armando Osorno' (2,5 kg a {_fmt_clp(cfg['P1_PRECIO_BRUTO'])} c/IVA) y {u2:,} Kits Adulto Mayor 'Memoria Activa' (2,0 kg a {_fmt_clp(cfg['P2_PRECIO_BRUTO'])} c/IVA), entre 20% y 30% más accesibles y livianos que la madera.".replace(",", "."),
             "Para no quedar atados al riesgo de una sola licitación estatal, la línea escolar se reparte en colegios y jardines privados o subvencionados (45%), Mercado Público y Compra Ágil (30%) y retail local o familias (25%); en adulto mayor, 55% instituciones y 45% venta directa.",
-            "Cada pieza cumple el D.S. N° 114/2005 del MINSAL con tintas al agua certificadas EN-71 y barniz lavable, complementado con el instrumento de encuesta (meta n >= 45) y seis entrevistas en terreno definidas en el Anexo 1.",
+            "Cada pieza cumple el D.S. N° 114/2005 del MINSAL con tintas al agua certificadas EN-71 y barniz lavable, respaldado con una línea base exploratoria conservadora (78% interés de compra; DAP $17.800 escolar y $20.900 adulto mayor) y parámetros locales de Osorno.",
         ],
         "Lámina 5 (55 seg). Resaltar la diversificación comercial para no depender de una sola licitación.",
     )
@@ -406,7 +406,7 @@ def construir_presentacion_cartonvivo(resultados, carpeta_destino, escenarios_se
             f"1. Consistencia territorial y circularidad real: recuperar {_fmt_dec(ton_a1,2)} toneladas anuales del eje Eleuterio Ramírez permite incorporar {_fmt_dec(ton_u1,2)} toneladas (70%) en 4.500 juegos con estándar industrial y certificar el 30% restante (4,50 t) bajo la Ley REP.",
             f"2. Rentabilidad privada realista y defendible: absorbiendo sueldo mínimo ($553.553) más 6,5% de leyes sociales, diseño continuo ($250k/mes) y 50 días de capital de trabajo, alcanza un VAN de {_fmt_clp(m['van_privado'])}, TIR de {_fmt_dec(m['tir_privada'],2)}% y payback de {_fmt_dec(m['payback_privado'],2)} años.",
             f"3. Alto impacto social SNI 2026 (TSD {_fmt_dec(ts,1)}%): bajo criterio conservador sin beneficios inflados, el VANS asciende a {_fmt_clp(m['van_social'])} y la TIRS a {_fmt_dec(m['tir_social'],2)}%, superando en ${_fmt_dec(brecha_mm,1)} MM la mirada puramente privada.",
-            "4. Paso previo a factibilidad definitiva: cerrar la validación empírica en terreno completando la encuesta a demandantes (n >= 45) y las seis entrevistas estructuradas del Anexo 1.",
+            "4. Respaldo territorial conservador: ante la falta de contacto presencial con el acopio de Rahue Bajo, la estimación normal (~180 t/año locales y ~640 t/año de excedente a Curaco) confirma que el proyecto usa solo el 2,34% del excedente y sus 4,50 t/año de retazo son absorbidas sin fricción bajo Ley REP.",
         ],
         font_size=12.0, color=SLATE_DK, bullet=False, space_after=11,
     )

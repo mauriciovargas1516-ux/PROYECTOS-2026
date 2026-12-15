@@ -1472,7 +1472,7 @@ def generar_entrega_completa_en_servidor(cfg_vivo, directorio_destino, aplicar_e
         except Exception:
             ruta_pptx, ruta_apunte = None, None
 
-    # Empaquetado final limpio y determinista del archivo ZIP (Word, PDF, 3 Excels, PPTX y Apunte Defensa)
+    # Empaquetado final limpio y determinista del archivo ZIP (solo entregables oficiales: Word, PDF, 3 Excels y PPTX)
     archivos_esperados = [
         ruta_word,
         ruta_pdf if (pdf_ok and os.path.exists(ruta_pdf)) else None,
@@ -1480,7 +1480,6 @@ def generar_entrega_completa_en_servidor(cfg_vivo, directorio_destino, aplicar_e
         r_exc2,
         r_exc3,
         ruta_pptx if (ruta_pptx and os.path.exists(ruta_pptx)) else None,
-        ruta_apunte if (ruta_apunte and os.path.exists(ruta_apunte)) else None,
     ]
     archivos_incluidos = []
     if os.path.exists(ruta_zip):
@@ -1989,7 +1988,7 @@ elif vista_activa.startswith("3."):
         else:
             st.success("Validación en terreno completa: 0 campos [POR COMPLETAR] pendientes.")
 
-        if st.button("GENERAR PACK COMPLETO (.ZIP: WORD + PDF + 3 EXCELS + PPTX + GUION DEFENSA)", type="primary", use_container_width=True):
+        if st.button("GENERAR PACK COMPLETO (.ZIP: WORD + PDF + 3 EXCELS + PPTX)", type="primary", use_container_width=True):
             with st.spinner("Compilando Word ULagos, sincronizando índice exacto en PDF y generando los 3 Excels con fórmulas y caché..."):
                 dir_temp = tempfile.mkdtemp()
                 info = generar_entrega_completa_en_servidor(

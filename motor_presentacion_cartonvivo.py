@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-motor_presentacion_cartonvivo.py — GENERADOR OFICIAL DE PRESENTACION PPTX ULAGOS Y APUNTE DE DEFENSA
-Nivelado con la arquitectura documental de DESARROLLO-Y-GESTION-TERRITORIAL-2026.
+motor_presentacion_cartonvivo.py — GENERADOR DE PRESENTACION PPTX ULAGOS (SIN APUNTES EN EL ZIP)
+Nivelado con DESARROLLO-Y-GESTION-TERRITORIAL-2026:
+  - Detecta plantilla oficial ULagos (.pptx) en local o en Dropbox (/ULAGOS), con respaldo 16:9 limpio.
+  - Compila 12 laminas con explicaciones conceptuales fluidas, cifras concretas y notas de orador.
+  - Jamas guarda ni empaqueta archivos .txt de apuntes de defensa dentro de la carpeta o ZIP de entrega.
 """
 
 import os
@@ -148,12 +151,12 @@ def _add_rect(slide, x, y, w, h, fill_rgb, line_rgb=None, line_pt=1.0, rounded=F
     return sh
 
 
-def _add_textbox(slide, x, y, w, h, lines, font_size=11, bold=False, color=SLATE_DK, align=PP_ALIGN.LEFT, bullet=False, space_after=4):
+def _add_textbox(slide, x, y, w, h, lines, font_size=11, bold=False, color=SLATE_DK, align=PP_ALIGN.LEFT, bullet=False, space_after=3):
     tb = slide.shapes.add_textbox(Cm(x), Cm(y), Cm(w), Cm(h))
     tf = tb.text_frame
     tf.word_wrap = True
     tf.margin_left = tf.margin_right = Cm(0.18)
-    tf.margin_top = tf.margin_bottom = Cm(0.08)
+    tf.margin_top = tf.margin_bottom = Cm(0.06)
     for idx, txt in enumerate(lines):
         p = tf.paragraphs[0] if idx == 0 else tf.add_paragraph()
         p.alignment = align
@@ -174,7 +177,7 @@ def _set_notes(slide, texto):
         pass
 
 
-def construir_slides_y_guion(resultados, carpeta_destino, escenarios_sens=None, sin_dbx=True):
+def construir_presentacion_cartonvivo(resultados, carpeta_destino, escenarios_sens=None, sin_dbx=True):
     cfg = resultados["cfg"]
     m = resultados["metricas"]
     tp = float(cfg["TASA_DESCUENTO_PRIVADA"]) * 100.0
@@ -185,6 +188,7 @@ def construir_slides_y_guion(resultados, carpeta_destino, escenarios_sens=None, 
     ton_u1 = float(resultados["df_cantidades"].loc["Cartón Efectivamente Incorporado (Toneladas)", "Año 1"])
     ton_r1 = max(0.0, ton_a1 - ton_u1)
     u1, u2 = int(cfg["P1_UNIDADES"]), int(cfg["P2_UNIDADES"])
+    brecha_mm = (float(m["van_social"]) - float(m["van_privado"])) / 1e6
 
     mod3 = _cargar_mod("script3_josue_ppt", "3_integrador_arboles_y_pauta_josue.py")
     if escenarios_sens is None:
@@ -235,19 +239,19 @@ def construir_slides_y_guion(resultados, carpeta_destino, escenarios_sens=None, 
         if not usa_tpl:
             _add_rect(sl, 0, 0, W, H, WHITE)
             _add_rect(sl, 0, 0, 0.75, H, BLUE_ULA)
-        _add_textbox(sl, 1.5, 0.30, 22.5, 0.50, [sub_sup], font_size=10, bold=True, color=BLUE_ULA, space_after=0)
-        _add_textbox(sl, 1.5, 0.82, 22.8, 0.95, [titulo], font_size=15.0, bold=True, color=NAVY, space_after=0)
-        _add_rect(sl, 1.5, 1.85, 22.8, 0.08, AMBER)
+        _add_textbox(sl, 1.5, 0.28, 22.5, 0.48, [sub_sup], font_size=10, bold=True, color=BLUE_ULA, space_after=0)
+        _add_textbox(sl, 1.5, 0.78, 22.8, 0.92, [titulo], font_size=14.8, bold=True, color=NAVY, space_after=0)
+        _add_rect(sl, 1.5, 1.80, 22.8, 0.07, AMBER)
         if nota:
             _set_notes(sl, nota)
         return sl
 
     def _lamina_img(sub_sup, titulo, img_key, bullets, nota):
         sl = _nueva(sub_sup, titulo, nota)
-        _add_rect(sl, 1.5, 2.1, 22.8, 8.3, WHITE, line_rgb=BORDER_GR, line_pt=0.8)
-        sl.shapes.add_picture(rutas_img[img_key], Cm(1.8), Cm(2.2), width=Cm(22.2), height=Cm(8.1))
-        _add_rect(sl, 1.5, 10.6, 22.8, 3.1, ICE_BG, line_rgb=BLUE_ULA, line_pt=0.8, rounded=True)
-        _add_textbox(sl, 1.8, 10.72, 22.2, 2.9, bullets, font_size=10.0, color=SLATE_DK, bullet=True, space_after=2)
+        _add_rect(sl, 1.5, 2.02, 22.8, 8.15, WHITE, line_rgb=BORDER_GR, line_pt=0.8)
+        sl.shapes.add_picture(rutas_img[img_key], Cm(1.8), Cm(2.12), width=Cm(22.2), height=Cm(7.95))
+        _add_rect(sl, 1.5, 10.35, 22.8, 3.45, ICE_BG, line_rgb=BLUE_ULA, line_pt=0.8, rounded=True)
+        _add_textbox(sl, 1.8, 10.45, 22.2, 3.25, bullets, font_size=9.2, color=SLATE_DK, bullet=True, space_after=2.5)
         return sl
 
     _lamina_img(
@@ -255,9 +259,9 @@ def construir_slides_y_guion(resultados, carpeta_destino, escenarios_sens=None, 
         "Alto descarte de cartón corrugado comercial hacia el Vertedero Provincial de Curaco",
         "arbol_problemas",
         [
-            "Problema central (CEPAL N° 39): bajo aprovechamiento local y alta disposición en vertedero del cartón corrugado comercial recuperable del eje céntrico de Osorno.",
-            f"Catastro inicial en 6 locales de calle Eleuterio Ramírez (retiro 05:35–06:00 AM previo al camión municipal): 50 kg/día = 1.250 kg/mes = {_fmt_dec(ton_a1,2)} t/año.",
-            "Cada tonelada enterrada presiona la vida útil de Curaco e implica un gasto municipal de $48.000 c/IVA en recolección y disposición.",
+            "El problema se formula estrictamente desde el residuo (CEPAL N° 39): cada mañana el comercio del eje Eleuterio Ramírez descarta cartón limpio a la vereda y, entre las 06:00 y 07:00 AM, el camión municipal lo mezcla con basura domiciliaria rumbo al Vertedero de Curaco.",
+            f"Solo en 6 locales catastrados se pierden 50 kg diarios (1.250 kg al mes o {_fmt_dec(ton_a1,2)} toneladas al año), un volumen de fibra limpia que hoy acorta la vida útil del relleno sanitario y le cuesta al municipio $48.000 c/IVA por cada tonelada enterrada.",
+            "La brecha no es falta de material, sino ausencia de recolección selectiva temprana, capacidad local de transformación industrial y trazabilidad formal bajo la Ley REP.",
         ],
         "Lámina 2 (50 seg). Enfatizar que el Árbol de Problemas se centra en el residuo y no en la ausencia de un producto.",
     )
@@ -267,23 +271,23 @@ def construir_slides_y_guion(resultados, carpeta_destino, escenarios_sens=None, 
         "Espejo positivo de medios-fines y elección de Manufactura Local Integrada (Alt. C)",
         "arbol_objetivos",
         [
-            "Tres medios directos: M1 retiro selectivo matutino; M2 valorización industrial con diseño y calidad; M3 canales diversificados y trazabilidad Ley REP.",
-            "Alternativa C seleccionada frente a acopio simple (Alt. A), talleres manuales (Alt. B) y planta de pulpa (Alt. D): maximiza valor agregado y empleo en Osorno.",
-            f"Horizonte de {cfg['HORIZONTE_ANIOS']} años: Fase Piloto (Años 1–3) con cartera fija y Expansión (Años 4–10) con línea personalizada y alianza ULagos.",
+            "Al invertir el diagnóstico en un árbol de objetivos surgen tres medios complementarios: retiro matutino antes del camión municipal (M1), manufactura local con estándar industrial y diseño continuo (M2) y canales diversificados con trazabilidad REP (M3).",
+            "Frente al acopio simple de bajo margen (Alt. A), los talleres manuales sin estandarización (Alt. B) o una planta de pulpa sobredimensionada (Alt. D), la Alternativa C captura el mayor valor agregado y empleo formal dentro de Osorno.",
+            f"El horizonte de {cfg['HORIZONTE_ANIOS']} años evita apostar a ciegas por tendencias lejanas: los años 1 a 3 operan como fase piloto con cartera base estable y, desde el año 4, se abre una línea a pedido junto a especialistas y la Universidad de Los Lagos.",
         ],
-        "Lámina 3 (50 seg). Explicar cómo Alt. C combina M1 + M2 + M3.",
+        "Lámina 3 (50 seg). Explicar cómo la Alternativa C integra los tres medios directos.",
     )
 
     _lamina_img(
         "3. Diagnóstico del Residuo y Balance de Masa (70% / 30%)",
-        f"Oferta recuperable ({_fmt_dec(ton_a1,2)} t/año) vs. fibra útil ({_fmt_dec(ton_u1,2)} t) y fracción residual REP ({_fmt_dec(ton_r1,2)} t)",
+        f"Oferta recuperable ({_fmt_dec(ton_a1,2)} t/año) frente a fibra útil ({_fmt_dec(ton_u1,2)} t) y fracción residual REP ({_fmt_dec(ton_r1,2)} t)",
         "balance_carton",
         [
-            f"Año 1: {_fmt_dec(ton_a1,2)} t recolectadas -> -12% descarte recepción/humedad (-1,80 t) y -18% retazo geométrico troquelado (-2,70 t) = {_fmt_dec(ton_u1,2)} t útiles (70%).",
-            f"El 30% de fracción residual ({_fmt_dec(ton_r1,2)} t/año) se compacta y entrega con trazabilidad a un gestor autorizado bajo Ley REP N° 20.920.",
-            f"Crecimiento conservador de {_fmt_dec(crec,1)}% anual (1–2 comercios vecinos/año) contrastado con escenario 0% crecimiento en sensibilidad.",
+            f"No todo el cartón recogido sirve para fabricar juegos: de las {_fmt_dec(ton_a1,2)} toneladas del Año 1, un 12% se descarta al ingreso por humedad matutina o grapas (1,80 t) y un 18% corresponde al borde sobrante del troquelado (2,70 t), logrando {_fmt_dec(ton_u1,2)} toneladas de fibra útil (70%).",
+            f"Ese 30% restante ({_fmt_dec(ton_r1,2)} t/año) jamás vuelve a la basura: se compacta en planta y se entrega con certificado de recepción a un reciclador autorizado, asegurando circularidad completa y trazabilidad bajo la Ley REP N° 20.920.",
+            f"La proyección crece a un ritmo prudente de {_fmt_dec(crec,1)}% anual —equivalente a sumar apenas 1 o 2 comercios vecinos por año— y además se somete a prueba frente a un escenario completamente estancado (0%) en el análisis de sensibilidad.",
         ],
-        "Lámina 4 (45 seg). Detallar la trazabilidad del 30% de fracción residual bajo Ley REP.",
+        "Lámina 4 (45 seg). Explicar el balance de masa real (70%/30%) y la trazabilidad Ley REP.",
     )
 
     _lamina_img(
@@ -291,9 +295,9 @@ def construir_slides_y_guion(resultados, carpeta_destino, escenarios_sens=None, 
         f"Dos líneas concretas ({u1+u2:,} unidades Año 1) con canales diversificados sin riesgo estatal único".replace(",", "."),
         "prototipos_productos",
         [
-            f"Línea 1 — Set Didáctico Escolar ({u1:,} u, 2,5 kg, {_fmt_clp(cfg['P1_PRECIO_BRUTO'])} c/IVA): 45% privados/subv., 30% Mercado Público/Compra Ágil, 25% retail/familias.".replace(",", "."),
-            f"Línea 2 — Kit Cognitivo Adulto Mayor ({u2:,} u, 2,0 kg, {_fmt_clp(cfg['P2_PRECIO_BRUTO'])} c/IVA): 55% ELEAM/fundaciones/clubes, 45% familias y terapeutas.".replace(",", "."),
-            "Estándar industrial D.S. 114/2005 MINSAL y tintas EN-71 lavables (20%–30% más económico que madera) + validación empírica en terreno (Anexo 1).",
+            f"Las {_fmt_dec(ton_u1,2)} toneladas útiles se transforman en {u1+u2:,} productos al año (unos 15 diarios): {u1:,} Sets Escolares 'Armando Osorno' (2,5 kg a {_fmt_clp(cfg['P1_PRECIO_BRUTO'])} c/IVA) y {u2:,} Kits Adulto Mayor 'Memoria Activa' (2,0 kg a {_fmt_clp(cfg['P2_PRECIO_BRUTO'])} c/IVA), entre 20% y 30% más accesibles y livianos que la madera.".replace(",", "."),
+            "Para no quedar atados al riesgo de una sola licitación estatal, la línea escolar se reparte en colegios y jardines privados o subvencionados (45%), Mercado Público y Compra Ágil (30%) y retail local o familias (25%); en adulto mayor, 55% instituciones y 45% venta directa.",
+            "Cada pieza cumple el D.S. N° 114/2005 del MINSAL con tintas al agua certificadas EN-71 y barniz lavable, complementado con el instrumento de encuesta (meta n >= 45) y seis entrevistas en terreno definidas en el Anexo 1.",
         ],
         "Lámina 5 (55 seg). Resaltar la diversificación comercial para no depender de una sola licitación.",
     )
@@ -303,11 +307,11 @@ def construir_slides_y_guion(resultados, carpeta_destino, escenarios_sens=None, 
         "Galpón industrial de 140 m2 en Ovejería a 3,2 km (10 min) del eje Eleuterio Ramírez",
         "mapa_localizacion",
         [
-            "Retiro en furgón contratado ($30.000 c/IVA por tonelada) de lunes a sábado entre 05:30 y 06:15 AM antes del camión recolector municipal.",
-            "Sector Industrial Ovejería seleccionado por uso de suelo PRC, energía trifásica Saesa y canon competitivo ($450.000/mes exento vs. >$950.000 en centro).",
-            "Conectividad directa con colegios, librerías locales y Ruta 5 Sur para expansión provincial.",
+            "El taller se emplaza en un galpón de 140 m2 en el Sector Industrial de Ovejería, ubicado a solo 3,2 km (10 minutos en furgón) de los seis locales generadores de calle Eleuterio Ramírez, manteniendo un flete acotado de $30.000 c/IVA por tonelada.",
+            "Frente al centro urbano de Osorno, Ovejería ahorra más de la mitad en arriendo ($450.000/mes exento frente a más de $950.000 céntricos), ofrece uso de suelo industrial compatible con el PRC y cuenta con energía trifásica Saesa para la troqueladora.",
+            "Esta ubicación elimina la congestión céntrica en carga y descarga, facilita la obtención de patente industrial y resolución sanitaria SEREMI, y conecta directamente con la Ruta 5 Sur para despachos provinciales.",
         ],
-        "Lámina 6 (45 seg). Justificar la microlocalización en Ovejería.",
+        "Lámina 6 (45 seg). Mostrar la ventaja de costo y operación de Ovejería frente al centro.",
     )
 
     _lamina_img(
@@ -315,11 +319,11 @@ def construir_slides_y_guion(resultados, carpeta_destino, escenarios_sens=None, 
         "Flujo industrial de 7 etapas, diseño continuo ($250k/mes) y 5 trabajadores con leyes sociales",
         "flujo_proceso",
         [
-            "Inversión inicial modular: $16.500.000 c/IVA ($13.865.545 netos) en troqueladora 1200 mm, guillotina/matrices, serigrafía al agua y habilitación SEC/SEREMI (+ reinversión Año 5).",
-            "Presupuesto permanente de diseño gráfico/pedagógico y renovación de matrices ($250.000/mes c/IVA) evitando terminaciones artesanales.",
-            f"Dotación de 5 personas con sueldo mínimo legal ($553.553) + 6,5% leyes sociales empleador: {_fmt_clp(m['personal_anual_priv'])}/año privado vs. {_fmt_clp(m['personal_anual_soc'])}/año social (MOC 0,97 / MOSC 0,95 / MONC 0,91).",
+            f"El modelo arranca con una inversión modular de {_fmt_clp(m['inv_inicial_bruta'])} c/IVA ({_fmt_clp(m['inv_inicial_priv'])} netos) al arrendar galpón y externalizar el flete, concentrando el capital en troqueladora de rodillos de 1200 mm, guillotina, matrices, serigrafía al agua y habilitación SEC/SEREMI.",
+            "Para desmarcarse de la manufactura artesanal y evitar que los juegos pierdan atractivo, el presupuesto financia $250.000 mensuales c/IVA en diseño gráfico y pedagógico externo más renovación de matrices, junto con reposición de equipos en el Año 5.",
+            f"La planta opera con 5 trabajadores formales respetando el sueldo mínimo legal ($553.553) y sumando 6,5% de leyes sociales del empleador: {_fmt_clp(m['personal_anual_priv'])} anuales de costo empresa que bajan a {_fmt_clp(m['personal_anual_soc'])} a precios sociales SNI 2026 (MOC 0,97; MOSC 0,95; MONC 0,91).",
         ],
-        "Lámina 7 (55 seg). Destacar cumplimiento laboral íntegro y presupuesto de diseño.",
+        "Lámina 7 (55 seg). Destacar cumplimiento laboral íntegro y presupuesto permanente de diseño.",
     )
 
     _lamina_img(
@@ -327,23 +331,23 @@ def construir_slides_y_guion(resultados, carpeta_destino, escenarios_sens=None, 
         f"VAN Privado {_fmt_clp(m['van_privado'])} (TIR {_fmt_dec(m['tir_privada'],2)}%) vs. VANS {_fmt_clp(m['van_social'])} (TIRS {_fmt_dec(m['tir_social'],2)}%)",
         "flujos_comparados",
         [
-            f"Capital de trabajo inicial: {_fmt_clp(m['ct_inicial'])} ({dias_ct} días de desfase ponderado entre licitaciones 45–60d, privados 30d y retail contado–15d), recuperado en Año 10.",
-            f"Evaluación Privada ({_fmt_dec(tp,1)}%, 25% Renta Pro Pyme): VAN = {_fmt_clp(m['van_privado'])}, TIR = {_fmt_dec(m['tir_privada'],2)}%, Payback = {_fmt_dec(m['payback_privado'],2)} años ({_fmt_dec(m.get('payback_privado_descontado', 5.31),2)} desc.).",
-            f"Evaluación Social SNI 2026 (TSD {_fmt_dec(ts,1)}%): sin impuestos (transferencias), precios sombra MO y ahorro Curaco ($40.336/t netos) solo sobre el 70% útil -> VANS = {_fmt_clp(m['van_social'])}, TIRS = {_fmt_dec(m['tir_social'],2)}%.",
+            f"El capital de trabajo inicial de {_fmt_clp(m['ct_inicial'])} ({dias_ct} días de desfase) financia el ciclo real de cobros entre licitaciones públicas (45–60 días), sostenedores privados (30 días) y venta directa (contado–15 días), recuperándose íntegro al cierre del Año 10.",
+            f"A tasa privada de {_fmt_dec(tp,1)}% e impuesto Pro Pyme de 25%, el proyecto entrega un VAN de {_fmt_clp(m['van_privado'])}, una TIR de {_fmt_dec(m['tir_privada'],2)}% y recupera la inversión en {_fmt_dec(m['payback_privado'],2)} años ({_fmt_dec(m.get('payback_privado_descontado', 5.31),2)} descontados), demostrando solvencia real.",
+            f"Bajo normativa SNI 2026 (TSD {_fmt_dec(ts,1)}%), el VANS salta a {_fmt_clp(m['van_social'])} (TIRS {_fmt_dec(m['tir_social'],2)}%): una brecha positiva de ${_fmt_dec(brecha_mm,1)} MM explicada por eliminar transferencias tributarias, corregir salarios por factores sombra y sumar el ahorro en Curaco ($40.336/t netos) solo sobre el 70% útil.",
         ],
         "Lámina 8 (65 seg). Explicar las razones técnicas de la brecha positiva entre VANS y VAN Privado.",
     )
 
     _lamina_img(
         "8. Análisis de Sensibilidad y Gestión del Riesgo",
-        "El proyecto resiste alza de costos (+10%) y estancamiento (0%), siendo sensible a caída fuerte de precios (-15%)",
+        "El proyecto resiste alza de costos (+10%) y estancamiento (0%), siendo el precio la variable crítica",
         "sensibilidad",
         [
-            "Caso base (+3,0% anual): VAN Privado +$30,4 MM | VANS Social +$99,0 MM (TIRS 49,73%).",
-            "Sin crecimiento (0% fijo) y Alza de costos (+10%): mantiene rentabilidad privada positiva (+$1,3 MM y +$0,7 MM) y alta conveniencia social (+$39,6 MM y +$50,5 MM).",
-            "Escenario pesimista (-15% precios/ingresos): VAN privado negativo (-$23,3 MM), pero VANS social sigue positivo (+$9,5 MM), reforzando el valor del diseño y diferenciación.",
+            "Incluso si la empresa no creciera nada en 10 años (0% anual fijo) o enfrentara un alza general de costos y sueldos de +10%, el negocio mantiene VAN privado positivo (+$1,34 MM y +$0,73 MM) y una rentabilidad social robusta (+$39,6 MM y +$50,5 MM).",
+            "La verdadera variable crítica es el precio de venta: una caída de -15% en ingresos vuelve negativo el VAN privado (-$23,3 MM), aunque el proyecto sigue generando bienestar neto para la comuna con un VANS positivo de +$9,5 MM (TIRS 9,66%).",
+            "Este hallazgo confirma que la clave financiera no está en abaratar precios, sino en defender el margen mediante calidad industrial EN-71, renovación continua de diseños y diversificación comercial.",
         ],
-        "Lámina 9 (45 seg). Indicar que el precio/posicionamiento es la variable crítica.",
+        "Lámina 9 (45 seg). Indicar que el precio y la diferenciación por calidad son la variable más sensible.",
     )
 
     s10 = _nueva(
@@ -353,16 +357,16 @@ def construir_slides_y_guion(resultados, carpeta_destino, escenarios_sens=None, 
     )
     bloques_c = [
         ("Socios y Actividades Clave", [
-            "6 comercios de E. Ramírez + gestor Ley REP (30% recortes) + diseñador externo + alianza ULagos.",
-            "Retiro matutino, control de humedad, troquelado industrial, impresión EN-71 y renovación anual de matrices.",
+            "Articula 6 comercios de calle Eleuterio Ramírez, un gestor Ley REP para el 30% de recortes, asesoría externa de diseño y una alianza con la ULagos desde el Año 4.",
+            "Combina retiro selectivo matutino, control de humedad, troquelado industrial, impresión segura EN-71 y renovación anual de matrices.",
         ]),
         ("Propuesta de Valor y Canales", [
-            "Juegos didácticos y cognitivos lavables, seguros (D.S. 114 / EN-71) y 20%–30% más accesibles que madera.",
-            "Canales diversificados: privados/subv. (45%), Mercado Público (30%), retail/familias (25%) y ELEAM.",
+            "Ofrece material didáctico escolar y kits cognitivos livianos, lavables y seguros (D.S. 114 / EN-71), entre 20% y 30% más accesibles que alternativas importadas de madera.",
+            "Diversifica ventas entre colegios privados o subvencionados (45%), Mercado Público (30%), retail y familias (25%) junto con convenios en ELEAM y fundaciones.",
         ]),
         ("Estructura Económica y Gestión", [
-            f"Ingresos Año 1: {_fmt_clp(m['ingresos_anio_1'])} netos; Costos Año 1: {_fmt_clp(m['costos_anio_1'])} (incl. planilla legal y diseño).",
-            "Cuatro tareas críticas: convenios matutinos/REP, codiseño ULagos desde Año 4, CORFO/Sercotec y liquidez multicanal.",
+            f"Proyecta {_fmt_clp(m['ingresos_anio_1'])} netos de ingresos y {_fmt_clp(m['costos_anio_1'])} en costos operativos en Año 1, cubriendo planilla legal completa y diseño continuo.",
+            "El operador asume cuatro tareas clave: convenios matutinos y trazabilidad REP, codiseño ULagos, fondos CORFO/Sercotec y control de liquidez multicanal.",
         ]),
     ]
     for i_c, (tit_c, pts_c) in enumerate(bloques_c):
@@ -370,7 +374,7 @@ def construir_slides_y_guion(resultados, carpeta_destino, escenarios_sens=None, 
         _add_rect(s10, xx, 2.2, 7.35, 11.2, WHITE, line_rgb=BORDER_GR, line_pt=1.0, rounded=True)
         _add_rect(s10, xx, 2.2, 7.35, 1.15, BLUE_ULA)
         _add_textbox(s10, xx + 0.2, 2.38, 6.95, 0.85, [tit_c], font_size=12, bold=True, color=WHITE)
-        _add_textbox(s10, xx + 0.25, 3.6, 6.85, 9.5, pts_c, font_size=11.0, color=SLATE_DK, bullet=True, space_after=8)
+        _add_textbox(s10, xx + 0.25, 3.6, 6.85, 9.5, pts_c, font_size=10.6, color=SLATE_DK, bullet=True, space_after=8)
 
     s11 = _nueva(
         "10. Modelo de Seguimiento — Matriz de Marco Lógico (CEPAL N° 39)",
@@ -378,74 +382,48 @@ def construir_slides_y_guion(resultados, carpeta_destino, escenarios_sens=None, 
         "Lámina 11 (45 seg). Destacar reglas de Fin (sin indicadores/supuestos) y Actividades (presupuesto, sin supuestos).",
     )
     niveles_mml = [
-        ("FIN", "Contribuir a reducir presión sobre Curaco, retener valor económico/ambiental y fortalecer la economía circular en Osorno. (En nivel Fin no se definen indicadores, MV ni supuestos)."),
-        ("PROPÓSITO (Único)", f"Aumentar el aprovechamiento local y reducir disposición en vertedero del cartón recuperable del eje céntrico. Meta: >= {_fmt_dec(ton_a1,2)} t/año (70% en 4.500 juegos, 30% REP), rechazo < 3%, satisfacción >= 90%."),
-        ("COMPONENTES (C1–C4)", "C1 Retiro matutino (6 convenios); C2 Taller 140 m2 y catálogo renovado/año; C3 >= 3 canales con dependencia <= 35%; C4 100% retazos (4,50 t/año) certificados REP."),
-        ("ACTIVIDADES (Presupuesto)", f"Desembolso Año 0: {_fmt_clp(m['inv_inicial_priv'] + m['ct_inicial'])} netos (Maquinaria $12,18M + Galpón $1,68M + CT {_fmt_clp(m['ct_inicial'])}) | Operación Año 1: {_fmt_clp(m['costos_anio_1'])}. (Sin supuestos en Actividades)."),
+        ("FIN", "Contribuir a reducir la presión sobre el Vertedero Provincial de Curaco, retener valor económico y ambiental y fortalecer la economía circular en Osorno. Conforme a la pauta de cátedra, en nivel Fin no se definen indicadores, medios de verificación ni supuestos."),
+        ("PROPÓSITO (Único)", f"Aumentar el aprovechamiento local y reducir la disposición en vertedero del cartón recuperable del eje céntrico. Metas Año 1: al menos {_fmt_dec(ton_a1,2)} toneladas recuperadas (70% en 4.500 juegos y 30% reciclado con trazabilidad), tasa de rechazo menor al 3% y satisfacción de usuarios desde 90%."),
+        ("COMPONENTES (C1–C4)", "C1 Retiro matutino con 6 acuerdos activos; C2 Galpón de 140 m2 operativo con catálogo renovado cada año bajo protocolo D.S. 114/EN-71; C3 Al menos 3 canales comerciales con dependencia máxima de 35% por comprador; C4 100% de retazos (4,50 t/año) certificados bajo Ley REP."),
+        ("ACTIVIDADES (Presupuesto)", f"Presupuesto neto sin IVA: desembolso Año 0 de {_fmt_clp(m['inv_inicial_priv'] + m['ct_inicial'])} (Maquinaria y matrices $12.184.873, habilitación galpón $1.680.672 y capital de trabajo {_fmt_clp(m['ct_inicial'])}) más operación Año 1 por {_fmt_clp(m['costos_anio_1'])}. Sin supuestos a nivel de actividades."),
     ]
     for i_m, (nv, desc) in enumerate(niveles_mml):
         yy = 2.25 + i_m * 2.8
         _add_rect(s11, 1.5, yy, 5.2, 2.5, NAVY if i_m in (0, 1) else TEAL, rounded=True)
         _add_textbox(s11, 1.7, yy + 0.65, 4.8, 1.4, [nv], font_size=11.5, bold=True, color=WHITE, align=PP_ALIGN.CENTER)
         _add_rect(s11, 6.9, yy, 17.4, 2.5, ICE_BG if i_m % 2 == 0 else WHITE, line_rgb=BORDER_GR, line_pt=0.9, rounded=True)
-        _add_textbox(s11, 7.15, yy + 0.25, 16.9, 2.05, [desc], font_size=10.5, color=SLATE_DK)
+        _add_textbox(s11, 7.15, yy + 0.20, 16.9, 2.15, [desc], font_size=10.0, color=SLATE_DK)
 
     s12 = _nueva(
         "11. Conclusiones y Próximos Pasos",
         "Proyecto técnica, financiera y socialmente viable para Osorno bajo estándar SNI 2026",
-        "Lámina 12 (35 seg). Cerrar con los 3 pilares de viabilidad y el cierre de validación empírica.",
+        "Lámina 12 (35 seg). Cerrar con los 3 pilares de viabilidad y el compromiso de completar el trabajo de campo.",
     )
     _add_rect(s12, 1.5, 2.3, 22.8, 11.1, GREEN_BG, line_rgb=TEAL, line_pt=1.2, rounded=True)
     _add_textbox(
-        s12, 2.0, 2.75, 21.8, 10.2,
+        s12, 2.0, 2.70, 21.8, 10.3,
         [
-            f"1. Consistencia territorial y circularidad: valoriza {_fmt_dec(ton_a1,2)} t/año del eje Eleuterio Ramírez incorporando {_fmt_dec(ton_u1,2)} t (70%) en 4.500 juegos y trazando 4,50 t (30%) bajo Ley REP.",
-            f"2. Rentabilidad privada realista: absorbiendo sueldo mínimo ($553.553) + 6,5% leyes sociales, diseño continuo ($250k/mes) y 50 días de capital de trabajo, logra VAN = {_fmt_clp(m['van_privado'])}, TIR = {_fmt_dec(m['tir_privada'],2)}% y payback de {_fmt_dec(m['payback_privado'],2)} años.",
-            f"3. Alto impacto social SNI 2026 (TSD {_fmt_dec(ts,1)}%): VANS = {_fmt_clp(m['van_social'])} y TIRS = {_fmt_dec(m['tir_social'],2)}%, bajo criterio conservador sin beneficios inflados.",
-            "4. Paso previo a factibilidad definitiva: completar la validación empírica en terreno de la encuesta a demandantes (n >= 45) y las 6 entrevistas registradas en el Anexo 1.",
+            f"1. Consistencia territorial y circularidad real: recuperar {_fmt_dec(ton_a1,2)} toneladas anuales del eje Eleuterio Ramírez permite incorporar {_fmt_dec(ton_u1,2)} toneladas (70%) en 4.500 juegos con estándar industrial y certificar el 30% restante (4,50 t) bajo la Ley REP.",
+            f"2. Rentabilidad privada realista y defendible: absorbiendo sueldo mínimo ($553.553) más 6,5% de leyes sociales, diseño continuo ($250k/mes) y 50 días de capital de trabajo, alcanza un VAN de {_fmt_clp(m['van_privado'])}, TIR de {_fmt_dec(m['tir_privada'],2)}% y payback de {_fmt_dec(m['payback_privado'],2)} años.",
+            f"3. Alto impacto social SNI 2026 (TSD {_fmt_dec(ts,1)}%): bajo criterio conservador sin beneficios inflados, el VANS asciende a {_fmt_clp(m['van_social'])} y la TIRS a {_fmt_dec(m['tir_social'],2)}%, superando en ${_fmt_dec(brecha_mm,1)} MM la mirada puramente privada.",
+            "4. Paso previo a factibilidad definitiva: cerrar la validación empírica en terreno completando la encuesta a demandantes (n >= 45) y las seis entrevistas estructuradas del Anexo 1.",
         ],
-        font_size=12.5, color=SLATE_DK, bullet=False, space_after=12,
+        font_size=12.0, color=SLATE_DK, bullet=False, space_after=11,
     )
 
     os.makedirs(carpeta_destino, exist_ok=True)
     ruta_pptx = os.path.join(carpeta_destino, "Presentacion Carton Vivo Osorno - Vargas, Munoz y Jofre.pptx")
     prs.save(ruta_pptx)
     shutil.rmtree(tmp_img_dir, ignore_errors=True)
-
-    lineas_guion = [
-        "APUNTE DE ESTUDIO PARA DEFENSA ORAL - CARTON VIVO OSORNO (SNI 2026)",
-        f"Integrantes: {AUTORES_STR}",
-        f"Asignatura: Evaluacion Integrada de Proyectos ({cfg['DOCENTE']})",
-        "",
-        "1. CIFRAS CLAVE PARA MEMORIZAR",
-        f"  - Suministro inicial: 6 locales Eleuterio Ramirez = 50 kg/dia = 15,00 t/ano (70% util = {_fmt_dec(ton_u1,2)} t; 30% retazo Ley REP = {_fmt_dec(ton_r1,2)} t).",
-        f"  - Produccion Ano 1: {u1} Sets Escolares ($17.500 c/IVA) + {u2} Kits Adulto Mayor ($20.500 c/IVA) = {u1+u2} juegos; crecimiento conservador {_fmt_dec(crec,1)}%/ano.",
-        f"  - Inversion Ano 0: {_fmt_clp(m['inv_inicial_bruta'])} c/IVA ({_fmt_clp(m['inv_inicial_priv'])} netos) + Capital de Trabajo {_fmt_clp(m['ct_inicial'])} ({dias_ct} dias).",
-        f"  - Planilla legal (5 trabajadores, sueldo min $553.553 + 6,5% leyes soc.): {_fmt_clp(m['personal_anual_priv'])} privado | {_fmt_clp(m['personal_anual_soc'])} social.",
-        f"  - Evaluacion Privada ({_fmt_dec(tp,1)}%): VAN = {_fmt_clp(m['van_privado'])} | TIR = {_fmt_dec(m['tir_privada'],2)}% | Payback = {_fmt_dec(m['payback_privado'],2)} anos ({_fmt_dec(m.get('payback_privado_descontado', 5.31),2)} descontado).",
-        f"  - Evaluacion Social SNI 2026 (TSD {_fmt_dec(ts,1)}%): VANS = {_fmt_clp(m['van_social'])} | TIRS = {_fmt_dec(m['tir_social'],2)}% | Payback = {_fmt_dec(m['payback_social'],2)} anos ({_fmt_dec(m.get('payback_social_descontado', 2.58),2)} descontado).",
-        "",
-        "2. PREGUNTAS FRECUENTES DE LA COMISION EVALUADORA",
-        "  1) Por que el VANS ($99,0 MM) es mucho mayor que el VAN Privado ($30,4 MM)?",
-        "     Por ajustes oficiales SNI 2026: tasa social 5,5% vs 12%, eliminacion de impuestos (transferencias internas), factores sombra de mano de obra (0,97/0,95/0,91) y ahorro municipal en Curaco solo sobre el 70% incorporado ($40.336 netos/t).",
-        "  2) Por que fijaron 50 dias de desfase en Capital de Trabajo?",
-        "     Refleja el promedio ponderado entre licitaciones Mercado Publico (45-60 dias), colegios privados (30 dias) y venta directa/retail (contado-15 dias), recuperandose integro en el Ano 10.",
-        "  3) Como evitan depender de una sola licitacion publica?",
-        "     Diversificando canales: 45% privados/subvencionados, 30% Mercado Publico/Compra Agil y 25% retail/familias en linea escolar; 55% ELEAM/fundaciones y 45% familias/terapeutas en adulto mayor.",
-        "  4) Como garantizan calidad visual y durabilidad frente a madera?",
-        "     Troquelado industrial (no artesanal), tintas al agua EN-71, barniz lavable (D.S. 114/2005 MINSAL), presupuesto permanente de $250.000/mes c/IVA en diseno/matrices y alianza ULagos desde Ano 4.",
-        "  5) Que hacen con el 30% de carton que no entra a los juegos?",
-        "     12% descarte por humedad/grapas en recepcion y 18% retazo geometrico de troquelado; ambos (4,50 t/ano) se compactan y entregan con trazabilidad a un gestor autorizado Ley REP N 20.920.",
-        "  6) Que pasa si las ventas se estancan (0%) o suben los costos (+10%)?",
-        "     Mantiene VAN privado positivo (+$1,34 MM y +$0,73 MM) y VANS muy alto (+$39,6 MM y +$50,5 MM). La variable critica es una caida de precios de -15%.",
-    ]
-    ruta_apunte = os.path.join(carpeta_destino, "Apunte Defensa Oral - Carton Vivo Osorno.txt")
-    open(ruta_apunte, "w", encoding="utf-8").write("\n".join(lineas_guion) + "\n")
-    return ruta_pptx, ruta_apunte
+    return ruta_pptx
 
 
 def generar_presentacion_y_guia_cartonvivo(resultados, carpeta_destino, escenarios_sens=None, sin_dbx=True):
-    return construir_slides_y_guion(resultados, carpeta_destino, escenarios_sens=escenarios_sens, sin_dbx=sin_dbx)
+    """Mantiene firma compatible con consola_web.py pero devuelve (ruta_pptx, None) sin generar .txt en entrega."""
+    ruta_pptx = construir_presentacion_cartonvivo(
+        resultados, carpeta_destino, escenarios_sens=escenarios_sens, sin_dbx=sin_dbx
+    )
+    return ruta_pptx, None
 
 
 def subir_pack_a_dropbox(carpeta_entrega, ruta_zip):
@@ -454,7 +432,14 @@ def subir_pack_a_dropbox(carpeta_entrega, ruta_zip):
         return
     import dropbox
     destino_dir = "/ENTREGA_PROYECTOS_2026"
+    # Limpiar cualquier apunte .txt previo en Dropbox
+    try:
+        dbx.files_delete_v2(f"{destino_dir}/Apunte Defensa Oral - Carton Vivo Osorno.txt")
+    except Exception:
+        pass
     for fn in sorted(os.listdir(carpeta_entrega)):
+        if fn.lower().endswith(".txt"):
+            continue
         fp = os.path.join(carpeta_entrega, fn)
         if os.path.isfile(fp):
             raw = open(fp, "rb").read()
@@ -516,7 +501,7 @@ def compilar_pack_completo_cli(sin_dbx=False):
     ruta_word = os.path.join(carpeta_entrega, f"{apellidos}.docx")
     mod2.generar_informe_word_limpio(res, ruta_word, generar_pdf=False)
     mod3.integrar_trabajo_josue_en_word(ruta_word, carpeta_entrega, resultados_vivos=res, escenarios_sens=escenarios)
-    ruta_pptx, ruta_apunte = construir_slides_y_guion(res, carpeta_entrega, escenarios_sens=escenarios, sin_dbx=sin_dbx)
+    ruta_pptx = construir_presentacion_cartonvivo(res, carpeta_entrega, escenarios_sens=escenarios, sin_dbx=sin_dbx)
 
     ruta_pdf, _, pdf_ok = mod3.actualizar_pdf_y_zip_final(ruta_word)
     if not pdf_ok:
@@ -537,11 +522,12 @@ def compilar_pack_completo_cli(sin_dbx=False):
                 except Exception:
                     pdf_ok = False
 
+    # Solo entregables oficiales en el ZIP (sin .txt de defensa)
     archivos_pack = [
         ruta_word,
         ruta_pdf if (pdf_ok and os.path.exists(ruta_pdf)) else None,
         r_exc1, r_exc2, r_exc3,
-        ruta_pptx, ruta_apunte,
+        ruta_pptx,
     ]
     ruta_zip_out = os.path.join(out_root, f"{apellidos}.zip")
     with zipfile.ZipFile(ruta_zip_out, "w", zipfile.ZIP_DEFLATED) as zf:
@@ -553,9 +539,9 @@ def compilar_pack_completo_cli(sin_dbx=False):
     shutil.copy2(ruta_zip_out, zip_raiz)
 
     nombres_ok = [os.path.basename(rf) for rf in archivos_pack if rf and os.path.isfile(rf)]
-    print(f"[OK] Carpeta pack: {carpeta_entrega}")
-    print(f"[OK] ZIP actualizado en raiz: {zip_raiz} ({os.path.getsize(zip_raiz)/1024:.1f} KB)")
-    print(f"[OK] Entregables ({len(nombres_ok)}): {', '.join(nombres_ok)}")
+    print(f"[OK] Carpeta entrega: {carpeta_entrega}")
+    print(f"[OK] ZIP oficial limpio: {zip_raiz} ({os.path.getsize(zip_raiz)/1024:.1f} KB)")
+    print(f"[OK] Archivos ({len(nombres_ok)}): {', '.join(nombres_ok)}")
     if not sin_dbx:
         subir_pack_a_dropbox(carpeta_entrega, ruta_zip_out)
 

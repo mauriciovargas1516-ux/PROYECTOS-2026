@@ -52,37 +52,26 @@ def renderizar_vista_defensa_proyectos(res_vivo, cfg):
     ])
 
     with t1:
-        if st.button("Generar Presentación PowerPoint (.pptx) y Apunte de Defensa (.txt)", type="primary", use_container_width=True, key="btn_gen_ppt_proy"):
+        if st.button("Generar Presentación PowerPoint Oficial (.pptx)", type="primary", use_container_width=True, key="btn_gen_ppt_proy"):
             try:
                 import motor_presentacion_cartonvivo as mppt
                 with st.spinner("Generando 12 láminas ULagos con los gráficos de Cartón Vivo Osorno..."):
                     tmp_d = tempfile.mkdtemp()
-                    r_ppt, r_txt = mppt.generar_presentacion_y_guia_cartonvivo(res_vivo, tmp_d, sin_dbx=True)
+                    r_ppt = mppt.construir_presentacion_cartonvivo(res_vivo, tmp_d, sin_dbx=True)
                     st.session_state["proy_pptx_bytes"] = open(r_ppt, "rb").read()
                     st.session_state["proy_pptx_name"] = os.path.basename(r_ppt)
-                    st.session_state["proy_txt_bytes"] = open(r_txt, "rb").read()
-                    st.session_state["proy_txt_name"] = os.path.basename(r_txt)
                 st.success("Presentación PPTX (12 láminas con notas de orador) y Apunte Oral generados correctamente.")
             except Exception as exc:
                 st.error(f"No se pudo generar la presentación: {exc}")
 
         if "proy_pptx_bytes" in st.session_state:
-            c1, c2 = st.columns(2)
-            c1.download_button(
+            st.download_button(
                 f"Descargar {st.session_state['proy_pptx_name']}",
                 data=st.session_state["proy_pptx_bytes"],
                 file_name=st.session_state["proy_pptx_name"],
                 mime="application/vnd.openxmlformats-officedocument.presentationml.presentation",
                 use_container_width=True,
                 key="dl_proy_pptx",
-            )
-            c2.download_button(
-                f"Descargar {st.session_state['proy_txt_name']}",
-                data=st.session_state["proy_txt_bytes"],
-                file_name=st.session_state["proy_txt_name"],
-                mime="text/plain",
-                use_container_width=True,
-                key="dl_proy_txt",
             )
 
     with t2:

@@ -356,7 +356,7 @@ def generar_diagramas_josue(carpeta_destino, resultados_vivos=None, escenarios_s
     r_croq = os.path.join(carpeta_destino, "josue_fig5_croquis_galpon.png")
     fig, ax = plt.subplots(figsize=(9.0, 4.6), dpi=220)
     ax.set_xlim(0, 10); ax.set_ylim(0, 6); ax.axis("off")
-    ax.text(5.0, 5.7, "Croquis conceptual de distribución - Galpón 140 m2 en Ovejería (Osorno)", ha="center", va="center", fontsize=11.5, fontweight="bold", color="#000000", family="sans-serif")
+    ax.text(5.0, 5.7, "Croquis a escala del galpón de 140 m² en Ovejería (20 m × 7 m)", ha="center", va="center", fontsize=11.5, fontweight="bold", color="#000000", family="sans-serif")
     ax.plot([0.2, 9.8, 9.8, 0.2, 0.2], [0.3, 0.3, 5.3, 5.3, 0.3], color="#1E3A8A", lw=1.8)
     ax.plot([0.2, 9.8], [2.9, 2.9], color="#1E3A8A", lw=1.6)
     ax.plot([3.1, 3.1], [2.9, 5.3], color="#1E3A8A", lw=1.5)
@@ -368,10 +368,10 @@ def generar_diagramas_josue(carpeta_destino, resultados_vivos=None, escenarios_s
     for xz, yz, tz in [
         (1.65, 3.9, "Recepción, clasificación\ny acopio seco (35 m2)"),
         (4.80, 4.0, "Corte, troquelado\ny matrices (40 m2)"),
-        (8.15, 4.0, "Impresión EN-71,\nbarniz y secado (30 m2)"),
+        (8.15, 4.0, "Impresión EN-71,\nbarniz y secado (25 m2)"),
         (1.95, 1.6, "Armado y control\nde calidad (20 m2)"),
         (5.10, 1.6, "Producto terminado\ny despacho (10 m2)"),
-        (8.15, 1.6, "Oficina, servicios y\nsegregación 30% (5 m2)"),
+        (8.15, 1.6, "Oficina, servicios y\nsegregación 30% (10 m2)"),
     ]:
         ax.text(xz, yz, tz, ha="center", va="center", fontsize=9.4, family="sans-serif", color="#000000")
     fig.tight_layout(); fig.savefig(r_croq, dpi=220); plt.close(fig)

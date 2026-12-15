@@ -107,7 +107,9 @@ DEFAULTS = {
     "P2_PRECIO_BRUTO": 20500,
     "P2_KG_CARTON": 2.00,
     "AHORRO_MUNI_TON": 48000,
-    "OTROS_BEN_SOC_ANUAL": 0.0,      # Criterio conservador SNI 2026 (sin inflar beneficios no cuantificados)
+    "OTROS_BEN_SOC_ANUAL": 0.0,
+    "PRECIO_SOCIAL_CO2_TON": 71801.0,
+    "FACTOR_CO2_POR_TON": 0.50,
 }
 
 INVERSIONES_DEFAULT = [
@@ -505,7 +507,10 @@ def ejecutar_motor_financiero(cfg):
     # Criterio conservador SNI 2026: ahorro municipal sobre toneladas efectivamente incorporadas
     ahorro_muni_neto_ton = float(cfg["AHORRO_MUNI_TON"]) / (1.0 + iva)
     beneficio_ahorro_muni = np.round(ton_inc_arr * ahorro_muni_neto_ton)
-    beneficio_otros_soc = np.round(np.full(horizonte, float(cfg["OTROS_BEN_SOC_ANUAL"])))
+    precio_co2 = float(cfg.get("PRECIO_SOCIAL_CO2_TON", 71801.0))
+    factor_co2 = float(cfg.get("FACTOR_CO2_POR_TON", 0.50))
+    beneficio_ext_gei = np.round(ton_inc_arr * factor_co2 * precio_co2)
+    beneficio_otros_soc = beneficio_ext_gei + np.round(np.full(horizonte, float(cfg["OTROS_BEN_SOC_ANUAL"])))
 
     df_ingresos = pd.DataFrame.from_dict(dict_ingresos_priv, orient="index", columns=cols_op)
     df_ingresos.loc["TOTAL INGRESOS PRIVADOS NETOS (SIN IVA)"] = df_ingresos.sum(axis=0)
@@ -656,7 +661,7 @@ def ejecutar_motor_financiero(cfg):
     df_flujo_social = pd.DataFrame({
         "(+) Beneficio Social por Disponibilidad de Bienes (Ventas s/IVA)": ben_soc_ventas,
         "(+) Liberación de Recursos Municipales (Ahorro Vertedero Curaco)": ben_soc_muni,
-        "(+) Otros Beneficios Sociales y Ambientales": ben_soc_otros,
+        "(+) Externalidad Positiva: GEI Evitados (SNI 2026: $71.801/t CO2eq)": ben_soc_otros,
         "(-) Costos Operativos y Mano de Obra a Precios Sociales": costos_soc_0_10,
         "(-) Inversiones y Reinversiones a Precios Sociales": inv_fija_soc,
         "(+/-) Capital de Trabajo a Precios Sociales": flujo_ct_soc,
@@ -674,6 +679,14 @@ def ejecutar_motor_financiero(cfg):
         tir_social = 0.0
     payback_social = calcular_payback(flujo_caja_social)
     payback_social_desc = calcular_payback_descontado(flujo_caja_social, tasa_soc)
+
+    costos_flujo_soc_ce = np.insert(costos_tot_soc_anual, 0, 0) - inv_fija_soc - flujo_ct_soc - val_desecho_soc_arr - ben_soc_muni
+    vac_social = float(npf.npv(tasa_soc, costos_flujo_soc_ce))
+    frc_soc = (tasa_soc * ((1.0 + tasa_soc) ** horizonte)) / (((1.0 + tasa_soc) ** horizonte) - 1.0)
+    cae_social = vac_social * frc_soc
+    ton_prom_rec = float(np.mean(ton_residuo_anual))
+    cae_por_ton_social = cae_social / max(ton_prom_rec, 1.0)
+    vp_ext_gei = float(npf.npv(tasa_soc, ben_soc_otros))
 
     df_indicadores = pd.DataFrame([
         {
@@ -741,6 +754,11 @@ def ejecutar_motor_financiero(cfg):
             "tir_social": round(tir_social * 100, 2),
             "payback_social": payback_social,
             "payback_social_descontado": payback_social_desc,
+            "vac_social": round(vac_social),
+            "cae_social": round(cae_social),
+            "cae_por_ton_social": round(cae_por_ton_social),
+            "vp_ext_gei": round(vp_ext_gei),
+            "ben_ext_gei_a1": int(beneficio_ext_gei[0]),
             "ct_inicial": round(abs(flujo_ct_priv[0])),
             "inv_inicial_priv": round(df_inversiones.loc["TOTAL INVERSIONES Y REINVERSIONES NETAS", "Año 0"]),
             "inv_inicial_bruta": round(sum(float(x["monto_bruto"]) for x in cfg["INVERSIONES_LISTA"])),

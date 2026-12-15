@@ -201,6 +201,8 @@ def construir_presentacion_cartonvivo(resultados, carpeta_destino, escenarios_se
 
     tmp_img_dir = tempfile.mkdtemp(prefix="ppt_imgs_cv_")
     rutas_img = mod3.generar_diagramas_josue(tmp_img_dir, resultados_vivos=resultados, escenarios_sens=escenarios_sens)
+    import motor_pauta_final_ra2 as _mpf
+    rutas_img["matriz_impacto"] = _mpf.generar_grafico_matriz_impacto(os.path.join(tmp_img_dir, "fig_matriz_impacto.png"))
 
     ppt_tpl = detectar_plantilla_ppt_ulagos(sin_dbx=sin_dbx)
     usa_tpl = bool(ppt_tpl and os.path.exists(ppt_tpl))
@@ -291,6 +293,18 @@ def construir_presentacion_cartonvivo(resultados, carpeta_destino, escenarios_se
     )
 
     _lamina_img(
+        "4. Matriz de Impactos del Residuo (Leopold M / I)",
+        "Balance neto de +19 puntos (vs. -10 sin proyecto: mejora de +29 pts) en 11 factores × 5 actividades",
+        "matriz_impacto",
+        [
+            "Matriz Leopold simplificada de 11 factores físicos/socioeconómicos × 5 actividades (55 interacciones: 22 positivas, 17 negativas y 16 neutras) con Incidencia I (+1/0/-1) y Magnitud M (1 a 3 por alcance y reversibilidad).",
+            "Los factores más beneficiados son empleo local (+8), educación y cultura ambiental (+8) y vida útil del Vertedero de Curaco (+7), impulsados por retiro selectivo (+8) y gestión REP (+7).",
+            "Los impactos negativos —salud laboral (-8), aire local (-4) y ruido (-4)— se mitigan con protecciones de maquinaria/EPP (Ley 16.744), aspiración de polvo, tintas al agua EN-71 y retiro matutino 05:30–06:15.",
+        ],
+        "Lámina Matriz de Impactos (50 seg). Explicar +19 vs -10, qué gana más y las medidas de mitigación.",
+    )
+
+    _lamina_img(
         "4. Estudio de Mercado, Productos y Diversificación de Canales",
         f"Dos líneas concretas ({u1+u2:,} unidades Año 1) con canales diversificados sin riesgo estatal único".replace(",", "."),
         "prototipos_productos",
@@ -333,7 +347,7 @@ def construir_presentacion_cartonvivo(resultados, carpeta_destino, escenarios_se
         [
             f"El capital de trabajo inicial de {_fmt_clp(m['ct_inicial'])} ({dias_ct} días de desfase) financia el ciclo real de cobros entre licitaciones públicas (45–60 días), sostenedores privados (30 días) y venta directa (contado–15 días), recuperándose íntegro al cierre del Año 10.",
             f"A tasa privada de {_fmt_dec(tp,1)}% e impuesto Pro Pyme de 25%, el proyecto entrega un VAN de {_fmt_clp(m['van_privado'])}, una TIR de {_fmt_dec(m['tir_privada'],2)}% y recupera la inversión en {_fmt_dec(m['payback_privado'],2)} años ({_fmt_dec(m.get('payback_privado_descontado', 5.31),2)} descontados), demostrando solvencia real.",
-            f"Bajo normativa SNI 2026 (TSD {_fmt_dec(ts,1)}%), el VANS salta a {_fmt_clp(m['van_social'])} (TIRS {_fmt_dec(m['tir_social'],2)}%): una brecha positiva de ${_fmt_dec(brecha_mm,1)} MM explicada por eliminar transferencias tributarias, corregir salarios por factores sombra y sumar el ahorro en Curaco ($40.336/t netos) solo sobre el 70% útil.",
+            f"Bajo normativa SNI 2026 (TSD {_fmt_dec(ts,1)}%), el VANS salta a {_fmt_clp(m['van_social'])} (TIRS {_fmt_dec(m['tir_social'],2)}%): una brecha positiva de ${_fmt_dec(brecha_mm,1)} MM explicada por eliminar transferencias tributarias, corregir salarios por factores sombra y sumar el ahorro en Curaco ($40.336/t netos) y la externalidad positiva GEI (0,50 tCO2e/t a $71.801/t = +$3,22 MM VP) solo sobre el 70% útil, logrando VAE de $13,56 MM/año y CAE de costos de $66,03 MM/año.",
         ],
         "Lámina 8 (65 seg). Explicar las razones técnicas de la brecha positiva entre VANS y VAN Privado.",
     )
@@ -393,6 +407,56 @@ def construir_presentacion_cartonvivo(resultados, carpeta_destino, escenarios_se
         _add_textbox(s11, 1.7, yy + 0.65, 4.8, 1.4, [nv], font_size=11.5, bold=True, color=WHITE, align=PP_ALIGN.CENTER)
         _add_rect(s11, 6.9, yy, 17.4, 2.5, ICE_BG if i_m % 2 == 0 else WHITE, line_rgb=BORDER_GR, line_pt=0.9, rounded=True)
         _add_textbox(s11, 7.15, yy + 0.20, 16.9, 2.15, [desc], font_size=10.0, color=SLATE_DK)
+
+    s_vet = _nueva(
+        "11. Propuesta Metodológica de Valoración Económica Total (VET)",
+        "Valoración Contingente (MVC Referéndum doble límite) para el beneficio cognitivo de personas mayores",
+        "Lámina VET (50 seg). Explicar los 5 componentes del VET y por qué se propone MVC referéndum doble límite (n=196).",
+    )
+    bloques_v = [
+        ("Beneficio y Descomposición VET", [
+            "Beneficio no valorado en el flujo: salud cognitiva y autonomía de personas mayores con el Kit 'Memoria Activa' (1.500 kits/año).",
+            "Valor de Uso: Directo (estimulación cognitiva), Indirecto (costo evitado de terapia ocupacional y cuidado informal) y Valor de Opción (disponibilidad futura).",
+            "Valor de No Uso: Legado intergeneracional y Existencia de programas de envejecimiento activo y economía circular en Osorno.",
+        ]),
+        ("Método Propuesto (MVC Referéndum)", [
+            "Se propone MVC en formato Referéndum de doble límite con piloto de 30 casos (vector $5.000–$25.000/año), test de alcance y 'cheap talk' contra sesgo hipotético.",
+            "Muestreo estratificado (95% confianza, 7% error, p = 0,5): n = 196 encuestas repartidas entre usuarios (60+ años), cuidadores y no usuarios.",
+        ]),
+        ("Estimación Logit e Integración", [
+            "Estimación Logit de DAP media (-α/β) controlando por ingreso, edad y vínculo con personas mayores; uso indirecto vía costo evitado a precio social.",
+            "Integración futura: B(t) = DAP media × N(t) × π descontado a 5,5%; por prudencia el VET no se suma aún, dejando el VANS actual como piso conservador.",
+        ]),
+    ]
+    for i_v, (tit_v, pts_v) in enumerate(bloques_v):
+        xx = 1.5 + i_v * 7.7
+        _add_rect(s_vet, xx, 2.2, 7.35, 11.2, WHITE, line_rgb=BORDER_GR, line_pt=1.0, rounded=True)
+        _add_rect(s_vet, xx, 2.2, 7.35, 1.15, TEAL if i_v == 1 else BLUE_ULA)
+        _add_textbox(s_vet, xx + 0.2, 2.38, 6.95, 0.85, [tit_v], font_size=11.5, bold=True, color=WHITE)
+        _add_textbox(s_vet, xx + 0.25, 3.6, 6.85, 9.5, pts_v, font_size=10.3, color=SLATE_DK, bullet=True, space_after=7)
+
+    s_rec = _nueva(
+        "12. Recomendaciones Diferenciadas: Actor Público y Actor Privado",
+        "Hoja de ruta coordinada (R1–R4 Público y R5–R8 Privado) para escalar en Osorno",
+        "Lámina Recomendaciones (45 seg). Separar con claridad las acciones del Estado frente al comercio y operador privado.",
+    )
+    _add_rect(s_rec, 1.5, 2.25, 11.1, 11.1, ICE_BG, line_rgb=BLUE_ULA, line_pt=1.1, rounded=True)
+    _add_rect(s_rec, 1.5, 2.25, 11.1, 1.15, BLUE_ULA)
+    _add_textbox(s_rec, 1.8, 2.42, 10.5, 0.85, ["Recomendaciones para el Actor Público (R1–R4)"], font_size=12.0, bold=True, color=WHITE)
+    _add_textbox(s_rec, 1.8, 3.65, 10.5, 9.4, [
+        "R1 Municipalidad Osorno: facilitar segregación en origen en E. Ramírez (05:30–06:15 AM) y reconocer ahorro en Curaco.",
+        "R2 DAEM / SLEP: incluir criterios de economía circular y producción local en Compra Ágil y licitaciones SEP.",
+        "R3–R4 CORFO / GORE / SEREMI: cofinanciar maquinaria/CT ($16,5M c/IVA) y acompañar certificación D.S. 114 / EN-71 y Ley REP.",
+    ], font_size=10.6, color=SLATE_DK, bullet=True, space_after=8)
+
+    _add_rect(s_rec, 13.2, 2.25, 11.1, 11.1, GREEN_BG, line_rgb=TEAL, line_pt=1.1, rounded=True)
+    _add_rect(s_rec, 13.2, 2.25, 11.1, 1.15, TEAL)
+    _add_textbox(s_rec, 13.5, 2.42, 10.5, 0.85, ["Recomendaciones para el Actor Privado (R5–R8)"], font_size=12.0, bold=True, color=WHITE)
+    _add_textbox(s_rec, 13.5, 3.65, 10.5, 9.4, [
+        "R5 Operador SpA / Empresa B: proteger margen con diseño ($250k/mes) y tope <= 35% por comprador.",
+        "R6 Comercios generadores: suscribir convenios gratuitos de cartón seco previo al camión municipal.",
+        "R7–R8 ULagos y Gestor REP: codiseñar prototipos, levantar el estudio VET (n=196) y emitir certificados del 30% de retazo.",
+    ], font_size=10.6, color=SLATE_DK, bullet=True, space_after=8)
 
     s12 = _nueva(
         "11. Conclusiones y Próximos Pasos",
@@ -501,6 +565,10 @@ def compilar_pack_completo_cli(sin_dbx=False):
     ruta_word = os.path.join(carpeta_entrega, f"{apellidos}.docx")
     mod2.generar_informe_word_limpio(res, ruta_word, generar_pdf=False)
     mod3.integrar_trabajo_josue_en_word(ruta_word, carpeta_entrega, resultados_vivos=res, escenarios_sens=escenarios)
+    import motor_pauta_final_ra2 as _mpf
+    _mpf.inyectar_pauta_final_en_word(ruta_word, carpeta_entrega, res)
+    _mpf.agregar_vac_cae_excel1(r_exc1, res)
+    _mpf.agregar_hoja_matriz_excel2(r_exc2)
     ruta_pptx = construir_presentacion_cartonvivo(res, carpeta_entrega, escenarios_sens=escenarios, sin_dbx=sin_dbx)
 
     ruta_pdf, _, pdf_ok = mod3.actualizar_pdf_y_zip_final(ruta_word)

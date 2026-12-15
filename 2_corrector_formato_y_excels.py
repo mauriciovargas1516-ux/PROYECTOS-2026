@@ -393,7 +393,7 @@ def armar_tablas_modelo(cfg):
         [
             "Parámetros Sociales SNI 2026",
             f"TSD {fmt_dec_cl(tasa_soc*100,1)}% | MOC {fmt_dec_cl(cfg['FC_MOC'],2)} | MOSC {fmt_dec_cl(cfg['FC_MOSC'],2)} | MONC {fmt_dec_cl(cfg['FC_MONC'],2)}",
-            "Unificación total al estándar SNI 2026: sin IVA ni impuesto a la renta, divisa 1,00, ahorro municipal Curaco contabilizado solo sobre toneladas incorporadas (70%) y $0 en beneficios no cuantificados.",
+            "Unificación total al estándar SNI 2026: sin IVA ni impuesto a la renta, divisa 1,00, ahorro municipal Curaco contabilizado solo sobre toneladas incorporadas (70%) y externalidad positiva GEI (0,50 tCO2e/t × $71.801/tCO2e sobre 70% útil = +$3,22 MM VP).",
             "MDSF / SNI (2026), Precios Sociales Vigentes."
         ],
     ], columns=["Concepto / Supuesto", "Valor Adoptado", "Justificación Técnica y Metodológica", "Respaldo / Fuente"])
@@ -1640,7 +1640,7 @@ def generar_informe_word_limpio(resultados, ruta_word, generar_pdf=True):
         f"Para mitigar el riesgo de licitaciones públicas, la estrategia comercial diversifica las ventas entre establecimientos educacionales privados/subvencionados (45%), licitaciones vía Mercado Público/Compra Ágil (30%), retail local y familias (25%), además de centros de adulto mayor y cuidadores. El modelo financiero incorpora el sueldo mínimo legal vigente ($553.553) más {fmt_dec_cl(carga_pct,1)}% de leyes sociales del empleador en toda la planilla, junto con un presupuesto mensual de diseño gráfico/pedagógico y renovación de matrices ($250.000/mes c/IVA) para asegurar calidad visual y funcional."
     )
     add_parrafo(
-        f"Bajo un criterio metodológico unificado SNI 2026, con inversión inicial de {fmt_clp(m['inv_inicial_bruta'])} c/IVA ({fmt_clp(m['inv_inicial_priv'])} netos) y capital de trabajo de {fmt_clp(m['ct_inicial'])} ({dias_ct} días de desfase), la Evaluación Privada ({fmt_dec_cl(tp,1)}%) arroja un VAN de {fmt_clp(m['van_privado'])}, TIR de {fmt_dec_cl(m['tir_privada'],2)}% y payback de {fmt_dec_cl(m['payback_privado'],2) if m['payback_privado'] is not None else 'N/A'} años. En la Evaluación Social SNI 2026 (TSD {fmt_dec_cl(ts,1)}%, factores MO {fmt_dec_cl(cfg['FC_MOC'],2)}/{fmt_dec_cl(cfg['FC_MOSC'],2)}/{fmt_dec_cl(cfg['FC_MONC'],2)} y ahorro municipal en Vertedero Curaco solo sobre las toneladas incorporadas), el VANS alcanza {fmt_clp(m['van_social'])} y la TIRS llega a {fmt_dec_cl(m['tir_social'],2)}%."
+        f"Bajo un criterio metodológico unificado SNI 2026, con inversión inicial de {fmt_clp(m['inv_inicial_bruta'])} c/IVA ({fmt_clp(m['inv_inicial_priv'])} netos) y capital de trabajo de {fmt_clp(m['ct_inicial'])} ({dias_ct} días de desfase), la Evaluación Privada ({fmt_dec_cl(tp,1)}%) arroja un VAN de {fmt_clp(m['van_privado'])}, TIR de {fmt_dec_cl(m['tir_privada'],2)}% y payback de {fmt_dec_cl(m['payback_privado'],2) if m['payback_privado'] is not None else 'N/A'} años. En la Evaluación Social SNI 2026 (TSD {fmt_dec_cl(ts,1)}%, factores MO {fmt_dec_cl(cfg['FC_MOC'],2)}/{fmt_dec_cl(cfg['FC_MOSC'],2)}/{fmt_dec_cl(cfg['FC_MONC'],2)} ahorro municipal en Curaco y externalidad positiva GEI ($71.801/tCO2e) sobre el 70% útil), el VANS alcanza {fmt_clp(m['van_social'])} y la TIRS llega a {fmt_dec_cl(m['tir_social'],2)}%."
     )
 
     # SECCIÓN 1: PROBLEMA Y CATASTRO DEL RESIDUO

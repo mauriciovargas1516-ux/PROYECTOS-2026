@@ -241,9 +241,10 @@ def construir_presentacion_cartonvivo(resultados, carpeta_destino, escenarios_se
         if not usa_tpl:
             _add_rect(sl, 0, 0, W, H, WHITE)
             _add_rect(sl, 0, 0, 0.75, H, BLUE_ULA)
-        _add_textbox(sl, 1.5, 0.28, 22.5, 0.48, [sub_sup], font_size=10, bold=True, color=BLUE_ULA, space_after=0)
-        _add_textbox(sl, 1.5, 0.78, 22.8, 0.92, [titulo], font_size=14.8, bold=True, color=NAVY, space_after=0)
-        _add_rect(sl, 1.5, 1.80, 22.8, 0.07, AMBER)
+        _add_textbox(sl, 1.5, 0.26, 19.4, 0.45, [sub_sup], font_size=10, bold=True, color=BLUE_ULA, space_after=0)
+        _sz_tit = 12.4 if len(str(titulo)) > 72 else (13.4 if len(str(titulo)) > 58 else 14.5)
+        _add_textbox(sl, 1.5, 0.72, 19.4, 1.06, [titulo], font_size=_sz_tit, bold=True, color=NAVY, space_after=0)
+        _add_rect(sl, 1.5, 1.88, 22.8, 0.07, AMBER)
         if nota:
             _set_notes(sl, nota)
         return sl
@@ -305,7 +306,7 @@ def construir_presentacion_cartonvivo(resultados, carpeta_destino, escenarios_se
     )
 
     _lamina_img(
-        "4. Estudio de Mercado, Productos y Diversificación de Canales",
+        "5. Estudio de Mercado, Productos y Diversificación de Canales",
         f"Dos líneas concretas ({u1+u2:,} unidades Año 1) con canales diversificados sin riesgo estatal único".replace(",", "."),
         "prototipos_productos",
         [
@@ -317,7 +318,7 @@ def construir_presentacion_cartonvivo(resultados, carpeta_destino, escenarios_se
     )
 
     _lamina_img(
-        "5. Localización y Logística Matutina en Osorno",
+        "6. Localización y Logística Matutina en Osorno",
         "Galpón industrial de 140 m2 en Ovejería a 3,2 km (10 min) del eje Eleuterio Ramírez",
         "mapa_localizacion",
         [
@@ -329,7 +330,7 @@ def construir_presentacion_cartonvivo(resultados, carpeta_destino, escenarios_se
     )
 
     _lamina_img(
-        "6. Operación, Aseguramiento de Calidad y Dotación",
+        "7. Operación, Aseguramiento de Calidad y Dotación",
         "Flujo industrial de 7 etapas, diseño continuo ($250k/mes) y 5 trabajadores con leyes sociales",
         "flujo_proceso",
         [
@@ -341,7 +342,7 @@ def construir_presentacion_cartonvivo(resultados, carpeta_destino, escenarios_se
     )
 
     _lamina_img(
-        "7. Evaluación Financiera Privada (12,0%) vs. Social SNI 2026 (5,5%)",
+        "8. Evaluación Financiera Privada (12,0%) vs. Social SNI 2026 (5,5%)",
         f"VAN Privado {_fmt_clp(m['van_privado'])} (TIR {_fmt_dec(m['tir_privada'],2)}%) vs. VANS {_fmt_clp(m['van_social'])} (TIRS {_fmt_dec(m['tir_social'],2)}%)",
         "flujos_comparados",
         [
@@ -353,19 +354,19 @@ def construir_presentacion_cartonvivo(resultados, carpeta_destino, escenarios_se
     )
 
     _lamina_img(
-        "8. Análisis de Sensibilidad y Gestión del Riesgo",
+        "9. Análisis de Sensibilidad y Gestión del Riesgo",
         "El proyecto resiste alza de costos (+10%) y estancamiento (0%), siendo el precio la variable crítica",
         "sensibilidad",
         [
-            "Incluso si la empresa no creciera nada en 10 años (0% anual fijo) o enfrentara un alza general de costos y sueldos de +10%, el negocio mantiene VAN privado positivo (+$1,34 MM y +$0,73 MM) y una rentabilidad social robusta (+$39,6 MM y +$50,5 MM).",
-            "La verdadera variable crítica es el precio de venta: una caída de -15% en ingresos vuelve negativo el VAN privado (-$23,3 MM), aunque el proyecto sigue generando bienestar neto para la comuna con un VANS positivo de +$9,5 MM (TIRS 9,66%).",
+            "Incluso si la empresa no creciera nada en 10 años (0% anual fijo) o enfrentara un alza general de costos y sueldos de +10%, el negocio mantiene VAN privado positivo (+$1,34 MM y +$0,73 MM) y una rentabilidad social robusta (+$42,4 MM y +$53,7 MM).",
+            "La verdadera variable crítica es el precio de venta: una caída de -15% en ingresos vuelve negativo el VAN privado (-$23,3 MM), aunque el proyecto sigue generando bienestar neto para la comuna con un VANS positivo de +$12,7 MM (TIRS 11,06%).",
             "Este hallazgo confirma que la clave financiera no está en abaratar precios, sino en defender el margen mediante calidad industrial EN-71, renovación continua de diseños y diversificación comercial.",
         ],
         "Lámina 9 (45 seg). Indicar que el precio y la diferenciación por calidad son la variable más sensible.",
     )
 
     s10 = _nueva(
-        "9. Modelo de Gestión Estratégica — Business Model Canvas",
+        "10. Modelo de Gestión Estratégica — Business Model Canvas",
         "Operador óptimo: SpA local de triple impacto (Empresa B) o fundación de economía circular",
         "Lámina 10 (45 seg). Explicar quién se apropia del negocio y sus 4 ejes críticos de gestión.",
     )
@@ -391,7 +392,7 @@ def construir_presentacion_cartonvivo(resultados, carpeta_destino, escenarios_se
         _add_textbox(s10, xx + 0.25, 3.6, 6.85, 9.5, pts_c, font_size=10.6, color=SLATE_DK, bullet=True, space_after=8)
 
     s11 = _nueva(
-        "10. Modelo de Seguimiento — Matriz de Marco Lógico (CEPAL N° 39)",
+        "11. Modelo de Seguimiento — Matriz de Marco Lógico (CEPAL N° 39)",
         "Derivada del Árbol de Objetivos siguiendo estrictamente las reglas de cátedra",
         "Lámina 11 (45 seg). Destacar reglas de Fin (sin indicadores/supuestos) y Actividades (presupuesto, sin supuestos).",
     )
@@ -409,8 +410,8 @@ def construir_presentacion_cartonvivo(resultados, carpeta_destino, escenarios_se
         _add_textbox(s11, 7.15, yy + 0.20, 16.9, 2.15, [desc], font_size=10.0, color=SLATE_DK)
 
     s_vet = _nueva(
-        "11. Propuesta Metodológica de Valoración Económica Total (VET)",
-        "Valoración Contingente (MVC Referéndum doble límite) para el beneficio cognitivo de personas mayores",
+        "12. Propuesta Metodológica de Valoración Económica Total (VET)",
+        "MVC Referéndum doble límite: beneficio cognitivo de personas mayores",
         "Lámina VET (50 seg). Explicar los 5 componentes del VET y por qué se propone MVC referéndum doble límite (n=196).",
     )
     bloques_v = [
@@ -436,7 +437,7 @@ def construir_presentacion_cartonvivo(resultados, carpeta_destino, escenarios_se
         _add_textbox(s_vet, xx + 0.25, 3.6, 6.85, 9.5, pts_v, font_size=10.3, color=SLATE_DK, bullet=True, space_after=7)
 
     s_rec = _nueva(
-        "12. Recomendaciones Diferenciadas: Actor Público y Actor Privado",
+        "13. Recomendaciones Diferenciadas: Actor Público y Actor Privado",
         "Hoja de ruta coordinada (R1–R4 Público y R5–R8 Privado) para escalar en Osorno",
         "Lámina Recomendaciones (45 seg). Separar con claridad las acciones del Estado frente al comercio y operador privado.",
     )
@@ -459,7 +460,7 @@ def construir_presentacion_cartonvivo(resultados, carpeta_destino, escenarios_se
     ], font_size=10.6, color=SLATE_DK, bullet=True, space_after=8)
 
     s12 = _nueva(
-        "11. Conclusiones y Próximos Pasos",
+        "14. Conclusiones y Próximos Pasos",
         "Proyecto técnica, financiera y socialmente viable para Osorno bajo estándar SNI 2026",
         "Lámina 12 (35 seg). Cerrar con los 3 pilares de viabilidad y el compromiso de completar el trabajo de campo.",
     )

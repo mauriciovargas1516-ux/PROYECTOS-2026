@@ -1,18 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-motor_pauta_final_ra2.py — INTEGRACION DEFINITIVA DEL APORTE DE OLIVER + PAUTA FINAL (Trabajo final.pdf)
-Integra en Word, PDF, Anexo Excel 1, Anexo Excel 2 y PPTX:
-  1. Tabla 1.2: Oferta y demanda actual y proyectada del residuo (Años 1 a 10).
-  2. Matriz de Impactos del Residuo (11 factores x 5 actividades + Sin Proyecto: +19 vs -10, mejora +29 pts)
-     + grafico 220 dpi + hoja '6. Matriz Impacto (I x M)' en Anexo Excel 2.
-  3. Georreferenciacion unificada con Figura 5 (-40,5948; -73,1398), Cuadro de Superficies 140 m2 (20m x 7m),
-     Flujo con cantidades y tiempos (Tabla 3.4) y Competencias requeridas por puesto (Tabla 4.2).
-  4. Desglose de Precios Sociales (MO y Bienes Importados con arancel 6% + robustez divisa 1,04),
-     Externalidad Positiva GEI oficial SNI 2026 (0,5 tCO2e/t x $71.801/tCO2e) + sensibilidad (0,25/0,50/1,00),
-     y Tabla de VAN, VAE (BNAE) y CAE Costo-Eficiencia en Word y Anexo Excel 1.
-  5. Propuesta Metodologica VET del Beneficio Cognitivo de las Personas Mayores (Kit "Memoria Activa",
-     MVC Referendum doble limite, n = 196, Logit -a/b, test de alcance, cheap talk y costo evitado terapia).
-  6. Conclusiones y Recomendaciones diferenciadas R1-R4 (Actor Publico) y R5-R8 (Actor Privado).
+motor_pauta_final_ra2.py — PAUTA FINAL CORREGIDA (TABLAS FIJAS CON BORDES Y SEPARADORES)
+Corrige desbordes y fusion de tablas en Word/LibreOffice aplicando tblW + tblLayout=fixed + tblGrid + tcW + tcBorders
+y parrafo separador obligatorio entre cada tabla.
 """
 
 import os
@@ -34,11 +24,11 @@ from docx.oxml.ns import qn
 
 
 ACTIVIDADES_OLIVER = [
-    "A1 Retiro y transporte",
-    "A2 Recepción y clasificación",
-    "A3 Corte y troquelado",
-    "A4 Impresión y barniz",
-    "A5 Residuo (Ley REP)",
+    "A1 Retiro y transp.",
+    "A2 Recep. y clasif.",
+    "A3 Corte y troq.",
+    "A4 Impr. y barniz",
+    "A5 Residuo (REP)",
 ]
 
 MATRIZ_OLIVER_DATA = [
@@ -78,7 +68,7 @@ def construir_df_matriz_impacto():
         fila["TOTAL FILA"] = f"{tot_f:+d}"
         vs = isin * ms
         tot_sin += vs
-        fila["SIN PROYECTO"] = "0" if isin == 0 else f"{ms} / {isin:+d}"
+        fila["SIN PROY."] = "0" if isin == 0 else f"{ms} / {isin:+d}"
         gran_tot += tot_f
         filas.append(fila)
 
@@ -86,7 +76,7 @@ def construir_df_matriz_impacto():
     for idx, act in enumerate(ACTIVIDADES_OLIVER):
         fila_tot[act] = f"{tot_cols[idx]:+d}"
     fila_tot["TOTAL FILA"] = f"{gran_tot:+d}"
-    fila_tot["SIN PROYECTO"] = f"{tot_sin:+d}"
+    fila_tot["SIN PROY."] = f"{tot_sin:+d}"
     filas.append(fila_tot)
     return pd.DataFrame(filas), tot_cols, gran_tot, tot_sin
 
@@ -107,7 +97,7 @@ def construir_df_oferta_demanda_residuo():
         ["  de la cual: fracción residual a gestor REP, 30% (t/año)", "4,50", "4,50", "4,77", "5,06", "5,37", "5,87"],
         ["Equivalente diario (kg/día hábil, 300 días)", "50", "50", "53", "56", "60", "65"],
         ["Comercios generadores equivalentes (8,3 kg/día c/u)", "6", "6", "7", "7", "8", "8"],
-    ], columns=["Concepto", "Actual (catastro)", "Año 1", "Año 3", "Año 5", "Año 7", "Año 10"])
+    ], columns=["Concepto", "Actual", "Año 1", "Año 3", "Año 5", "Año 7", "Año 10"])
 
 
 def construir_df_georreferenciacion():
@@ -127,7 +117,7 @@ def construir_df_superficies():
         ["Producto terminado y despacho", "10", "5 × 2 m", "7,1%", "Estantería y zona de carga/descarga"],
         ["Oficina, servicios y segregación del 30%", "10", "5 × 2 m", "7,1%", "Oficina, baño, compactación de retazos para gestor REP"],
         ["TOTAL GALPÓN ARRENDADO", "140", "20 × 7 m", "100%", "Coincide con los 140 m² del arriendo ($450.000/mes)"],
-    ], columns=["Zona", "m²", "Dimensión", "% del total", "Equipamiento principal"])
+    ], columns=["Zona", "m²", "Dimensión", "% total", "Equipamiento principal"])
 
 
 def construir_df_flujo_tiempos():
@@ -219,7 +209,6 @@ def generar_grafico_matriz_impacto(ruta_png):
 
 
 def agregar_vac_cae_excel1(ruta_excel_1, resultados):
-    """Agrega VAE (BNAE = VAN*FRC) y VAC/CAE Social con formulas vivas en Excel 1."""
     if not os.path.exists(ruta_excel_1):
         return
     wb = openpyxl.load_workbook(ruta_excel_1)
@@ -266,7 +255,6 @@ def agregar_vac_cae_excel1(ruta_excel_1, resultados):
 
 
 def agregar_hoja_matriz_excel2(ruta_excel_2):
-    """Agrega la hoja '6. Matriz Impacto (I x M)' (11 factores x 5 actividades + Sin Proyecto) al Anexo Excel 2."""
     if not os.path.exists(ruta_excel_2):
         return
     wb = openpyxl.load_workbook(ruta_excel_2)
@@ -374,39 +362,129 @@ def _crear_p(doc, texto, size_pt=10.5, bold=False, italic=False, align=WD_ALIGN_
     return p
 
 
-def _crear_tbl(doc, df, anchos, fuente_pt=7.3):
+def _set_cell_borders(cel, header=False):
+    tcPr = cel._tc.get_or_add_tcPr()
+    old = tcPr.find(qn("w:tcBorders"))
+    if old is not None:
+        tcPr.remove(old)
+    tcB = OxmlElement("w:tcBorders")
+    for side in ("top", "bottom", "left", "right"):
+        b = OxmlElement(f"w:{side}")
+        b.set(qn("w:val"), "single")
+        b.set(qn("w:sz"), "6" if (header and side in ("top", "bottom")) else "4")
+        b.set(qn("w:space"), "0")
+        b.set(qn("w:color"), "1E3A8A" if (header and side in ("top", "bottom")) else "64748B")
+        tcB.append(b)
+    tcPr.append(tcB)
+
+
+def _set_cell_margins(cel, top=40, bottom=40, left=55, right=55):
+    tcPr = cel._tc.get_or_add_tcPr()
+    old = tcPr.find(qn("w:tcMar"))
+    if old is not None:
+        tcPr.remove(old)
+    tcMar = OxmlElement("w:tcMar")
+    for side, val in (("top", top), ("bottom", bottom), ("left", left), ("right", right)):
+        m = OxmlElement(f"w:{side}")
+        m.set(qn("w:w"), str(val))
+        m.set(qn("w:type"), "dxa")
+        tcMar.append(m)
+    tcPr.append(tcMar)
+
+
+def _crear_tbl(doc, df, anchos, fuente_pt=7.2, colorear_impacto=False):
+    total_dxa = int(round(sum(anchos) * 1440))
+    col_dxas = [int(round(w * 1440)) for w in anchos]
+
     t = doc.add_table(rows=len(df) + 1, cols=len(df.columns))
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
     t.autofit = False
-    t.rows[0]._tr.get_or_add_trPr().append(OxmlElement("w:tblHeader"))
+
+    tblPr = t._tbl.tblPr
+    for tag in ("w:tblW", "w:tblLayout", "w:tblInd"):
+        el = tblPr.find(qn(tag))
+        if el is not None:
+            tblPr.remove(el)
+    tblW = OxmlElement("w:tblW")
+    tblW.set(qn("w:w"), str(total_dxa))
+    tblW.set(qn("w:type"), "dxa")
+    tblPr.append(tblW)
+    tblLay = OxmlElement("w:tblLayout")
+    tblLay.set(qn("w:type"), "fixed")
+    tblPr.append(tblLay)
+
+    tblGrid = t._tbl.find(qn("w:tblGrid"))
+    if tblGrid is not None:
+        for gc in list(tblGrid.findall(qn("w:gridCol"))):
+            tblGrid.remove(gc)
+        for dxa in col_dxas:
+            gc = OxmlElement("w:gridCol")
+            gc.set(qn("w:w"), str(dxa))
+            tblGrid.append(gc)
+
+    trPr0 = t.rows[0]._tr.get_or_add_trPr()
+    trPr0.append(OxmlElement("w:tblHeader"))
+    trPr0.append(OxmlElement("w:cantSplit"))
+
     for ci, h in enumerate(df.columns):
         cel = t.rows[0].cells[ci]
-        cel.width = Inches(anchos[ci])
+        tcPr = cel._tc.get_or_add_tcPr()
+        old_w = tcPr.find(qn("w:tcW"))
+        if old_w is not None:
+            tcPr.remove(old_w)
+        tcW = OxmlElement("w:tcW")
+        tcW.set(qn("w:w"), str(col_dxas[ci]))
+        tcW.set(qn("w:type"), "dxa")
+        tcPr.append(tcW)
         shd = OxmlElement("w:shd"); shd.set(qn("w:val"), "clear"); shd.set(qn("w:fill"), "D9E2F3")
-        cel._tc.get_or_add_tcPr().append(shd)
+        tcPr.append(shd)
+        _set_cell_borders(cel, header=True)
+        _set_cell_margins(cel, top=50, bottom=50, left=50, right=50)
         cel.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
         p = cel.paragraphs[0]
+        p.paragraph_format.space_before = Pt(1)
+        p.paragraph_format.space_after = Pt(1)
         p.alignment = WD_ALIGN_PARAGRAPH.LEFT if ci == 0 else WD_ALIGN_PARAGRAPH.CENTER
         _estilizar_run(p.add_run(str(h)), size_pt=fuente_pt, bold=True)
+
     for ri in range(len(df)):
         row = t.rows[ri + 1]
         row._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
         es_tot = "TOTAL" in str(df.iloc[ri, 0]).upper()
         for ci in range(len(df.columns)):
             cel = row.cells[ci]
-            cel.width = Inches(anchos[ci])
+            tcPr = cel._tc.get_or_add_tcPr()
+            old_w = tcPr.find(qn("w:tcW"))
+            if old_w is not None:
+                tcPr.remove(old_w)
+            tcW = OxmlElement("w:tcW")
+            tcW.set(qn("w:w"), str(col_dxas[ci]))
+            tcW.set(qn("w:type"), "dxa")
+            tcPr.append(tcW)
+            val_str = str(df.iloc[ri, ci])
             if es_tot:
-                shd = OxmlElement("w:shd"); shd.set(qn("w:val"), "clear"); shd.set(qn("w:fill"), "E2EFDA")
-                cel._tc.get_or_add_tcPr().append(shd)
+                fill_hex = "E2EFDA"
+            elif colorear_impacto and "/ +1" in val_str:
+                fill_hex = "E8F5E9"
+            elif colorear_impacto and "/ -1" in val_str:
+                fill_hex = "FDECEA"
+            else:
+                fill_hex = "FFFFFF"
+            shd = OxmlElement("w:shd"); shd.set(qn("w:val"), "clear"); shd.set(qn("w:fill"), fill_hex)
+            tcPr.append(shd)
+            _set_cell_borders(cel, header=False)
+            _set_cell_margins(cel, top=38, bottom=38, left=48, right=48)
             cel.vertical_alignment = WD_ALIGN_VERTICAL.CENTER
             p = cel.paragraphs[0]
-            p.alignment = WD_ALIGN_PARAGRAPH.LEFT if (ci == 0 or len(str(df.iloc[ri, ci])) > 18) else WD_ALIGN_PARAGRAPH.CENTER
-            _estilizar_run(p.add_run(str(df.iloc[ri, ci])), size_pt=fuente_pt, bold=(ci == 0 or es_tot))
+            p.paragraph_format.space_before = Pt(1)
+            p.paragraph_format.space_after = Pt(1)
+            p.alignment = WD_ALIGN_PARAGRAPH.LEFT if (ci == 0 or len(val_str) > 20) else WD_ALIGN_PARAGRAPH.CENTER
+            _estilizar_run(p.add_run(val_str), size_pt=fuente_pt, bold=(ci == 0 or es_tot))
     return t
 
 
 def inyectar_pauta_final_en_word(ruta_word, carpeta_tmp, resultados):
-    """Inyecta en el Word oficial todos los aportes de Oliver + pauta final Trabajo final.pdf."""
+    """Inyecta en el Word oficial los aportes de Oliver + pauta final sin fusionar tablas ni desbordar margenes."""
     doc = Document(ruta_word)
     m = resultados["metricas"]
 
@@ -428,6 +506,7 @@ def inyectar_pauta_final_en_word(ruta_word, carpeta_tmp, resultados):
         elif tu.startswith("8.1 RESUMEN COMPARATIVO"): p_sec81 = p
         elif tu.startswith("10. MODELO DE GESTIÓN ESTRATÉGICA"): p_sec10 = p
 
+    # 1) Tabla 1.2 (Oferta y Demanda) + 1.4 Matriz de Impactos (tablas estrictamente separadas por parrafos)
     if p_sec2 is not None:
         ruta_img_mat = os.path.join(carpeta_tmp, "fig_matriz_impacto_oliver.png")
         generar_grafico_matriz_impacto(ruta_img_mat)
@@ -436,18 +515,22 @@ def inyectar_pauta_final_en_word(ruta_word, carpeta_tmp, resultados):
         df_mat, _, gran_tot, tot_sin = construir_df_matriz_impacto()
 
         els = [
-            _crear_p(doc, "Oferta y demanda del residuo, actual y proyectada (Años 1 a 10): el crecimiento de 3,0% anual equivale a sumar solo unos 2 comercios vecinos en 10 años, manteniéndose plenamente cubierto por el excedente urbano estimado (~640 t/año hacia Curaco):", sb=4, sa=3)._p,
-            _crear_tbl(doc, df_od, [2.75, 0.70, 0.65, 0.65, 0.65, 0.65, 0.65], fuente_pt=7.3)._tbl,
-            _crear_p(doc, "1.4 Matriz de Impactos del Residuo (Incidencia I y Magnitud M)", size_pt=10.5, bold=True, align=WD_ALIGN_PARAGRAPH.LEFT, sb=8, sa=4, outline_lvl=1)._p,
+            _crear_p(doc, "Tabla 1.2. Oferta y demanda actual y proyectada del residuo (Años 1 a 10): el crecimiento de 3,0% anual equivale a sumar solo unos 2 comercios vecinos en 10 años, manteniéndose plenamente cubierto por el excedente urbano estimado (~640 t/año hacia Curaco):", size_pt=9.5, bold=True, align=WD_ALIGN_PARAGRAPH.LEFT, sb=5, sa=3)._p,
+            _crear_tbl(doc, df_od, [2.75, 0.70, 0.65, 0.65, 0.65, 0.65, 0.65], fuente_pt=7.2)._tbl,
+            _crear_p(doc, "1.4 Matriz de Impactos del Residuo (Incidencia I y Magnitud M)", size_pt=10.5, bold=True, align=WD_ALIGN_PARAGRAPH.LEFT, sb=9, sa=4, outline_lvl=1)._p,
             _crear_p(
                 doc,
-                f"Se construyó una matriz de doble entrada tipo Leopold simplificada que cruza 11 factores del medio físico y socioeconómico con las 5 actividades de manejo del residuo. Cada celda muestra la magnitud (M) y la incidencia (I) en formato M / I: incidencia I en {{+1, 0, -1}} y magnitud M de 3 puntos según alcance espacial y reversibilidad. De las 55 interacciones con proyecto, 22 son positivas, 17 negativas y 16 neutras, logrando un balance neto de {gran_tot:+d} puntos frente a {tot_sin:+d} de la situación sin proyecto (mejora neta de {gran_tot - tot_sin:+d} puntos). Los impactos negativos acotados —salud laboral (-8), calidad del aire local (-4) y ruido (-4)— se mitigan con protecciones de maquinaria y EPP (Ley 16.744), aspiración localizada de polvo, tintas al agua EN-71 y retiro en franja matutina 05:30–06:15 AM:"
+                f"Se construyó una matriz de doble entrada tipo Leopold simplificada que cruza 11 factores del medio físico y socioeconómico con las 5 actividades de manejo del residuo. Cada celda muestra la magnitud (M) y la incidencia (I) en formato M / I: incidencia I en {{+1, 0, -1}} y magnitud M de 3 puntos según alcance espacial y reversibilidad. De las 55 interacciones con proyecto, 22 son positivas, 17 negativas y 16 neutras, logrando un balance neto de {gran_tot:+d} puntos frente a {tot_sin:+d} de la situación sin proyecto (mejora neta de {gran_tot - tot_sin:+d} puntos). Los impactos negativos acotados —salud laboral (-8), calidad del aire local (-4) y ruido (-4)— se mitigan con protecciones de maquinaria y EPP (Ley 16.744), aspiración localizada de polvo, tintas al agua EN-71 y retiro en franja matutina 05:30–06:15 AM."
             )._p,
-            _crear_tbl(doc, df_esc, [0.85, 0.95, 4.90], fuente_pt=7.4)._tbl,
-            _crear_tbl(doc, df_mat, [1.80, 0.72, 0.76, 0.72, 0.72, 0.72, 0.63, 0.63], fuente_pt=6.9)._tbl,
+            _crear_p(doc, "Tabla 1.3. Escala de magnitud (M) asignada a la matriz de impactos:", size_pt=9.0, bold=True, align=WD_ALIGN_PARAGRAPH.LEFT, sb=4, sa=2)._p,
+            _crear_tbl(doc, df_esc, [0.85, 0.90, 4.95], fuente_pt=7.3)._tbl,
+            _crear_p(doc, "Tabla 1.4. Matriz de impactos del residuo (M / I) y balance neto Σ(I×M) frente a situación sin proyecto:", size_pt=9.0, bold=True, align=WD_ALIGN_PARAGRAPH.LEFT, sb=7, sa=2)._p,
+            _crear_tbl(doc, df_mat, [1.80, 0.72, 0.76, 0.72, 0.72, 0.72, 0.63, 0.63], fuente_pt=6.8, colorear_impacto=True)._tbl,
         ]
         p_im = doc.add_paragraph()
         p_im.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p_im.paragraph_format.space_before = Pt(6)
+        p_im.paragraph_format.space_after = Pt(2)
         p_im.add_run().add_picture(ruta_img_mat, width=Inches(6.3))
         p_ley = _crear_p(doc, "Figura 3b. Matriz de impactos del residuo (M / I) y balance neto por factor (+19 con proyecto vs. -10 sin proyecto). Fuente: Elaboración propia.", size_pt=8.5, italic=True, align=WD_ALIGN_PARAGRAPH.CENTER, sb=1, sa=6)
         els.extend([p_im._p, p_ley._p])
@@ -457,24 +540,29 @@ def inyectar_pauta_final_en_word(ruta_word, carpeta_tmp, resultados):
             try: os.remove(ruta_img_mat)
             except Exception: pass
 
+    # 2) Georreferenciacion, Superficies y Flujo con tiempos (con parrafo separador entre cada tabla)
     if p_sec4 is not None:
         els_3 = [
-            _crear_p(doc, "Georreferenciación (WGS84), Cuadro de Superficies (140 m² = 20 m × 7 m) y Flujo Productivo con Cantidades y Tiempos:", size_pt=10.0, bold=True, align=WD_ALIGN_PARAGRAPH.LEFT, sb=6, sa=3)._p,
-            _crear_tbl(doc, construir_df_georreferenciacion(), [1.20, 2.00, 0.75, 0.75, 2.00], fuente_pt=7.3)._tbl,
-            _crear_tbl(doc, construir_df_superficies(), [1.80, 0.50, 0.80, 0.70, 2.90], fuente_pt=7.3)._tbl,
-            _crear_tbl(doc, construir_df_flujo_tiempos(), [1.35, 1.25, 1.45, 1.20, 1.45], fuente_pt=7.2)._tbl,
+            _crear_p(doc, "Tabla 3.2. Georreferenciación de los puntos de la cadena logística del residuo (WGS84):", size_pt=9.5, bold=True, align=WD_ALIGN_PARAGRAPH.LEFT, sb=6, sa=2)._p,
+            _crear_tbl(doc, construir_df_georreferenciacion(), [1.20, 2.00, 0.75, 0.75, 2.00], fuente_pt=7.2)._tbl,
+            _crear_p(doc, "Tabla 3.3. Cuadro de superficies del recinto arrendado (suma exacta = 140 m² = 20 m × 7 m):", size_pt=9.5, bold=True, align=WD_ALIGN_PARAGRAPH.LEFT, sb=6, sa=2)._p,
+            _crear_tbl(doc, construir_df_superficies(), [1.80, 0.50, 0.80, 0.65, 2.95], fuente_pt=7.2)._tbl,
+            _crear_p(doc, "Tabla 3.4. Proceso de producción detallado con cantidades físicas diarias y tiempos por etapa (Año 1):", size_pt=9.5, bold=True, align=WD_ALIGN_PARAGRAPH.LEFT, sb=6, sa=2)._p,
+            _crear_tbl(doc, construir_df_flujo_tiempos(), [1.35, 1.25, 1.45, 1.20, 1.45], fuente_pt=7.1)._tbl,
         ]
         for el in els_3:
             p_sec4._p.addprevious(el)
 
+    # 3) Competencias requeridas por puesto
     if p_sec5 is not None:
         els_4 = [
-            _crear_p(doc, "Competencias requeridas por puesto de trabajo (Tabla 4.2):", size_pt=10.0, bold=True, align=WD_ALIGN_PARAGRAPH.LEFT, sb=6, sa=3)._p,
-            _crear_tbl(doc, construir_df_competencias(), [1.35, 1.35, 1.45, 1.25, 1.30], fuente_pt=7.2)._tbl,
+            _crear_p(doc, "Tabla 4.2. Competencias requeridas por puesto de trabajo y requisitos legales:", size_pt=9.5, bold=True, align=WD_ALIGN_PARAGRAPH.LEFT, sb=6, sa=2)._p,
+            _crear_tbl(doc, construir_df_competencias(), [1.35, 1.35, 1.45, 1.25, 1.30], fuente_pt=7.1)._tbl,
         ]
         for el in els_4:
             p_sec5._p.addprevious(el)
 
+    # 4) Seccion 8 (LANDSCAPE 9.60"): Bienes importados, Externalidad GEI SNI 2026 y VAE/CAE (separadas por parrafos)
     if p_sec81 is not None:
         df_imp = construir_df_bienes_importados()
         df_gei_sens = pd.DataFrame([
@@ -494,16 +582,19 @@ def inyectar_pauta_final_en_word(ruta_word, carpeta_tmp, resultados):
             _crear_p(doc, "Precios Sociales de Bienes Importados y Externalidad Positiva GEI (SNI 2026):", size_pt=10.0, bold=True, align=WD_ALIGN_PARAGRAPH.LEFT, sb=6, sa=3)._p,
             _crear_p(
                 doc,
-                "En bienes importados (troqueladora y equipo de serigrafía), se retira el arancel de 6% (transferencia al fisco) y se aplica el factor de divisa SNI 2026 (1,00), reduciendo la inversión social en $508.958 en Año 0 y $104.646 en Año 5 (como prueba de robustez, incluso con divisa 1,04 el VANS apenas varía en -$374.862). Adicionalmente, se incorpora la externalidad positiva por reducción de GEI al evitar descomposición anaeróbica del cartón en Curaco: aplicando el factor conservador de 0,5 tCO2e/t sobre las toneladas efectivamente incorporadas (60,19 tCO2e evitadas en 10 años) valorado al Precio Social del Carbono oficial MDSF/SNI 2026 de $71.801/tCO2e, la externalidad aporta $376.955 en Año 1 y $3.215.382 en valor presente al 5,5%:"
+                "En bienes importados (troqueladora y equipo de serigrafía), se retira el arancel de 6% (transferencia al fisco) y se aplica el factor de divisa SNI 2026 (1,00), reduciendo la inversión social en $508.958 en Año 0 y $104.646 en Año 5 (como prueba de robustez, incluso con divisa 1,04 el VANS apenas varía en -$374.862). Adicionalmente, se incorpora la externalidad positiva por reducción de GEI al evitar descomposición anaeróbica del cartón en Curaco: aplicando el factor conservador de 0,5 tCO2e/t sobre las toneladas efectivamente incorporadas (60,19 tCO2e evitadas en 10 años) valorado al Precio Social del Carbono oficial MDSF/SNI 2026 de $71.801/tCO2e, la externalidad aporta $376.955 en Año 1 y $3.215.382 en valor presente al 5,5%."
             )._p,
-            _crear_tbl(doc, df_imp, [2.75, 0.95, 1.45, 1.45, 3.00], fuente_pt=7.2)._tbl,
-            _crear_tbl(doc, df_gei_sens, [3.00, 2.20, 2.40, 2.00], fuente_pt=7.2)._tbl,
-            _crear_p(doc, "Indicadores anualizados — VAE (Beneficio Neto Anual Equivalente = VAN × FRC) y CAE Social sobre costos (VAC × FRC):", sb=4, sa=3)._p,
-            _crear_tbl(doc, df_anual, [2.25, 1.55, 1.05, 1.85, 2.90], fuente_pt=7.2)._tbl,
+            _crear_p(doc, "Tabla 8.2. Inversiones y reinversiones a precios sociales (bienes importados y nacionales):", size_pt=9.2, bold=True, align=WD_ALIGN_PARAGRAPH.LEFT, sb=4, sa=2)._p,
+            _crear_tbl(doc, df_imp, [2.75, 0.95, 1.45, 1.45, 3.00], fuente_pt=7.4)._tbl,
+            _crear_p(doc, "Tabla 8.3. Sensibilidad de la externalidad positiva GEI ($71.801/tCO2e) frente al factor de emisión:", size_pt=9.2, bold=True, align=WD_ALIGN_PARAGRAPH.LEFT, sb=5, sa=2)._p,
+            _crear_tbl(doc, df_gei_sens, [3.00, 2.20, 2.40, 2.00], fuente_pt=7.4)._tbl,
+            _crear_p(doc, "Tabla 8.4. Indicadores anualizados — VAE (Beneficio Neto Anual Equivalente = VAN × FRC) y CAE Social sobre costos (VAC × FRC):", size_pt=9.2, bold=True, align=WD_ALIGN_PARAGRAPH.LEFT, sb=5, sa=2)._p,
+            _crear_tbl(doc, df_anual, [2.25, 1.55, 1.05, 1.85, 2.90], fuente_pt=7.4)._tbl,
         ]
         for el in els_8:
             p_sec81._p.addprevious(el)
 
+    # 5) Propuesta Metodologica VET Cognitivo + Recomendaciones Actor Publico (R1-R4) y Privado (R5-R8)
     if p_sec10 is not None:
         df_vet = construir_df_vet_cognitivo()
         els_vet = [

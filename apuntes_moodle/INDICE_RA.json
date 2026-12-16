@@ -2,9 +2,9 @@
   "repo": "PROYECTOS-2026",
   "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
   "carpeta": "apuntes_moodle",
-  "total_archivos": 41,
+  "total_archivos": 42,
   "resumen_ra": {
-    "General": 14,
+    "General": 15,
     "RA1": 21,
     "RA2": 6
   },
@@ -17,6 +17,7 @@
       "Ideas de proyectos con comentarios.rar",
       "INFORME PROYECTO PAPEL CIRCULAR REV.docx",
       "Informe Valorización Cascara de Huevo Rev.docx",
+      "Libro2.xlsx",
       "Notas.pdf",
       "Pauta para el proyecto.pdf",
       "Proyecto Aceite.docx",
@@ -130,6 +131,18 @@
       "titulo_detectado": "",
       "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=44412",
       "ruta_repo": "apuntes_moodle/Informe Valorización Cascara de Huevo Rev.docx"
+    },
+    {
+      "archivo": "Libro2.xlsx",
+      "ra": "General",
+      "ra_motivo": "sin_match",
+      "modulo": "LITERATURA",
+      "ubicacion": "Sección del curso",
+      "paginas": null,
+      "tamano": "9 KB",
+      "titulo_detectado": "",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4068",
+      "ruta_repo": "apuntes_moodle/Libro2.xlsx"
     },
     {
       "archivo": "Notas.pdf",

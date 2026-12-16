@@ -146,7 +146,7 @@ COSTOS_VAR_DEFAULT = [
     },
     {
         "item": "Servicio de flete furgón contratado retiro eje Eleuterio Ramírez",
-        "costo": 30000, "base": "Por Tonelada", "origen": "Nacional"
+        "costo": 144000, "base": "Por Tonelada", "origen": "Nacional"
     },
 ]
 
@@ -405,7 +405,7 @@ def armar_tablas_modelo(cfg):
         ["Nota 2", "Habilitación Local", "Acondicionamiento Galpón Ovejería (Electricidad SEC y SEREMI)", "Nacional", 2000000, round(2000000 / (1 + iva)), "Presupuesto Instalador Eléctrico SEC y Obras Menores Osorno"],
         ["Nota 2", "Insumo Terminación", "Tintas EN-71 al agua, barniz protector contra humedad y pegamento", "Nacional", 2000, round(2000 / (1 + iva)), "Lista Mayorista Insumos Gráficos Certificados EN-71"],
         ["Nota 2", "Empaque y Guía", "Caja microcorrugada, instructivo pedagógico impreso y etiqueta", "Nacional", 650, round(650 / (1 + iva)), "Cotización Imprenta y Envases Zona Sur Osorno"],
-        ["Nota 3", "Logística Retiro", "Flete furgón contratado ruta Eleuterio Ramírez hacia Ovejería", "Nacional", 30000, round(30000 / (1 + iva)), "Tarifa Flete Local Osorno (por tonelada retirada)"],
+        ["Nota 3", "Logística Retiro", "Flete furgón contratado ruta Eleuterio Ramírez hacia Ovejería", "Nacional", 144000, round(144000 / (1 + iva)), "Convenio Flete Local Osorno ($180.000 c/IVA/mes = $144.000/t; ruta corta 3,2 km)"],
         ["Nota 4", "Gasto Fijo Mensual", "Arriendo galpón industrial 140 m2 (Sector Ovejería)", "Exento", 450000, 450000, "Corredoras de Propiedades Sector Industrial Ovejería"],
         ["Nota 4", "Gasto Fijo Mensual", "Electricidad trifásica (Saesa), agua (Suralis) e internet", "Con IVA", 180000, round(180000 / (1 + iva)), "Tarifas Comerciales Saesa / Suralis Osorno"],
         ["Nota 4", "Gasto Fijo Mensual", "Contabilidad Pro Pyme, patente municipal, seguros y marketing", "Con IVA", 150000, round(150000 / (1 + iva)), "Honorarios Contables PyME y Patente Municipalidad Osorno"],
@@ -1698,7 +1698,7 @@ def generar_informe_word_limpio(resultados, ruta_word, generar_pdf=True):
     # SECCIÓN 3: FUNCIONAMIENTO DEL TALLER, BALANCE DE MASA Y DISEÑO/CALIDAD
     add_titulo_seccion("3. CONFIGURACIÓN DEL TALLER, BALANCE DE MASA, LOCALIZACIÓN Y CALIDAD", "_Toc_Sec_3")
     add_parrafo(
-        f"De lunes a sábado (05:30 a 06:15 AM), un furgón contratado ($30.000 c/IVA por tonelada (Nota 3) ) retira el cartón en los 6 locales de calle Eleuterio Ramírez y lo traslada al galpón de 140 m2 arrendado en el Sector Industrial de Ovejería ($450.000/mes exento (Nota 4) ). Allí se realiza recepción, clasificación, troquelado industrial con matrices intercambiables, impresión con tintas al agua EN-71, sellado protector contra humedad y control de calidad unitario."
+        f"De lunes a sábado (05:30 a 06:15 AM), un furgón contratado ($144.000 c/IVA por tonelada ($180.000 c/IVA/mes) (Nota 3) ) retira el cartón en los 6 locales de calle Eleuterio Ramírez y lo traslada al galpón de 140 m2 arrendado en el Sector Industrial de Ovejería ($450.000/mes exento (Nota 4) ). Allí se realiza recepción, clasificación, troquelado industrial con matrices intercambiables, impresión con tintas al agua EN-71, sellado protector contra humedad y control de calidad unitario."
     )
     add_parrafo(
         "Memoria Técnica del Balance de Masa (70% útil / 30% fracción residual): la Tabla 3.1 desglosa paso a paso cómo se llega al aprovechamiento neto del 70% a partir de pérdidas físicas verificables en recepción y corte:"
@@ -1737,7 +1737,7 @@ def generar_informe_word_limpio(resultados, ruta_word, generar_pdf=True):
     for n_txt in [
         f"(Nota 1) Precios objetivo propuestos: {fmt_clp(cfg['P1_PRECIO_BRUTO'])} c/IVA Set Didáctico Escolar y {fmt_clp(cfg['P2_PRECIO_BRUTO'])} c/IVA Kit Cognitivo Adulto Mayor (20% a 30% inferiores a equivalentes en madera), sujetos a ratificación final mediante encuesta a demandantes (Anexo 1).",
         f"(Nota 2) Cotizaciones de maquinaria e insumos gráficos: Inversión inicial {fmt_clp(m['inv_inicial_bruta'])} c/IVA ({fmt_clp(m['inv_inicial_priv'])} netos), tintas al agua EN-71 con barniz protector ($2.000/unid c/IVA) y caja con instructivo ($650/unid c/IVA).",
-        "(Nota 3) Servicio de flete contratado en furgón utilitario local para retiro matutino en calle Eleuterio Ramírez hacia Sector Industrial Ovejería: $30.000 c/IVA por tonelada ($25.210 netos).",
+        "(Nota 3) Servicio de flete contratado en furgón utilitario local para retiro matutino en calle Eleuterio Ramírez hacia Sector Industrial Ovejería: $144.000 c/IVA por tonelada ($121.008 netos; equivalente a $180.000 c/IVA mensuales en ruta corta de 3,2 km).",
         "(Nota 4) Costos fijos mensuales en Osorno: Arriendo galpón 140 m2 Ovejería ($450.000 exento), servicios básicos ($180.000 c/IVA), administración/contabilidad ($150.000 c/IVA) y diseño gráfico/pedagógico + renovación de matrices ($250.000 c/IVA).",
         f"(Nota 5) Ahorro municipal por tonelada desviada del Vertedero Provincial de Curaco: {fmt_clp(cfg['AHORRO_MUNI_TON'])} c/IVA ({fmt_clp(cfg['AHORRO_MUNI_TON']/(1+iva))} netos), contabilizado conservadoramente solo sobre toneladas incorporadas (70%).",
         f"(Nota 6) Remuneraciones actualizadas a sueldo mínimo legal ($553.553) + {fmt_dec_cl(carga_pct,1)}% de leyes sociales del empleador (cesantía, SIS, mutualidad y aporte previsional; gratificación legal sujeta a utilidades líquidas según Art. 47 Código del Trabajo). Factores sociales oficiales MDSF/SNI 2026: MOC = {fmt_dec_cl(cfg['FC_MOC'],2)}; MOSC = {fmt_dec_cl(cfg['FC_MOSC'],2)}; MONC = {fmt_dec_cl(cfg['FC_MONC'],2)}; Divisa = {fmt_dec_cl(cfg['FC_DIVISA'],2)}.",

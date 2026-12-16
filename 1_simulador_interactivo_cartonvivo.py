@@ -118,7 +118,7 @@ COSTOS_VAR_DEFAULT = [
     },
     {
         "item": "Flete furgón retiro calle Eleuterio Ramírez (#446 al #1024) antes de 06:00 AM",
-        "costo": 30000,
+        "costo": 144000,
         "base": "Por Tonelada",
         "origen": "Nacional"
     }
@@ -316,7 +316,7 @@ def armar_tablas_informantes_y_supuestos(cfg):
             "6. Cotizaciones de Máquinas, Arriendo y Sueldos en Osorno",
             "Proveedores de máquinas de corte, arriendo en Ovejería y tarifas de Saesa/Suralis",
             "Cotizaciones formales de mercado (Octubre-Noviembre 2026)",
-            "Inversión total de $16.000.000 con IVA en 4 ítems redondos, arriendo de galpón en Ovejería por $450.000 al mes y flete por $30.000 la tonelada."
+            "Inversión total de $16.000.000 con IVA en 4 ítems redondos, arriendo de galpón en Ovejería por $450.000 al mes y flete por $144.000 la tonelada ($180.000 c/IVA/mes)."
         ]
     ], columns=[
         "Instrumento / Fuente de Información",
@@ -381,7 +381,7 @@ def armar_tablas_informantes_y_supuestos(cfg):
         ["Nota [1]", "Arreglo de Local", "Acondicionamiento Galpón en Ovejería (Electricidad y Permiso SEREMI)", "Nacional", 2000000, round(2000000 / (1 + iva)), "Presupuesto Técnico Eléctrico SEC y Obras Menores en Osorno"],
         ["Nota [2]", "Insumo por Juego", "Pinturas ecológicas al agua no tóxicas (EN-71), pegamento y barniz", "Nacional", 1800, round(1800 / (1 + iva)), "Lista de Precios Mayorista Insumos Gráficos Certificados"],
         ["Nota [2]", "Envase por Juego", "Caja de presentación microcorrugada, instructivo de uso y etiqueta", "Nacional", 600, round(600 / (1 + iva)), "Cotización Imprenta y Envases Zona Sur Osorno"],
-        ["Nota [3]", "Transporte Cartón", "Flete furgón retiro calle Eleuterio Ramírez (#446 al #1024) antes de 06:00 AM", "Nacional", 30000, round(30000 / (1 + iva)), "Tarifa Furgón de Reparto Local Ruta Ramírez -> Ovejería"],
+        ["Nota [3]", "Transporte Cartón", "Flete furgón retiro calle Eleuterio Ramírez (#446 al #1024) antes de 06:00 AM", "Nacional", 144000, round(144000 / (1 + iva)), "Tarifa Furgón de Reparto Local Ruta Ramírez -> Ovejería"],
         ["Nota [4]", "Gasto Fijo Mensual", "Arriendo de galpón de trabajo 140 m² (Sector Ovejería, Osorno)", "Exento", 450000, 450000, "Valor Mercado Corredora de Propiedades Osorno — Sector Ovejería"],
         ["Nota [4]", "Gasto Fijo Mensual", "Luz trifásica (Saesa), agua potable (Suralis) e internet", "Con IVA", 180000, round(180000 / (1 + iva)), "Tarifas Comerciales Vigentes Grupo Saesa y Suralis Osorno"],
         ["Nota [4]", "Gasto Fijo Mensual", "Contador, patente municipal, seguros y publicidad", "Con IVA", 150000, round(150000 / (1 + iva)), "Honorarios Contabilidad Pro Pyme y Patente Municipalidad de Osorno"],
@@ -423,9 +423,9 @@ def armar_tablas_informantes_y_supuestos(cfg):
             "Son 4 compras cerradas: 1) Máquina troqueladora de rodillos ($8.500.000), 2) Guillotina cortadora, mesones y moldes ($3.500.000), 3) Equipo de pintado al agua y secado ($2.000.000) y 4) Instalación eléctrica trifásica y permiso sanitario del galpón en Ovejería ($2.000.000)."
         ],
         [
-            "6. ¿Por qué el costo variable es $2.400 por juego + $30.000 por tonelada de flete?",
+            "6. ¿Por qué el costo variable es $2.400 por juego + $144.000 por tonelada ($180.000 c/IVA/mes) de flete?",
             "$1.800 pintura + $600 caja",
-            "En cada juego se gastan $1.800 (con IVA) en pintura al agua no tóxica, pegamento y barniz protector, más $600 (con IVA) en su caja con instrucciones. El furgón cobra $30.000 por tonelada trasladada desde calle Ramírez hasta Ovejería ($450.000 en todo el Año 1)."
+            "En cada juego se gastan $1.800 (con IVA) en pintura al agua no tóxica, pegamento y barniz protector, más $600 (con IVA) en su caja con instrucciones. El furgón cobra $144.000 por tonelada ($180.000 c/IVA/mes) trasladada desde calle Ramírez hasta Ovejería ($450.000 en todo el Año 1)."
         ],
         [
             "7. ¿Por qué los gastos fijos son $780.000/mes y los sueldos $3.190.000/mes?",
@@ -1886,7 +1886,7 @@ def generar_informe_word(resultados, ruta_word="Vargas,Muñoz,Jofre.docx", gener
     agregar_bloque_notas_pie(doc, [
         "[Nota 1] Precios de venta validados en entrevistas con encargados de compras DAEM Osorno (Compra Ágil / SEP), directoras de jardines particulares y coordinación del Hogar de Ancianos Santa María ($16.000 c/IVA Set Escolar y $19.000 c/IVA Juego Cognitivo; un 25%-30% menores que equivalentes en madera).",
         "[Nota 2] Cotizaciones de maquinaria e insumos gráficos (Octubre-Noviembre 2026): Troqueladora de rodillos 1200 mm ($8.500.000 c/IVA), Guillotina y matrices ($3.500.000 c/IVA), Equipo serigráfico al agua ($2.000.000 c/IVA), Habilitación eléctrica SEC/SEREMI galpón Ovejería ($2.000.000 c/IVA), Tintas al agua EN-71 y PVA ($1.800/unid c/IVA) y Caja microcorrugada ($600/unid c/IVA).",
-        "[Nota 3] Costo logístico cotizado para furgón utilitario local en ruta matutina calle Eleuterio Ramírez (#446 al #1024) hacia Sector Industrial Ovejería: $30.000 c/IVA por tonelada transportada ($25.210 netos/ton).",
+        "[Nota 3] Costo logístico cotizado para furgón utilitario local en ruta matutina calle Eleuterio Ramírez (#446 al #1024) hacia Sector Industrial Ovejería: $144.000 c/IVA por tonelada ($180.000 c/IVA/mes) transportada ($25.210 netos/ton).",
         "[Nota 4] Costos fijos mensuales en Osorno: Arriendo galpón 140 m² en Ovejería ($450.000 exento de IVA), electricidad trifásica Saesa + agua Suralis + internet ($180.000 c/IVA) y contabilidad Pro Pyme + patente municipal + seguros ($150.000 c/IVA).",
         "[Nota 5] Costo municipal ahorrado por tonelada desviada del Vertedero Provincial de Curaco: $48.000/ton c/IVA ($40.336/ton neta), estimado según contratos de recolección y disposición final de la I. Municipalidad de Osorno y registros SINADER.",
         "[Nota 6] Remuneraciones brutas mensuales acordes al mercado laboral de Osorno (Año 2026) y factores de conversión social del Ministerio de Desarrollo Social y Familia (MIDESO/SNI): MOC = 1,00; MOSC = 0,85; MONC = 0,68; Divisa = 1,01."

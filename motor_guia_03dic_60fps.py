@@ -1907,4 +1907,9 @@ def inyectar_guia_03dic_60fps(html_base: str, modo_catedra: bool = False) -> str
         html_out = html_out[:idx_body] + JS_GUIA_03DIC_60FPS + "\n" + html_out[idx_body:]
     else:
         html_out = html_out + JS_GUIA_03DIC_60FPS
+    try:
+        from motor_ejercicio_09dic_piure import inyectar_ejercicio_09dic_piure
+        html_out = inyectar_ejercicio_09dic_piure(html_out, modo_catedra=modo_catedra)
+    except Exception:
+        pass
     return html_out

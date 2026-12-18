@@ -2,11 +2,11 @@
   "repo": "PROYECTOS-2026",
   "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
   "carpeta": "apuntes_moodle",
-  "total_archivos": 42,
+  "total_archivos": 43,
   "resumen_ra": {
     "General": 15,
     "RA1": 21,
-    "RA2": 6
+    "RA2": 7
   },
   "programa_ra_auto": {},
   "por_ra": {
@@ -56,7 +56,8 @@
       "Clase EA 4.pdf",
       "Clase EA 5.pdf",
       "Clse 16 nov.pdf",
-      "Ejercicio 09,12.pdf"
+      "Ejercicio 09,12.pdf",
+      "EVALUACIÓN DE PRODUCTO RA2.pdf"
     ]
   },
   "archivos": [
@@ -563,6 +564,18 @@
       "titulo_detectado": "Lagos. En las comunas costeras hay una mayor desempleo y el empleo por cuenta propia ",
       "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=23008",
       "ruta_repo": "apuntes_moodle/Ejercicio 09,12.pdf"
+    },
+    {
+      "archivo": "EVALUACIÓN DE PRODUCTO RA2.pdf",
+      "ra": "RA2",
+      "ra_motivo": "archivo_explicito",
+      "modulo": "LITERATURA",
+      "ubicacion": "Sección del curso",
+      "paginas": 1,
+      "tamano": "110 KB",
+      "titulo_detectado": "EVALUACIÓN DE PRODUCTO",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4068",
+      "ruta_repo": "apuntes_moodle/EVALUACIÓN DE PRODUCTO RA2.pdf"
     }
   ]
 }

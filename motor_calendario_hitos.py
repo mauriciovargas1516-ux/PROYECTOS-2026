@@ -64,9 +64,17 @@ HITOS_2026 = [
         "id": "proy-ra2",
         "ramo": "proyectos",
         "ramo_label": "Evaluacion Integrada de Proyectos",
-        "hito": "Cierre RA2 (fecha referencial)",
-        "fecha": "2026-12-18",
-        "temario": "Economia abierta (Puente/Salmon), MCV, Hedonicos, MVC, Dixon/Barzev y SEIA."
+        "hito": "Prueba Producto RA2 (50%: 60% Carton Vivo / 40% Contenidos)",
+        "fecha": "2026-12-21",
+        "temario": "Externalidades, monopolios, subsidios, mercado internacional, valorizacion ambiental y analisis integrado privado/social/ambiental."
+    },
+    {
+        "id": "proy-entrega-23dic",
+        "ramo": "proyectos",
+        "ramo_label": "Evaluacion Integrada de Proyectos",
+        "hito": "Entrega Evaluacion Final RA2",
+        "fecha": "2026-12-23",
+        "temario": "Cierre evaluacion final del modulo RA2 (Trabajo 50% + Prueba 50%)."
     },
     {
         "id": "fin-ra3-p",

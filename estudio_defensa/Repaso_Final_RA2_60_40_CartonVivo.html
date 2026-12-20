@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Repaso Final RA2 (60/40) — Cartón Vivo Osorno</title>
+<style>
+:root{--n:#0F294A;--b:#1D4ED8;--t:#0F766E;--bg:#F1F5F9;--bd:#CBD5E1}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:#0F172A;line-height:1.5;padding-bottom:40px}
+.top{background:linear-gradient(135deg,var(--n),var(--b));color:#fff;padding:14px 18px;position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.top h1{font-size:1.05rem}.sub{font-size:.78rem;color:#DBEAFE}
+.btn{border:none;background:#F59E0B;color:#0F172A;padding:7px 13px;border-radius:999px;font-weight:800;font-size:.78rem;cursor:pointer}
+.wrap{max-width:1040px;margin:14px auto;padding:0 12px}
+.sec{font-size:.82rem;font-weight:800;text-transform:uppercase;color:var(--b);margin:16px 0 8px;letter-spacing:.4px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:1.5px solid var(--bd);border-top:4px solid var(--b);border-radius:10px;padding:13px}
+.card.t{border-top-color:var(--t)}.card h3{font-size:.94rem;color:var(--n);margin-bottom:6px}
+.card ul{padding-left:17px;font-size:.87rem}.card li{margin-bottom:4px}
+.ans{background:#EFF6FF;border-radius:4px;padding:1px 5px;font-weight:800;color:var(--n);transition:filter .15s}
+.blind .ans{filter:blur(6px);cursor:pointer;user-select:none}.blind .ans.ok{filter:none}
+.pill{display:inline-block;background:#DCFCE7;color:#065F46;font-size:.74rem;font-weight:800;padding:2px 8px;border-radius:999px;margin-bottom:6px}
+</style></head><body>
+<div class="top"><div><h1>Prueba RA2 (21 Dic) — Guía Consolidada 60% Cartón Vivo / 40% Contenidos</h1>
+<div class="sub">Trabajo 50% (Pres. 80% / Inf. 20%) · Prueba 50% (Proyecto 60% / Contenidos 40%) · Entrega final: Miércoles 23</div></div>
+<button id="bb" class="btn" onclick="tB()">👁️ Modo Ciego: OFF</button></div>
+<div id="w" class="wrap">
+<div class="sec">Bloque 60% — Base de tu Proyecto: Cartón Vivo Osorno (SNI 2026)</div>
+<div class="grid">
+<div class="card t"><span class="pill">Operación y Masa</span><h3>1. Catastro, Balance y Productos</h3><ul>
+<li>Catastro E. Ramírez: <span class="ans">6 locales · 50 kg/día · 15,00 t/año</span> (+3% anual).</li>
+<li>Balance masa: <span class="ans">70% útil (10,50 t → 4.500 juegos)</span> y <span class="ans">30% REP (4,50 t: 12% + 18%)</span>.</li>
+<li>Líneas: <span class="ans">3.000 Sets Escolares ($17.500)</span> + <span class="ans">1.500 Kits Memoria Activa ($20.500)</span>.</li>
+<li>Canales escolares: <span class="ans">45% privados · 30% Mercado Público · 25% retail</span>.</li>
+<li>Galpón Ovejería: <span class="ans">140 m² · $450.000 exento · a 3,2 km (10 min)</span>.</li></ul></div>
+<div class="card t"><span class="pill">Flujos y Rentabilidad</span><h3>2. Privado (12%) vs. Social SNI 2026 (5,5%)</h3><ul>
+<li>Inversión Año 0: <span class="ans">$16,5M c/IVA → $13,87M priv / $13,36M soc</span> (sin arancel 6%).</li>
+<li>Planilla (5 trab., $553.553 + 6,5%): <span class="ans">$43,29M priv → $40,81M soc</span> (0,97/0,95/0,91).</li>
+<li>Capital Trabajo (50 días): <span class="ans">$9,09M priv / $8,75M soc</span> (vuelve en Año 10).</li>
+<li>Privado (12%): <span class="ans">VAN $23,45 MM · TIR 26,42% · PB 4,75 años</span>.</li>
+<li>Social (5,5%): <span class="ans">VANS $89,87 MM · TIRS 45,16% · GEI +$3,22 MM VP</span> ($71.801/t).</li></ul></div>
+<div class="card t"><span class="pill">Matrices Metodológicas</span><h3>3. Leopold (+19 vs -10) y Marco Lógico</h3><ul>
+<li>Leopold (11×5): <span class="ans">+19 con proyecto vs -10 sin proyecto (+29 mejora)</span>.</li>
+<li>Negativos mitigables: <span class="ans">Salud -8, Aire -4, Ruido -4</span> (EPP Ley 16.744, aspiración, EN-71).</li>
+<li>MML FIN: <span class="ans">SIN indicadores, SIN medios de verificación y SIN supuestos</span>.</li>
+<li>MML ACTIVIDADES: <span class="ans">Indicador = Presupuesto neto desglosado · SIN supuestos</span>.</li></ul></div>
+<div class="card t"><span class="pill">Valoración Ambiental</span><h3>4. Propuesta VET Cognitivo (Adulto Mayor)</h3><ul>
+<li>Beneficio fuera del flujo: <span class="ans">Salud cognitiva y autonomía (Kit Memoria Activa)</span>.</li>
+<li>Método: <span class="ans">MVC Referéndum doble límite (n=196, Logit -α/β, cheap talk)</span> + costo evitado terapia.</li>
+<li>Por qué no se suma aún: <span class="ans">encuesta pendiente → $89,9 MM es piso conservador</span>.</li></ul></div>
+</div>
+<div class="sec">Bloque 40% — Los 6 Contenidos Oficiales de RA2</div>
+<div class="grid">
+<div class="card"><h3>1. Externalidades en Evaluación Social</h3><ul>
+<li><b>Negativa</b> (ruido/polvo): <span class="ans">CmgS sube sobre CmgP</span>; resta al VANS (o suma mitigación).</li>
+<li><b>Positiva</b> (GEI evitados): <span class="ans">suma al VANS</span> ($376.955 Año 1 en Cartón Vivo).</li></ul></div>
+<div class="card"><h3>2. Monopolios y Evaluación Social</h3><ul>
+<li>Monopolista cobra <span class="ans">P &gt; Cmg</span> (fija IMg = Cmg y restringe cantidad).</li>
+<li><b>Competir contra monopolio:</b> VSP &gt; VPP; ahorro en producción desplazada se valora al <span class="ans">Cmg del monopolista (NO a P0)</span>.</li>
+<li><b>Comprar insumo a monopolista:</b> si produce más, <span class="ans">Costo Social (Cmg) &lt; Costo Privado (P)</span> porque el margen es transferencia.</li></ul></div>
+<div class="card"><h3>3. Subsidios a la Producción</h3><ul>
+<li>El precio de factura miente por lo bajo: <span class="ans">Costo Social &gt; Costo Privado</span>.</li>
+<li>Producción adicional se valora a <span class="ans">Pp promedio = Pc + Subsidio</span>; menor consumo ajeno a Pc promedio.</li></ul></div>
+<div class="card"><h3>4. Mercado Internacional (Transables)</h3><ul>
+<li>Importado social: <span class="ans">Valor Bruto / [(1+IVA)(1+Arancel)] × FCSD</span>.</li>
+<li>Exportación / Sustitución importaciones: genera o ahorra divisas a <span class="ans">Precio FOB/CIF × FCSD</span>.</li></ul></div>
+<div class="card"><h3>5. Valorización de Bienes Ambientales</h3><ul>
+<li>VET = Uso (Directo + Indirecto + <span class="ans">Valor de Opción futuro</span>) + No Uso (Existencia + Legado).</li>
+<li><b>MCV</b> (viajes, solo uso) · <b>Hedónicos</b> (casas/tierras) · <b>MVC</b> (<span class="ans">único que mide No Uso</span>; DAP pagar vs DAA aceptar).</li></ul></div>
+<div class="card"><h3>6. Análisis Integrado (Privado + Social + Ambiental)</h3><ul>
+<li>Unir las 3 capas: <span class="ans">VAN Privado ($23,5M) + VANS ($89,9M) + Leopold (+19) + GEI (+$3,22M) + piso VET</span>.</li>
+<li>Riesgo crítico privado: <span class="ans">-15% en precios (VAN -$31,8M, pero VANS sigue positivo)</span>.</li></ul></div>
+</div></div>
+<script>
+let b=false;
+function tB(){b=!b;document.getElementById("w").classList.toggle("blind",b);document.getElementById("bb").textContent=b?"👁️ Modo Ciego: ON (toca azul)":"👁️ Modo Ciego: OFF";document.querySelectorAll(".ans").forEach(x=>x.classList.remove("ok"));}
+document.querySelectorAll(".ans").forEach(x=>x.addEventListener("click",()=>x.classList.toggle("ok")));
+</script></body></html>

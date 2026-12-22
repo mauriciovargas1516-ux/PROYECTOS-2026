@@ -1,0 +1,141 @@
+{
+  "actualizado": "2026-12-22 01:05:56",
+  "codigo": "FDIC26",
+  "asignatura": "Evaluacion Integrada de Proyectos",
+  "docente": "Luz Maria Ferrada Borquez",
+  "delegada_curso": "Milenca Silva",
+  "inscritos_idelfos": 29,
+  "periodo": "2026-2SEM",
+  "proyecto": {
+    "nombre": "Carton Vivo Osorno",
+    "integrantes": [
+      "Mauricio Vargas",
+      "Oliver Munoz",
+      "Josue Jofre"
+    ],
+    "repo_app": "https://github.com/mauriciovargas1516-ux/carton-vivo-ulagos",
+    "url_streamlit": "https://carton-vivo-ulagos-5x2xdpzkeyy4lm2t7rmgmh.streamlit.app/",
+    "evolucion_tematica": [
+      {
+        "fecha": "2026-09-09",
+        "hito": "Propuesta inicial: logistica de plasticos agricolas con drones"
+      },
+      {
+        "fecha": "2026-09-10",
+        "hito": "Pivote hacia valorizacion material: propuesta PAPA-CLEAN (cascara de papa)"
+      },
+      {
+        "fecha": "2026-09-22",
+        "hito": "Definicion final: Carton Vivo Osorno (juegos didacticos y cognitivos de carton reciclado)"
+      },
+      {
+        "fecha": "2026-09-30",
+        "hito": "Entrega metodologia y presentacion en mesa de trabajo (sala F202)"
+      },
+      {
+        "fecha": "2026-10-14",
+        "hito": "Desarrollo de simulador Python y app web carton-vivo-ulagos"
+      },
+      {
+        "fecha": "2026-11-08",
+        "hito": "Entrega informe avance + 3 anexos Excel (flujos, informantes, proyecciones)"
+      },
+      {
+        "fecha": "2026-11-12",
+        "hito": "Primera defensa grupal (10 min; diapos 1-5 Oliver, 6-9 Josue, 10-13 Mauricio)"
+      },
+      {
+        "fecha": "2026-11-27",
+        "hito": "Nota de avance publicada: 4.4"
+      },
+      {
+        "fecha": "2026-12-15",
+        "hito": "Entrega ZIP final (informe, 3 anexos Excel y PPTX con matriz Leopold y MVC)"
+      },
+      {
+        "fecha": "2026-12-16",
+        "hito": "Defensa oral final (expositor al azar 10 min + preguntas grupales)"
+      },
+      {
+        "fecha": "2026-12-21",
+        "hito": "Prueba escrita Producto RA2 rendida (16:15 hrs, sala F201)"
+      }
+    ],
+    "claves_tecnicas_defensa": {
+      "precio_promedio_ponderado_neto": 15546,
+      "costo_unitario_completo_neto_rango": [
+        14430,
+        14749
+      ],
+      "comparativa_madera_clp": [
+        22000,
+        38000
+      ],
+      "dap_osorno_iva_incl": {
+        "escolar": {
+          "precio": 17500,
+          "dap": 17800
+        },
+        "adulto_mayor": {
+          "precio": 20500,
+          "dap": 20900
+        }
+      },
+      "costo_evitado_curaco_neto_ton": 40336,
+      "normativa_social": "SNI 2026 + Valoracion Contingente (Seccion 9.2) para bienestar cognitivo y valores de no uso"
+    }
+  },
+  "estado_evaluacion": {
+    "estado": "Prueba Producto RA2 rendida (21-12 16:15 F201) — esperando nota unificada",
+    "regla_publicacion_docente": "Docente confirmo el 21-12 que informe, defensa y prueba escrita salen juntos como nota unica de Producto RA2.",
+    "meta_40_producto_ra2": 5.84,
+    "ra1_cerrado": 3.48,
+    "ra2_proceso_cerrado": 3.2,
+    "notas_detalle": {
+      "ra1_proc1": 3.3,
+      "ra1_proc2": 3.6,
+      "ra1_prod": 3.5,
+      "ra2_proc1_avance": 4.4,
+      "ra2_proc2_prueba_07dic": 2.0,
+      "ra2_producto_final": null
+    }
+  },
+  "hitos_semestre": [
+    {
+      "fecha": "2026-09-03",
+      "hito": "Evaluacion 1 (11:30, sala AV-302)"
+    },
+    {
+      "fecha": "2026-09-23",
+      "hito": "Evaluacion 2 (11:00-13:15; arbol de problemas y metodologia GIRS)"
+    },
+    {
+      "fecha": "2026-09-30",
+      "hito": "Evaluacion Producto RA1 + mesas de trabajo (sala F202)"
+    },
+    {
+      "fecha": "2026-10-14",
+      "hito": "Publicacion Pauta de Proyecto + paro estudiantil"
+    },
+    {
+      "fecha": "2026-11-12",
+      "hito": "Proceso 1 RA2 (defensa avance proyecto)"
+    },
+    {
+      "fecha": "2026-12-07",
+      "hito": "Proceso 2 RA2 (reagendada del 03-12 al 07-12, 16:15 sala F102)"
+    },
+    {
+      "fecha": "2026-12-15",
+      "hito": "Entrega ZIP final Carton Vivo Osorno"
+    },
+    {
+      "fecha": "2026-12-16",
+      "hito": "Defensas orales finales Producto RA2 (11:00 hrs)"
+    },
+    {
+      "fecha": "2026-12-21",
+      "hito": "Prueba escrita Producto RA2 (16:15 hrs, sala F201)"
+    }
+  ]
+}

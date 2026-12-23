@@ -2,10 +2,10 @@
   "repo": "PROYECTOS-2026",
   "curso": "[2026-2SEM] Evaluación Integrada de Proyectos",
   "carpeta": "apuntes_moodle",
-  "total_archivos": 43,
+  "total_archivos": 44,
   "resumen_ra": {
     "General": 15,
-    "RA1": 21,
+    "RA1": 22,
     "RA2": 7
   },
   "programa_ra_auto": {},
@@ -42,6 +42,7 @@
       "METODOLOGIA-GENERAL-2025.pdf",
       "Metodologia_GIRS_vf.pdf",
       "notas producto RA1.pdf",
+      "Notas Producto RA_2.pdf",
       "Precios-Sociales-2026.pdf",
       "Presentación_2.pdf",
       "Proceso2 RA1.pdf",
@@ -408,6 +409,18 @@
       "titulo_detectado": "40% 20% 20% 20%",
       "url_moodle": "https://www.ulagosvirtual.cl/course/section.php?id=42493",
       "ruta_repo": "apuntes_moodle/notas producto RA1.pdf"
+    },
+    {
+      "archivo": "Notas Producto RA_2.pdf",
+      "ra": "RA1",
+      "ra_motivo": "pdf_contenido",
+      "modulo": "LITERATURA",
+      "ubicacion": "Sección del curso",
+      "paginas": 3,
+      "tamano": "223 KB",
+      "titulo_detectado": "Informe Presentación Defensa",
+      "url_moodle": "https://www.ulagosvirtual.cl/course/view.php?id=4068",
+      "ruta_repo": "apuntes_moodle/Notas Producto RA_2.pdf"
     },
     {
       "archivo": "Precios-Sociales-2026.pdf",

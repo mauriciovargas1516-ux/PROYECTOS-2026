@@ -1,0 +1,42 @@
+{
+  "actualizado": "2026-12-23 19:34:02",
+  "codigo_curso": "FDIC26",
+  "nombre_curso": "Evaluación Integrada de Proyectos",
+  "seccion": 1,
+  "periodo": "2026-2SEM",
+  "creditos": 5,
+  "prerrequisitos": [
+    "FDIC22",
+    "FDIC16"
+  ],
+  "estado_curso": "Abierto",
+  "ra1": {
+    "ponderacion": 0.5,
+    "proceso_1": 3.3,
+    "proceso_2": 3.6,
+    "promedio_proceso": 3.45,
+    "producto": 3.5,
+    "nota_total_ra1": 3.48
+  },
+  "ra2": {
+    "ponderacion": 0.5,
+    "proceso_1": 4.4,
+    "proceso_2": 2.0,
+    "promedio_proceso": 3.2,
+    "producto": 3.8,
+    "producto_detalle": {
+      "grupo": 6,
+      "informe_nota": 5.25,
+      "presentacion_nota": 5.4,
+      "defensa_p1": 2.5,
+      "defensa_p2": 0.0,
+      "defensa_p3": 0.0,
+      "defensa_p4": 0.0,
+      "defensa_puntaje": 2.5,
+      "defensa_nota": 2.32,
+      "formula_real_excel": "0.10*Informe + 0.40*Presentacion + 0.50*Defensa"
+    },
+    "nota_total_ra2": 3.5
+  },
+  "promedio_final": 3.5
+}

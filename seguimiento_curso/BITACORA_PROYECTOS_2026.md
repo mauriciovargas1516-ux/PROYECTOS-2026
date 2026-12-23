@@ -1,9 +1,9 @@
 # Seguimiento y Bitacora — Evaluacion Integrada de Proyectos (FDIC26, 2026-2SEM)
 
-- **Actualizado:** 2026-12-22 01:05:56
+- **Actualizado:** 2026-12-23 19:34:02
 - **Docente:** Luz Maria Ferrada Borquez | **Inscritos:** 29 | **Proyecto:** Carton Vivo Osorno
 - **Integrantes:** Mauricio Vargas, Oliver Munoz y Josue Jofre
-- **Estado:** Prueba escrita Producto RA2 rendida el 21-12-2026 (16:15 hrs, sala F201); esperando nota unificada.
+- **Estado:** Cerrado matematicamente con promedio final 3.5 (RA1: 3.48 | RA2: 3.50 con Producto RA2 = 3.8).
 - **Meta aprobacion:** 5,84 en Producto RA2 (RA1 = 3,48 | Proceso RA2 = 3,20).
 
 ## Evolucion del Proyecto (Carton Vivo Osorno)

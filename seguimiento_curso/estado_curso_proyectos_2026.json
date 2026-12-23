@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-22 01:05:56",
+  "actualizado": "2026-12-23 19:34:02",
   "codigo": "FDIC26",
   "asignatura": "Evaluacion Integrada de Proyectos",
   "docente": "Luz Maria Ferrada Borquez",
@@ -86,7 +86,7 @@
     }
   },
   "estado_evaluacion": {
-    "estado": "Prueba Producto RA2 rendida (21-12 16:15 F201) — esperando nota unificada",
+    "estado": "Cierre matematico FDIC26: Promedio final 3.5 (RA1 3.48 | RA2 3.50)",
     "regla_publicacion_docente": "Docente confirmo el 21-12 que informe, defensa y prueba escrita salen juntos como nota unica de Producto RA2.",
     "meta_40_producto_ra2": 5.84,
     "ra1_cerrado": 3.48,
@@ -97,8 +97,10 @@
       "ra1_prod": 3.5,
       "ra2_proc1_avance": 4.4,
       "ra2_proc2_prueba_07dic": 2.0,
-      "ra2_producto_final": null
-    }
+      "ra2_producto_final": 3.8
+    },
+    "ra2_cerrado": 3.5,
+    "promedio_final": 3.5
   },
   "hitos_semestre": [
     {
